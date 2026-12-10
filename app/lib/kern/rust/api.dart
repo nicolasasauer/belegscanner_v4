@@ -24,5 +24,12 @@ List<String> engines() => RustLib.instance.api.crateApiEngines();
 /// Liefert das Ergebnis nach `schemas/result.schema.json`, immer mit den
 /// Prüfungen. Fehler (ungültiges JSON, unbekannte Engine) kommen als Text
 /// zurück, nie als Absturz.
-Future<String> erkenne({required String ocrJson, required String engine, String? heute}) =>
-    RustLib.instance.api.crateApiErkenne(ocrJson: ocrJson, engine: engine, heute: heute);
+Future<String> erkenne({
+  required String ocrJson,
+  required String engine,
+  String? heute,
+}) => RustLib.instance.api.crateApiErkenne(
+  ocrJson: ocrJson,
+  engine: engine,
+  heute: heute,
+);

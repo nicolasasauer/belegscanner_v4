@@ -45,7 +45,7 @@ bash tools/erfassung/ocr_im_emulator.sh ORDNER -s emulator-5554  # ML-Kit-OCR (G
 
 # App (Flutter 3.50.1, in app/)
 cargo build -p receipt-bridge                      # Rust-Bibliothek für den Brückentest
-cd app && flutter pub get && flutter analyze && flutter test
+cd app && flutter pub get && tool/format.sh && flutter analyze && flutter test
 flutter test --update-goldens                      # Goldens neu (Unterschiede ansehen!)
 flutter gen-l10n                                   # nach ARB-Änderungen
 dart run build_runner build -d                     # nach Änderungen an lib/daten/

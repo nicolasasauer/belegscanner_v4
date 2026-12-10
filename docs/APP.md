@@ -97,7 +97,7 @@ flutter gen-l10n                                    # nach Änderungen an lib/l1
 dart run build_runner build -d                      # nach Änderungen an lib/daten/
 flutter_rust_bridge_codegen generate                # nach Änderungen an crates/receipt-bridge/src/api.rs
 (cd .. && cargo build -p receipt-bridge)            # Rust-Bibliothek für den Brückentest
-dart format lib test && flutter analyze
+tool/format.sh && flutter analyze                  # erzeugte Dateien bleiben unformatiert
 flutter test                                        # alle Tests inkl. Goldens
 flutter test --update-goldens                       # Goldens neu erzeugen (Unterschiede ansehen!)
 flutter build apk --debug                           # braucht Android-SDK, NDK und Rust-Ziele
