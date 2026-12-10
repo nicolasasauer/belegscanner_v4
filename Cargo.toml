@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/receipt-core", "crates/bench"]
+members = ["crates/receipt-core", "crates/bench", "crates/receipt-bridge"]
 
 [workspace.package]
 version = "0.1.0"

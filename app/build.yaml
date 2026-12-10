@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          databases:
+            belege: lib/daten/datenbank.dart
+          test_dir: test/drift/
+          schema_dir: drift_schemas/
+          store_date_time_values_as_text: true

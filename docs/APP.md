@@ -1,0 +1,147 @@
+# App (M1)
+
+Flutter-App für Android unter [`app/`](../app). Stand M1: Gerüst,
+Designsystem, Erfassung, offene Ablage, Warteschlange, Datenbank und die
+Schnittstelle zum Rust-Kern. Die Positions-Pipeline selbst kommt in M2,
+die Korrektur-UI in M3.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `lib/design/` | Tokens (Abstände im 4/8-dp-Raster, Radien, Höhen, Dauern), Farbschema hell/dunkel mit Statusfarben, Theme mit gleich breiten Ziffern |
+| `lib/komponenten/` | Komponentenkatalog: Betrag, Statuschip, Abgleich-Leiste, Positionszeile, Bildbetrachter, Belegkarte, Leer- und Fehlerzustand |
+| `lib/screens/` | Liste (Filter „Braucht Blick“), Belegansicht (Bild mit Zoom, Abgleich-Leiste, Positionen), Komponentenkatalog; erfundene Beispieldaten |
+| `lib/daten/` | Drift-Datenbank nach Konzept 9 (`tabellen.dart`, Schutzregeln in `schutz.drift`) |
+| `lib/erfassung/` | Document Scanner (Serie, mehrseitig), Galerie (Mehrfachauswahl), Teilen-Ziel, Ablage im offenen Ordner, SHA-256-Duplikatprüfung |
+| `lib/queue/` | Warteschlange über WorkManager, Verarbeitung Beleg für Beleg |
+| `lib/kern/` | Schnittstelle zum Rust-Kern (`Erkenner`), Lesen des Ergebnis-JSON; `rust/` ist von flutter_rust_bridge erzeugt |
+| `lib/l10n/` | ARB-Dateien (de Standard, en); `generiert/` von `flutter gen-l10n` |
+| `rust_builder/` | baut `crates/receipt-bridge` beim Android-Build (cargokit) |
+| `drift_schemas/` | Schema-Abzüge je Datenbankversion (Migrationstest) |
+| `test/` | Unit-, Widget-, Golden-, Migrations- und Brückentests |
+
+## Designsystem
+
+- **Material 3 mit eigenem `ColorScheme`** (neutral, Akzent Petrol), Statusfarben
+  nur für Status (`StatusFarben`: fertig, prüfen, Fehler, läuft, wartet).
+- **Typo** Roboto (mitgeliefert, Apache-2.0); Beträge, Daten und Mengen mit
+  gleich breiten Ziffern (`ZahlenTypo`, `FontFeature.tabularFigures`).
+- **Tokens** in `lib/design/tokens.dart`, keine Einzelwerte in Screens.
+- **Nichts springt:** Karten, Positionszeilen, Abgleich-Leiste und Statuschip
+  haben feste Höhen, die nur mit der Systemschrift wachsen, nie mit den Daten
+  oder dem Status. Platzhalter beim Laden haben Endgröße.
+- **Nichts abgeschnitten:** Beträge und Daten werden notfalls verkleinert
+  (FittedBox), nie mit „…“ gekürzt; Namen dürfen gekürzt werden.
+- **Tippflächen ≥ 48 dp**, Scannen in der Daumenzone unten.
+
+## Datenbank (Drift)
+
+Tabellen nach Konzept 9: `receipt`, `receipt_file`, `extraction`, `item`,
+`tax_line`, `store`, `store_profile`, `item_dictionary`, `correction`,
+`category`. Später per Migration: `rule`, `history`, `receipt_fts` (M4).
+
+- Geld in Cent (`INTEGER`), Steuersätze in Promille.
+- `extraction` wird **nie überschrieben**: ein Trigger bricht jedes `UPDATE`
+  ab; ein neuer Lauf ist eine neue Zeile, `receipt.active_extraction_id`
+  zeigt auf den gültigen.
+- `item.source_line_ids` ist die Identität der Position (JSON-Liste, darf
+  nicht leer sein, CHECK-Regel). Es wird nie nach Name oder Preis entdoppelt;
+  die Ansicht „2 × Milch“ fasst nur in der Anzeige zusammen.
+- Status mit den Werten aus dem Konzept (`needs_review` usw.). Ein Beleg mit
+  gescheiterter Prüfung wird nie `ok_auto`.
+
+**Neue Schemaversion:** `schemaVersion` erhöhen, Schritt in `onUpgrade`,
+dann `dart run drift_dev make-migrations` (legt den Abzug in
+`drift_schemas/` und die Testhilfen an). `test/drift/belege/migration_test.dart`
+migriert jede ältere Version und prüft, dass das Schema dem Abzug entspricht.
+
+## Erfassung und Ablage
+
+1. Quelle: Document Scanner (Serienmodus: öffnet sich nach jedem Beleg
+   erneut, bis abgebrochen wird; bis zu 10 Seiten je Beleg), Galerie
+   (Mehrfachauswahl, ein Bild = ein Beleg) oder Teilen-Ziel (`SEND`,
+   `SEND_MULTIPLE`, `image/*`).
+2. Je Seite SHA-256 der Bytes; bekannte Originale werden übersprungen
+   („schon vorhanden“), auch innerhalb einer Auswahl.
+3. Das **Original unverändert** nach `Pictures/Belegscanner` (MediaStore,
+   `MainActivity.kt`, ab Android 10 ohne Speicherberechtigung). Beim Scanner
+   ist das Original die vom Scanner gelieferte Seite; die Kamerarohdaten gibt
+   ML Kit nicht heraus.
+4. Arbeitskopie im App-Ordner, Beleg mit Status `queued`, Warteschlange
+   anstoßen.
+
+## Warteschlange und Kern
+
+- WorkManager-Aufgabe `belege-verarbeiten` (Kette mit `append`, damit kein
+  Beleg verloren geht, der während eines Laufs dazukommt). Sie öffnet dieselbe
+  Datenbank (`shareAcrossIsolates`) und verarbeitet alle wartenden Belege;
+  ein Fehler steht am Beleg (`failed`, `last_error`) und hält die anderen
+  nicht auf. Hängen gebliebene Belege (`processing`) werden beim Start wieder
+  eingereiht.
+- **Brücke zum Rust-Kern** (`crates/receipt-bridge`, flutter_rust_bridge
+  2.13): schmal, nur JSON in den Formaten aus `schemas/`:
+  `erkenne(ocr_json, engine, heute) → result_json` (mit Prüfungen).
+- **Platzhalter-Lauf (M1):** Die App hat noch keine Texterkennung. Die
+  Verarbeitung schickt ein OCR-Dokument mit den Seitengrößen und ohne Text an
+  die Engine `platzhalter`; sie erkennt nichts, lässt aber alle Prüfregeln
+  laufen. Der Beleg landet so ehrlich in „Braucht Blick“. In M2 kommen ML-Kit-
+  OCR und die Pipeline an diese Stelle.
+
+## Befehle
+
+```sh
+cd app
+flutter pub get
+flutter gen-l10n                                    # nach Änderungen an lib/l10n/*.arb
+dart run build_runner build -d                      # nach Änderungen an lib/daten/
+flutter_rust_bridge_codegen generate                # nach Änderungen an crates/receipt-bridge/src/api.rs
+(cd .. && cargo build -p receipt-bridge)            # Rust-Bibliothek für den Brückentest
+dart format lib test && flutter analyze
+flutter test                                        # alle Tests inkl. Goldens
+flutter test --update-goldens                       # Goldens neu erzeugen (Unterschiede ansehen!)
+flutter build apk --debug                           # braucht Android-SDK, NDK und Rust-Ziele
+```
+
+Flutter-Version: **3.50.1** (in `pubspec.yaml` und der CI fest; die
+Golden-Bilder sind damit auf Linux erzeugt).
+
+## Golden-Tests
+
+- Je Komponente (`test/komponenten_golden_test.dart`) und Screen
+  (`test/screens_golden_test.dart`) in **hell und dunkel** bei Schriftgröße
+  **1,0 / 1,3 / 2,0** auf Handybreite (360 dp). Bilder in `test/goldens/`.
+- Überläufe lassen den Test scheitern, so fällt abgeschnittener Text auf.
+- `test/stabilitaet_test.dart`: gleiche Höhen über alle Zustände, Tippflächen
+  ≥ 48 dp, Beschriftungen für TalkBack, Textkontrast, jeweils mit Gegenprobe.
+- Die Screenshots in `docs/bilder/ui/` sind ebenfalls Goldens (2-fache
+  Auflösung) und bleiben dadurch aktuell.
+- Toleranz 0,2 % abweichende Pixel (Rundung zwischen Rechnern). Bei
+  Abweichungen lädt die CI `test/failures/` als Artefakt hoch.
+
+## Release-Signatur (vorbereitet)
+
+Die CI baut nur die **Debug-APK** (Artefakt `belegscanner-debug-apk`).
+Release-Builds signiert Gradle nur mit eigenem Schlüssel aus
+`app/android/key.properties` (nie einchecken, steht in `.gitignore`):
+
+```properties
+storeFile=/pfad/zu/release.jks
+storePassword=…
+keyAlias=…
+keyPassword=…
+```
+
+Ohne diese Datei bleibt die Release-APK unsigniert; mit dem Debug-Schlüssel
+wird nie signiert. Release ist mit R8 (`minify`, `shrinkResources`) gebaut.
+Der Workflow „App-Release (manuell)“ (`.github/workflows/app-release.yml`)
+erwartet die Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` und bricht ohne sie ab.
+
+## Screenshots
+
+| | hell | dunkel |
+|---|---|---|
+| Liste | ![](bilder/ui/liste_hell.png) | ![](bilder/ui/liste_dunkel.png) |
+| Beleg | ![](bilder/ui/detail_hell.png) | ![](bilder/ui/detail_dunkel.png) |
+| Katalog | ![](bilder/ui/katalog_hell.png) | ![](bilder/ui/katalog_dunkel.png) |

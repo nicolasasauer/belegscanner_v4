@@ -20,6 +20,10 @@ class SchutzTest(unittest.TestCase):
             "crates/bench/src/main.rs",
             "schemas/truth.schema.json",
             "schemas/ocr.schema.json",
+            "app/test/goldens/screens/liste_hell_1.0.png",
+            "app/test/goldens/komponenten/betrag_dunkel_2.0.png",
+            "docs/bilder/ui/liste_hell.png",
+            "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
         ]
         self.assertEqual(pruefe(ok, dateisystem=False), [])
 
@@ -36,6 +40,13 @@ class SchutzTest(unittest.TestCase):
             "testbons/kuenstlich/K001-flach/IMG_1.jpg",
             "testbons/kuenstlich/K001-flach/unter/truth.json",
             "testbons/kuenstlich/foto.jpg",
+            # Ausnahmen für UI-Bilder gelten nur für PNG an genau diesen Orten
+            "app/test/goldens/beleg.jpg",
+            "app/test/beleg.png",
+            "app/assets/beleg.png",
+            "docs/bilder/ui/beleg.jpg",
+            "docs/bilder/ui/unter/beleg.png",
+            "app/test/goldens/truth.json",
         ]:
             with self.subTest(p=p):
                 self.assertTrue(pruefe([p], dateisystem=False), p)

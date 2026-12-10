@@ -35,3 +35,6 @@ truth.entwurf.json
 .env
 *.keystore
 *.jks
+
+# Release-Schlüssel der App (nie einchecken)
+app/android/key.properties
