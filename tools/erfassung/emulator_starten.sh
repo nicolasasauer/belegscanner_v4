@@ -16,10 +16,21 @@ bin="$sdk/cmdline-tools/latest/bin"
 image="system-images;android-$api;google_apis;x86_64"
 
 echo "SDK-Pakete installieren …"
-yes | "$bin/sdkmanager" --licenses >/dev/null || true
+yes 2>/dev/null | "$bin/sdkmanager" --licenses >/dev/null || true
 "$bin/sdkmanager" --install "emulator" "platform-tools" "$image" >/dev/null
-echo "AVD anlegen …"
-echo "no" | "$bin/avdmanager" create avd --force -n ocr -k "$image" -d pixel_6 >/dev/null
+# avdmanager und emulator müssen denselben AVD-Ordner nutzen; sonst findet
+# der Emulator das AVD nicht („Unknown AVD name“).
+export ANDROID_USER_HOME="${ANDROID_USER_HOME:-$HOME/.android}"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo "AVD anlegen in $ANDROID_AVD_HOME …"
+echo "no" | "$bin/avdmanager" create avd --force -n ocr -k "$image" -d pixel_6 \
+  -p "$ANDROID_AVD_HOME/ocr.avd" >/dev/null
+if [ ! -f "$ANDROID_AVD_HOME/ocr.ini" ]; then
+  echo "ocr.ini fehlt in $ANDROID_AVD_HOME; gefunden:" >&2
+  find "$HOME" -name 'ocr.ini' 2>/dev/null >&2 || true
+  exit 1
+fi
 
 export PATH="$sdk/emulator:$sdk/platform-tools:$PATH"
 log="${RUNNER_TEMP:-/tmp}/emulator.log"
