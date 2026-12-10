@@ -1,0 +1,19 @@
+name: receipt_bridge
+description: "Baut die Rust-Brücke crates/receipt-bridge für Android (cargokit)."
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        ffiPlugin: true

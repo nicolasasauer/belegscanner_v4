@@ -1,0 +1,6 @@
+# Erzeugt die Dart-Seite der Rust-Brücke (crates/receipt-bridge).
+#   cd app && flutter_rust_bridge_codegen generate
+rust_input: crate::api
+rust_root: ../crates/receipt-bridge/
+dart_output: lib/kern/rust/
+web: false

@@ -26,8 +26,12 @@ BILD = re.compile(r"\.(jpe?g|png|heic|heif|webp|tiff?|bmp|gif|pdf|dng|raw)$", re
 SOLL = re.compile(r"(^|/)(truth(\.[\w-]+)?\.json|ocr\.json)$", re.I)
 FALL = re.compile(r"^K\d{3}-(flach|foto)(-mlkit)?$")
 FALL_DATEI = re.compile(r"^(ocr\.json|truth\.json|seite-\d+\.(png|jpg))$")
-# Dateien, die Bilder sein dürfen, ohne Belege zu sein (z. B. App-Symbole ab M1).
-AUSNAHMEN = re.compile(r"^(android/[^/]+/src/main/res/|app/(android|ios)/.*/res/|docs/bilder/ui/)")
+# Dateien, die Bilder sein dürfen, ohne Belege zu sein: App-Symbole,
+# Screenshots der Oberfläche und Golden-Bilder der UI-Tests (nur PNG, aus
+# erfundenen Daten und künstlichen Testbons gerendert).
+AUSNAHMEN = re.compile(
+    r"^(android/[^/]+/src/main/res/|app/(android|ios)/.*/res/|docs/bilder/ui/[^/]+\.png$|app/test/goldens/.+\.png$)"
+)
 
 
 def dateien():
@@ -69,6 +73,10 @@ def pruefe(pfade, dateisystem=True):
             continue
         if BILD.search(p) and not AUSNAHMEN.match(p):
             fehler.append(f"{p}: Bild/PDF außerhalb von {ERLAUBT} (echte Belege nur ins private Repo)")
+        elif BILD.search(p) and dateisystem and os.path.exists(p):
+            tags = exif_verdaechtig(p)
+            if tags:
+                fehler.append(f"{p}: Kamera-Metadaten (EXIF {tags}), sieht nach echtem Foto aus")
         if SOLL.search(p) and not p.endswith(".schema.json"):
             fehler.append(f"{p}: Soll-/OCR-Datei außerhalb von {ERLAUBT} (echte Belege nur ins private Repo)")
     return fehler

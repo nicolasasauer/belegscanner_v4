@@ -1,0 +1,21 @@
+[package]
+name = "receipt-bridge"
+description = "Schmale Brücke zwischen App (flutter_rust_bridge) und receipt-core: OCR rein, Ergebnis mit Prüfungen raus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+# cdylib für Android und den Host-Test der App, rlib für cargo test.
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+receipt-core = { path = "../receipt-core" }
+serde_json.workspace = true
+flutter_rust_bridge = "=2.13.0"
+
+[lints.rust]
+# Vom Makro #[frb] erzeugt.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

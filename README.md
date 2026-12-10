@@ -8,7 +8,23 @@ Das Konzept steht in [`docs/KONZEPT.md`](docs/KONZEPT.md). Gebaut wird in
 Meilensteinen; zuerst kommt die **Messlatte (M0)**, damit jede Erkennung
 objektiv gemessen wird, bevor die App entsteht.
 
-## Stand: M0 – Messlatte
+## Stand: M1 – App-Gerüst
+- **Flutter-App** (Android) in [`app/`](app): Designsystem (Material 3, eigenes
+  Farbschema, Tokens, gleich breite Ziffern) mit Komponentenkatalog und
+  Golden-Tests in hell, dunkel und großer Schrift; Erfassung über Document
+  Scanner (Serie, mehrseitig), Galerie und Teilen-Ziel; Originale unverändert
+  in `Pictures/Belegscanner`, SHA-256-Duplikatprüfung; Warteschlange über
+  WorkManager; Datenbank mit Drift; Liste mit Filter „Braucht Blick“ und
+  Belegansicht mit Zoom. Lokalisiert (de, en). Mehr in [docs/APP.md](docs/APP.md).
+- **`receipt-bridge`** (Rust): schmale Brücke der App zum Kern
+  (flutter_rust_bridge). Die Positionserkennung selbst folgt in M2; bis dahin
+  läuft ein Platzhalter, der nur die Prüfregeln ausführt.
+
+| Liste | Beleg |
+|---|---|
+| ![Liste](docs/bilder/ui/liste_hell.png) | ![Beleg](docs/bilder/ui/detail_dunkel.png) |
+
+## M0 – Messlatte
 - **`receipt-core`** (Rust): Datentypen für OCR-Wörter und -Zeilen mit Boxen,
   Beleg-Ergebnis, Positionen mit Typ und Quellzeilen, Prüfregeln (Summe, MwSt
   je Satz, Zeilenrechnung, Zahlung, Betragsspalte, Plausibilität) als reine

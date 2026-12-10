@@ -6,14 +6,18 @@ Code-Kommentaren, Doku, Commits und PRs: **Deutsch**.
 ## Projekt
 Neuer Belegscanner mit Fokus auf **genaue Positionen** (Konzept:
 `docs/KONZEPT.md`, Abschnitt 12 „Entscheidungen des Besitzers“ hat Vorrang).
-Flutter-App (ab M1) mit **Rust-Kern** `receipt-core` für Positions-Pipeline,
-Prüfregeln und Messlatte. Stand: **M0 – Messlatte** (bench, Formate,
-künstliche Testbons, Erfassungsweg für das echte Set).
+Flutter-App mit **Rust-Kern** `receipt-core` für Positions-Pipeline,
+Prüfregeln und Messlatte. Stand: **M1 – App-Gerüst** (Designsystem mit
+Golden-Tests, Erfassung, offene Ablage, Queue, Drift, Brücke zum Kern mit
+Platzhalter-Lauf; Details in `docs/APP.md`). M0 (bench, Formate, künstliche
+Testbons) ist fertig.
 
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
 | `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`) |
+| `crates/receipt-bridge/` | schmale Brücke App ↔ Kern (flutter_rust_bridge): OCR-JSON rein, Ergebnis-JSON raus |
+| `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern` |
 | `crates/bench/` | Befehlszeilenwerkzeug `bench` (Messlatte), Selbsttest in `tests/messlatte.rs` |
 | `schemas/` | JSON-Schemas: `ocr`, `truth`, `result` (+ `common`) |
 | `testbons/kuenstlich/` | **einziger** Ort für Bonbilder, `ocr.json`, `truth.json` (nur künstlich, vom Generator) |
@@ -24,7 +28,7 @@ künstliche Testbons, Erfassungsweg für das echte Set).
 | `android/ocr-erfassung/` | Android-App (nur Test) für ML-Kit-OCR im Emulator |
 | `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows) |
 | `berichte/referenz.json` | Referenzmessung für den Vergleich in der CI |
-| `docs/` | Konzept, Formate, Bench, Erfassung |
+| `docs/` | Konzept, Formate, Bench, Erfassung, App; `docs/bilder/ui/` Screenshots (Goldens) |
 
 ## Befehle
 ```sh
@@ -38,6 +42,15 @@ python3 tools/schemas/pruefe.py testbons/kuenstlich
 python3 tools/schutz/pruefe_repo.py                # Schutzprüfung wie in der CI
 python3 -m unittest discover -s tools/erfassung    # Erfassungswerkzeuge
 bash tools/erfassung/ocr_im_emulator.sh ORDNER -s emulator-5554  # ML-Kit-OCR (Gerät/Emulator)
+
+# App (Flutter 3.50.1, in app/)
+cargo build -p receipt-bridge                      # Rust-Bibliothek für den Brückentest
+cd app && flutter pub get && tool/format.sh && flutter analyze && flutter test
+flutter test --update-goldens                      # Goldens neu (Unterschiede ansehen!)
+flutter gen-l10n                                   # nach ARB-Änderungen
+dart run build_runner build -d                     # nach Änderungen an lib/daten/
+dart run drift_dev make-migrations                 # nach neuer schemaVersion
+flutter_rust_bridge_codegen generate               # nach Änderungen an receipt-bridge/src/api.rs
 ```
 
 ## Regeln
@@ -57,6 +70,14 @@ bash tools/erfassung/ocr_im_emulator.sh ORDNER -s emulator-5554  # ML-Kit-OCR (G
   ansehen; die CI prüft nur den Trainingsteil auf Verschlechterung.
 - Wird eine Engine besser: `berichte/referenz.json` im selben PR aus
   `messung/bericht.json` erneuern und die Kennzahlen im PR nennen.
-- UI-Texte (ab M1) nur über ARB-Dateien (de/en), nie fest im Code.
+- UI-Texte nur über ARB-Dateien (`app/lib/l10n`, de/en), nie fest im Code
+  (`test/texte_test.dart` prüft das).
+- UI nur mit Tokens aus `app/lib/design/`; feste Höhen, Tippflächen ≥ 48 dp.
+  Jede Komponente und jeder Screen hat Goldens (hell/dunkel, Schrift
+  1,0/1,3/2,0). Goldens nur mit Flutter 3.50.1 auf Linux erzeugen.
+- `extraction` wird nie überschrieben (Trigger); neue Schemaversion immer mit
+  Migration und Abzug in `app/drift_schemas/`.
+- Release-Signatur nur mit eigenem Schlüssel (`app/android/key.properties`,
+  nie einchecken); die CI baut nur Debug-APKs.
 - Im Repo `auto-kosten-tracker` wird nichts geändert; Übernahmen dorthin erst
   nach gemessener Überlegenheit.

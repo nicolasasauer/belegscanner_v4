@@ -1,0 +1,15 @@
+-- Regeln in der Datenbank selbst, damit auch spätere Code-Fehler sie nicht
+-- umgehen können.
+import 'tabellen.dart';
+
+-- Ein Erkennungslauf wird nie überschrieben (Konzept 9). Ein neuer Lauf ist
+-- eine neue Zeile; receipt.active_extraction_id zeigt auf den gültigen.
+CREATE TRIGGER extraction_nie_ueberschreiben BEFORE UPDATE ON extraction
+BEGIN
+  SELECT RAISE(ABORT, 'extraction wird nie überschrieben');
+END;
+
+-- Duplikatprüfung über SHA-256 der Originale.
+CREATE INDEX receipt_file_sha256 ON receipt_file (sha256, kind);
+CREATE INDEX item_receipt ON item (receipt_id, extraction_id, position);
+CREATE INDEX receipt_status ON receipt (status, deleted_at);

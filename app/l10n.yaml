@@ -1,0 +1,8 @@
+# Lokalisierung: alle UI-Texte stehen nur in den ARB-Dateien (de ist Standard).
+arb-dir: lib/l10n
+template-arb-file: app_de.arb
+output-dir: lib/l10n/generiert
+output-localization-file: texte.dart
+output-class: Texte
+nullable-getter: false
+preferred-supported-locales: [de]
