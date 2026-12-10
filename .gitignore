@@ -35,3 +35,4 @@ truth.entwurf.json
 .env
 *.keystore
 *.jks
+/mlkit/

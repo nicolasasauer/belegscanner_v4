@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>truth-Editor</title>
+<!--
+  Erfassungsvorlage für truth.json (docs/ERFASSUNG.md). Läuft lokal im Browser,
+  lädt nichts hoch und braucht kein Internet. Dateien öffnen: ocr.json, Seitenbilder
+  und optional truth.entwurf.json (von `bench draft`) oder eine vorhandene truth.json.
+-->
+<style>
+:root{--bg:#f6f7f9;--fg:#1b1b1f;--muted:#5f6368;--line:#d5d8dc;--card:#fff;--ok:#1e7d32;--bad:#b3261e;--accent:#3b5bdb;--sel:rgba(59,91,219,.25)}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#e3e3e8;--muted:#a0a4ab;--line:#33363c;--card:#1b1c20;--ok:#7bd88f;--bad:#ff8a80;--accent:#91a7ff;--sel:rgba(145,167,255,.3)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+h1{font-size:18px;margin:0 12px 0 0}label.file{display:inline-flex;gap:6px;align-items:center}
+main{display:flex;gap:16px;padding:16px;flex-wrap:wrap}#bild{flex:1 1 360px;min-width:300px;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+#rechts{flex:2 1 520px;min-width:300px}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 8px}input,select,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+button{cursor:pointer;background:var(--card)}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left}
+td input{width:100%}td.num input{text-align:right}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.grid label{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+svg rect.l{fill:transparent;stroke:#9aa0a6;stroke-width:1.5;cursor:pointer}svg rect.l.sel{fill:var(--sel);stroke:var(--accent);stroke-width:3}
+svg rect.src{fill:none;stroke:#1e7d32;stroke-width:3}svg rect.src.aktiv{stroke:#e8590c;stroke-width:5}
+tr.aktiv td{background:var(--sel)}.chips label{margin-right:10px;white-space:nowrap}.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>truth-Editor</h1>
+  <label class="file">Dateien öffnen <input type="file" id="dateien" multiple accept=".json,image/*"></label>
+  <span id="status" class="muted">ocr.json, seite-N.jpg und optional truth.entwurf.json wählen</span>
+  <button class="primary" id="speichern" disabled>truth.json speichern</button>
+</header>
+<main>
+  <div id="bild"><p class="muted" style="padding:12px">Noch kein Bild.</p></div>
+  <div id="rechts">
+    <section>
+      <h2>Auswahl im Bild</h2>
+      <p class="muted" id="auswahl">Zeilen im Bild antippen, dann: neue Position, Stelle setzen oder Zone setzen.</p>
+      <button id="neu">Neue Position aus Auswahl</button>
+      <button id="stelle">Stelle der gewählten Position setzen</button>
+      <select id="zone"><option value="kopf">Kopf</option><option value="positionen">Positionen</option><option value="summe">Summe</option><option value="zahlung">Zahlung</option><option value="mwst">MwSt</option><option value="fuss">Fuß</option></select>
+      <button id="zoneSetzen">Zone setzen</button>
+      <button id="leeren">Auswahl leeren</button>
+    </section>
+    <section>
+      <h2>Kopf, Summe, Zahlung</h2>
+      <div class="grid">
+        <label>Markt (wie gedruckt)<input id="markt"></label>
+        <label>Kette (optional)<input id="kette"></label>
+        <label>Datum<input id="datum" type="date"></label>
+        <label>Uhrzeit<input id="zeit" placeholder="HH:MM"></label>
+        <label>Summe (EUR)<input id="summe" inputmode="decimal"></label>
+        <label>Zahlart<select id="zahlart"><option value="">–</option><option>bar</option><option>karte</option><option>gutschein</option></select></label>
+        <label>Gegeben (bar)<input id="gegeben" inputmode="decimal"></label>
+        <label>Rückgeld<input id="rueckgeld" inputmode="decimal"></label>
+        <label>Kartenbetrag<input id="karte" inputmode="decimal"></label>
+        <label>Artikelanzahl (gedruckt)<input id="anzahl" inputmode="numeric"></label>
+      </div>
+    </section>
+    <section>
+      <h2>Positionen <span class="muted" id="zaehler"></span></h2>
+      <p class="muted">Wie gedruckt: zwei gleiche Zeilen = zwei Positionen. „2 x 1,29 / 2,58“ = eine Position mit Menge 2.</p>
+      <div class="wrap"><table id="pos"><thead><tr><th>#</th><th>Typ</th><th>Name</th><th>Menge</th><th>Einh.</th><th>Einzelpreis</th><th>Betrag</th><th>St.</th><th>Stelle</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button id="plus">+ leere Position</button>
+    </section>
+    <section>
+      <h2>MwSt-Tabelle</h2>
+      <div class="wrap"><table id="mwst"><thead><tr><th>Kennz.</th><th>Satz %</th><th>Netto</th><th>Steuer</th><th>Brutto</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button id="mwstPlus">+ Zeile</button>
+    </section>
+    <section>
+      <h2>Merkmale und Notiz</h2>
+      <div class="chips" id="tags"></div>
+      <p><label>Notiz <input id="notiz" style="width:100%"></label></p>
+    </section>
+    <section>
+      <h2>Prüfungen</h2>
+      <ul id="pruef"></ul>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const TYPEN = ["article","discount","coupon","deposit","deposit_return","storno","fee"];
+const TYP_DE = {article:"Artikel",discount:"Rabatt",coupon:"Coupon",deposit:"Pfand",deposit_return:"Leergut",storno:"Storno",fee:"Gebühr"};
+const TAGS = ["duplikate","menge","gewicht","rabatt","pfand","storno","mehrseitig","zerknittert","verblasst","ausland","ebon","gastro","tankstelle"];
+const $ = id => document.getElementById(id);
+let ocr = null, bilder = {}, truth = null, auswahl = new Set(), aktiv = -1;
+
+const euroZuCent = s => { if (s === "" || s == null) return null; const t = String(s).trim().replace(/\s/g,"").replace(/€|eur/i,""); const neg = /^-|-$/.test(t); const m = t.replace(/-/g,"").replace(",", ".").match(/^\d+(\.\d{1,2})?$/); if (!m) return NaN; const c = Math.round(parseFloat(m[0]) * 100); return neg ? -c : c; };
+const centZuEuro = c => c == null ? "" : (c < 0 ? "-" : "") + Math.floor(Math.abs(c)/100) + "," + String(Math.abs(c)%100).padStart(2,"0");
+const zahl = s => { if (s === "" || s == null) return null; const v = parseFloat(String(s).replace(",", ".")); return isNaN(v) ? NaN : v; };
+
+function leer(id) { return { schema_version:1, receipt_id:id, holdout:false, tags:[], store:{}, total_cents:0, tax:[], items:[], zones:[] }; }
+
+$("dateien").addEventListener("change", async ev => {
+  for (const f of ev.target.files) {
+    if (/\.json$/i.test(f.name)) {
+      const daten = JSON.parse(await f.text());
+      if (daten.pages) ocr = daten; else truth = daten;
+    } else {
+      bilder[f.name] = URL.createObjectURL(f);
+    }
+  }
+  if (!ocr) { $("status").textContent = "ocr.json fehlt"; return; }
+  if (!truth) truth = leer(ocr.receipt_id);
+  truth.receipt_id = ocr.receipt_id;
+  $("status").textContent = `Fall ${ocr.receipt_id}: ${ocr.pages.length} Seite(n), ${Object.keys(bilder).length} Bild(er)`;
+  $("speichern").disabled = false;
+  formularFuellen(); zeichnen(); pruefen();
+});
+
+function zeilen() { const out = []; for (const p of ocr.pages) for (const b of p.blocks) for (const l of b.lines) out.push({page:p.index, l}); return out; }
+
+function zeichnen() {
+  const box = $("bild"); box.innerHTML = "";
+  for (const p of ocr.pages) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${p.width} ${p.height}`); svg.style.width = "100%"; svg.style.display = "block";
+    if (p.image && bilder[p.image]) { const im = document.createElementNS(ns, "image"); im.setAttribute("href", bilder[p.image]); im.setAttribute("width", p.width); im.setAttribute("height", p.height); svg.appendChild(im); }
+    for (const b of p.blocks) for (const l of b.lines) {
+      const r = rect(ns, l.bbox, "l" + (auswahl.has(l.id) ? " sel" : ""));
+      const t = document.createElementNS(ns, "title"); t.textContent = l.text; r.appendChild(t);
+      r.addEventListener("click", () => { auswahl.has(l.id) ? auswahl.delete(l.id) : auswahl.add(l.id); zeichnen(); auswahlText(); });
+      svg.appendChild(r);
+    }
+    truth.items.forEach((it, i) => { if (it.source && it.source.page === p.index) svg.appendChild(rect(ns, it.source.bbox, "src" + (i === aktiv ? " aktiv" : ""))); });
+    box.appendChild(svg);
+  }
+}
+function rect(ns, bb, cls) { const r = document.createElementNS(ns, "rect"); r.setAttribute("x", bb.left); r.setAttribute("y", bb.top); r.setAttribute("width", Math.max(1, bb.right-bb.left)); r.setAttribute("height", Math.max(1, bb.bottom-bb.top)); r.setAttribute("class", cls); return r; }
+
+function gewaehlt() { return zeilen().filter(z => auswahl.has(z.l.id)); }
+function auswahlText() { const g = gewaehlt(); $("auswahl").textContent = g.length ? g.map(z => z.l.text).join(" · ") : "Zeilen im Bild antippen, dann: neue Position, Stelle setzen oder Zone setzen."; }
+function auswahlBox() {
+  const g = gewaehlt(); if (!g.length) return null;
+  const page = g[0].page; const bb = g.filter(z => z.page === page).map(z => z.l.bbox);
+  return { page, bbox: { left: Math.min(...bb.map(b=>b.left)), top: Math.min(...bb.map(b=>b.top)), right: Math.max(...bb.map(b=>b.right)), bottom: Math.max(...bb.map(b=>b.bottom)) } };
+}
+
+$("neu").onclick = () => {
+  const g = gewaehlt(); if (!g.length) return;
+  g.sort((a,b) => a.l.bbox.top - b.l.bbox.top || a.l.bbox.left - b.l.bbox.left);
+  const text = g.map(z => z.l.text).join(" ");
+  const betraege = [...text.matchAll(/(-?)(\d{1,5})[.,](\d{2})(-?)(?!\d)/g)];
+  let amount = 0; if (betraege.length) { const m = betraege[betraege.length-1]; amount = (parseInt(m[2])*100 + parseInt(m[3])) * ((m[1]||m[4]) ? -1 : 1); }
+  const steuer = (text.match(/\s([A-D12])\s*$/) || [])[1];
+  let name = text; if (betraege.length) name = text.slice(0, betraege[betraege.length-1].index);
+  name = name.replace(/\d+[.,]?\d*\s*(stk|kg)?\.?\s*[x×*]\s*\d+[.,]\d{2,3}.*/i, "").trim();
+  const it = { type: amount < 0 ? "discount" : "article", name, amount_cents: amount, source: auswahlBox() };
+  if (steuer) it.tax_code = steuer;
+  const mq = text.match(/(\d+(?:[.,]\d{1,3})?)\s*(stk|kg)?\.?\s*[x×*]\s*(\d+)[.,](\d{2})/i);
+  if (mq) { it.qty = parseFloat(mq[1].replace(",", ".")); it.unit = (mq[2]||"").toLowerCase() === "kg" ? "kg" : "stk"; it.unit_price_cents = parseInt(mq[3])*100 + parseInt(mq[4]); }
+  const pos = aktiv >= 0 ? aktiv + 1 : truth.items.length;
+  truth.items.splice(pos, 0, it); aktiv = pos; auswahl.clear();
+  tabelle(); zeichnen(); auswahlText(); pruefen();
+};
+$("stelle").onclick = () => { if (aktiv < 0) return; const b = auswahlBox(); if (!b) return; truth.items[aktiv].source = b; auswahl.clear(); tabelle(); zeichnen(); auswahlText(); };
+$("zoneSetzen").onclick = () => { const b = auswahlBox(); if (!b) return; const z = $("zone").value; truth.zones = (truth.zones||[]).filter(x => !(x.zone === z && x.page === b.page)); truth.zones.push({ zone: z, page: b.page, top: b.bbox.top, bottom: b.bbox.bottom }); auswahl.clear(); zeichnen(); auswahlText(); pruefen(); };
+$("leeren").onclick = () => { auswahl.clear(); zeichnen(); auswahlText(); };
+$("plus").onclick = () => { truth.items.push({ type:"article", name:"", amount_cents:0 }); tabelle(); pruefen(); };
+$("mwstPlus").onclick = () => { truth.tax.push({ code:"", rate_permille:190, gross_cents:0 }); mwstTabelle(); pruefen(); };
+
+function formularFuellen() {
+  $("markt").value = truth.store?.name || ""; $("kette").value = truth.store?.chain || "";
+  $("datum").value = truth.date || ""; $("zeit").value = truth.time || "";
+  $("summe").value = centZuEuro(truth.total_cents);
+  const p = truth.payment || {}; $("zahlart").value = p.method || ""; $("gegeben").value = centZuEuro(p.given_cents); $("rueckgeld").value = centZuEuro(p.change_cents); $("karte").value = centZuEuro(p.card_cents);
+  $("anzahl").value = truth.printed_item_count ?? "";
+  $("notiz").value = (truth.note || "").startsWith("ENTWURF") ? "" : (truth.note || "");
+  $("tags").innerHTML = TAGS.map(t => `<label><input type="checkbox" value="${t}" ${truth.tags?.includes(t) ? "checked" : ""}> ${t}</label>`).join("");
+  for (const id of ["markt","kette","datum","zeit","summe","zahlart","gegeben","rueckgeld","karte","anzahl","notiz"]) $(id).oninput = () => { formularLesen(); pruefen(); };
+  $("tags").onchange = () => { formularLesen(); };
+  tabelle(); mwstTabelle();
+}
+function formularLesen() {
+  truth.store = {}; if ($("markt").value) truth.store.name = $("markt").value; if ($("kette").value) truth.store.chain = $("kette").value;
+  truth.date = $("datum").value || undefined; truth.time = $("zeit").value || undefined;
+  truth.total_cents = euroZuCent($("summe").value) ?? 0;
+  const p = {}; if ($("zahlart").value) p.method = $("zahlart").value;
+  for (const [k, id] of [["given_cents","gegeben"],["change_cents","rueckgeld"],["card_cents","karte"]]) { const v = euroZuCent($(id).value); if (v != null && !isNaN(v)) p[k] = v; }
+  truth.payment = Object.keys(p).length ? p : undefined;
+  const n = parseInt($("anzahl").value); truth.printed_item_count = isNaN(n) ? undefined : n;
+  truth.note = $("notiz").value || undefined;
+  truth.tags = [...$("tags").querySelectorAll("input:checked")].map(i => i.value);
+}
+
+function tabelle() {
+  const tb = $("pos").querySelector("tbody"); tb.innerHTML = "";
+  truth.items.forEach((it, i) => {
+    const tr = document.createElement("tr"); if (i === aktiv) tr.className = "aktiv";
+    tr.innerHTML = `<td>${i+1}</td><td><select>${TYPEN.map(t => `<option value="${t}" ${t===it.type?"selected":""}>${TYP_DE[t]}</option>`).join("")}</select></td>
+      <td><input value="${(it.name||"").replace(/"/g,"&quot;")}"></td><td class="num"><input value="${it.qty ?? ""}" size="4"></td>
+      <td><select><option value=""></option><option ${it.unit==="stk"?"selected":""}>stk</option><option ${it.unit==="kg"?"selected":""}>kg</option><option ${it.unit==="l"?"selected":""}>l</option></select></td>
+      <td class="num"><input value="${centZuEuro(it.unit_price_cents)}" size="6"></td><td class="num"><input value="${centZuEuro(it.amount_cents)}" size="7"></td>
+      <td><input value="${it.tax_code ?? ""}" size="2"></td><td>${it.source ? "✓" : "<span class=bad>–</span>"}</td>
+      <td><button title="nach oben">↑</button><button title="löschen">✕</button></td>`;
+    const [typ, name, menge, einheit, ep, betrag, st] = tr.querySelectorAll("select, input");
+    const lesen = () => {
+      it.type = typ.value; it.name = name.value;
+      const q = zahl(menge.value); if (q == null || isNaN(q)) delete it.qty; else it.qty = q;
+      if (einheit.value) it.unit = einheit.value; else delete it.unit;
+      const p = euroZuCent(ep.value); if (p == null || isNaN(p)) delete it.unit_price_cents; else it.unit_price_cents = p;
+      const a = euroZuCent(betrag.value); it.amount_cents = (a == null || isNaN(a)) ? 0 : a;
+      if (st.value) it.tax_code = st.value; else delete it.tax_code;
+      pruefen();
+    };
+    for (const el of [typ, name, menge, einheit, ep, betrag, st]) el.addEventListener("input", lesen);
+    tr.addEventListener("focusin", () => { if (aktiv !== i) { aktiv = i; [...tb.children].forEach((r, j) => r.className = j === i ? "aktiv" : ""); zeichnen(); } });
+    const [hoch, weg] = tr.querySelectorAll("button");
+    hoch.onclick = () => { if (i > 0) { [truth.items[i-1], truth.items[i]] = [truth.items[i], truth.items[i-1]]; aktiv = i-1; tabelle(); zeichnen(); } };
+    weg.onclick = () => { truth.items.splice(i, 1); aktiv = -1; tabelle(); zeichnen(); pruefen(); };
+    tb.appendChild(tr);
+  });
+  $("zaehler").textContent = `(${truth.items.length})`;
+}
+
+function mwstTabelle() {
+  const tb = $("mwst").querySelector("tbody"); tb.innerHTML = "";
+  truth.tax.forEach((t, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><input value="${t.code ?? ""}" size="2"></td><td class="num"><input value="${(t.rate_permille/10).toString().replace(".", ",")}" size="4"></td>
+      <td class="num"><input value="${centZuEuro(t.net_cents)}" size="7"></td><td class="num"><input value="${centZuEuro(t.tax_cents)}" size="6"></td>
+      <td class="num"><input value="${centZuEuro(t.gross_cents)}" size="7"></td><td><button>✕</button></td>`;
+    const [code, satz, netto, steuer, brutto] = tr.querySelectorAll("input");
+    const lesen = () => {
+      if (code.value) t.code = code.value; else delete t.code;
+      t.rate_permille = Math.round((zahl(satz.value) || 0) * 10);
+      for (const [k, el] of [["net_cents", netto], ["tax_cents", steuer]]) { const v = euroZuCent(el.value); if (v == null || isNaN(v)) delete t[k]; else t[k] = v; }
+      t.gross_cents = euroZuCent(brutto.value) || 0; pruefen();
+    };
+    for (const el of [code, satz, netto, steuer, brutto]) el.addEventListener("input", lesen);
+    tr.querySelector("button").onclick = () => { truth.tax.splice(i, 1); mwstTabelle(); pruefen(); };
+    tb.appendChild(tr);
+  });
+}
+
+function pruefen() {
+  if (!truth) return;
+  const out = [];
+  const sum = truth.items.reduce((s, i) => s + (i.amount_cents || 0), 0);
+  out.push([sum === truth.total_cents, `Σ Positionen ${centZuEuro(sum)} = Summe ${centZuEuro(truth.total_cents)}`]);
+  for (const t of truth.tax) {
+    if (!t.code) continue;
+    const s = truth.items.filter(i => i.tax_code === t.code).reduce((a, i) => a + i.amount_cents, 0);
+    out.push([s === t.gross_cents, `Kennzeichen ${t.code}: Σ ${centZuEuro(s)} = Brutto ${centZuEuro(t.gross_cents)}`]);
+    if (t.net_cents != null && t.tax_cents != null) out.push([t.net_cents + t.tax_cents === t.gross_cents, `Kennzeichen ${t.code}: Netto + Steuer = Brutto`]);
+  }
+  if (truth.tax.length) { const g = truth.tax.reduce((a, t) => a + t.gross_cents, 0); out.push([g === truth.total_cents, `Σ MwSt-Brutto ${centZuEuro(g)} = Summe`]); }
+  truth.items.forEach((i, n) => { if (i.qty != null && i.unit_price_cents != null) { const e = Math.round(i.qty * i.unit_price_cents); const tol = Number.isInteger(i.qty) ? 0 : 1; out.push([Math.abs(e - Math.abs(i.amount_cents)) <= tol, `Position ${n+1}: Menge × Preis = Betrag`]); } });
+  const p = truth.payment || {};
+  if (p.given_cents != null) out.push([p.given_cents - (p.change_cents || 0) === truth.total_cents, "Gegeben − Rückgeld = Summe"]);
+  if (p.card_cents != null) out.push([p.card_cents === truth.total_cents, "Kartenbetrag = Summe"]);
+  const ohne = truth.items.filter(i => !i.source).length; out.push([ohne === 0, `${ohne} Position(en) ohne Stelle im Bild`]);
+  out.push([!!truth.date, "Datum gesetzt"]);
+  $("pruef").innerHTML = out.map(([ok, t]) => `<li class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"} ${t}</li>`).join("");
+}
+
+$("speichern").onclick = () => {
+  formularLesen();
+  const raus = JSON.parse(JSON.stringify(truth));
+  for (const k of Object.keys(raus)) if (raus[k] === undefined || raus[k] === null) delete raus[k];
+  raus.schema_version = 1;
+  const blob = new Blob([JSON.stringify(raus, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "truth.json"; a.click();
+};
+</script>
+</body>
+</html>
