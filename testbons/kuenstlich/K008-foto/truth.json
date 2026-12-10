@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K008-foto",
+  "group": "K008",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "storno",
+    "foto"
+  ],
+  "store": {
+    "name": "SPARKAUF"
+  },
+  "date": "2026-11-15",
+  "time": "12:30",
+  "currency": "EUR",
+  "total_cents": 327,
+  "tax": [
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 306,
+      "tax_cents": 21,
+      "gross_cents": 327
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 2000,
+    "change_cents": 1673
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "SCHOKOLADE",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 103.6,
+          "top": 304.5,
+          "right": 689.4,
+          "bottom": 346.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SCHOKOLADE",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 104.7,
+          "top": 335.9,
+          "right": 690.4,
+          "bottom": 377.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SCHOKOLADE",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 105.7,
+          "top": 367.2,
+          "right": 691.4,
+          "bottom": 408.9
+        }
+      }
+    },
+    {
+      "type": "storno",
+      "name": "STORNO SCHOKOLADE",
+      "amount_cents": -99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 106.7,
+          "top": 398.4,
+          "right": 692.4,
+          "bottom": 440.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GUMMIBAERCHEN",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 107.7,
+          "top": 429.9,
+          "right": 693.5,
+          "bottom": 471.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 108.7,
+          "top": 461.2,
+          "right": 694.5,
+          "bottom": 502.9
+        }
+      }
+    },
+    {
+      "type": "storno",
+      "name": "STORNO CHIPS",
+      "amount_cents": -179,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 109.8,
+          "top": 492.4,
+          "right": 695.5,
+          "bottom": 534.3
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 81.6,
+      "bottom": 320.1
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 301.0,
+      "bottom": 539.5
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 520.4,
+      "bottom": 602.2
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 583.1,
+      "bottom": 696.2
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 677.1,
+      "bottom": 790.2
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 771.2,
+      "bottom": 915.6
+    }
+  ],
+  "note": "zweimal Storno, gleiche Artikel"
+}

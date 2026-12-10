@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K009-flach",
+  "group": "K009",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "mehrseitig",
+    "flach"
+  ],
+  "store": {
+    "name": "FRISCHMARKT LINDENHOF"
+  },
+  "date": "2026-11-17",
+  "time": "19:55",
+  "currency": "EUR",
+  "total_cents": 4490,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 612,
+      "tax_cents": 116,
+      "gross_cents": 728
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 3516,
+      "tax_cents": 246,
+      "gross_cents": 3762
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 4490
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "MILCH 3,5% 1L",
+      "amount_cents": 119,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "QUARK",
+      "amount_cents": 79,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SAHNE",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAESE GOUDA",
+      "amount_cents": 249,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SALAMI",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SCHINKEN",
+      "amount_cents": 229,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 465,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 249,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROETCHEN",
+      "amount_cents": 35,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROETCHEN",
+      "amount_cents": 35,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MARMELADE",
+      "amount_cents": 189,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 585,
+          "right": 616,
+          "bottom": 605
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "HONIG",
+      "amount_cents": 499,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 615,
+          "right": 616,
+          "bottom": 635
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MUESLI",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 645,
+          "right": 616,
+          "bottom": 665
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "HAFERFLOCKEN",
+      "amount_cents": 79,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 675,
+          "right": 616,
+          "bottom": 695
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 135,
+          "right": 616,
+          "bottom": 155
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 165,
+          "right": 616,
+          "bottom": 185
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATENSOSSE",
+      "amount_cents": 149,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 195,
+          "right": 616,
+          "bottom": 215
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "OLIVENOEL",
+      "amount_cents": 699,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 225,
+          "right": 616,
+          "bottom": 245
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ESSIG",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 616,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SALZ",
+      "amount_cents": 49,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WASCHMITTEL",
+      "amount_cents": 599,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELI",
+      "amount_cents": 129,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 700
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 40,
+      "bottom": 370
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 370,
+      "bottom": 460
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 460,
+      "bottom": 520
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 520,
+      "bottom": 640
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 640,
+      "bottom": 940
+    }
+  ],
+  "note": "mehrseitig mit Überlappung"
+}

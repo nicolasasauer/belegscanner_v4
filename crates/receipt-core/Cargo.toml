@@ -1,0 +1,13 @@
+[package]
+name = "receipt-core"
+description = "Kern des Belegscanners: OCR-Datentypen, Beleg-Ergebnis, Prüfregeln und Engines"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true

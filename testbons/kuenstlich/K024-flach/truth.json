@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K024-flach",
+  "group": "K024",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "pfand",
+    "flach"
+  ],
+  "store": {
+    "name": "KLEINMARKT AM ECK"
+  },
+  "date": "2026-10-12",
+  "time": "19:17",
+  "currency": "EUR",
+  "total_cents": 2224,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 1428,
+      "tax_cents": 271,
+      "gross_cents": 1699
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 491,
+      "tax_cents": 34,
+      "gross_cents": 525
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 2224
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "MILCH 1,5% 1L",
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 476,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WEIN ROT",
+      "amount_cents": 499,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 476,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 476,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 476,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KUECHENROLLE",
+      "amount_cents": 249,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 476,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KUECHENROLLE",
+      "amount_cents": 249,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 476,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WEIN ROT",
+      "amount_cents": 499,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 476,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 465,
+          "right": 476,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 476,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 525,
+          "right": 476,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 476,
+          "bottom": 575
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 585,
+          "right": 476,
+          "bottom": 605
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 250
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 250,
+      "bottom": 610
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 610,
+      "bottom": 670
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 670,
+      "bottom": 730
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 730,
+      "bottom": 850
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 850,
+      "bottom": 1150
+    }
+  ],
+  "note": "Zufallsbon"
+}

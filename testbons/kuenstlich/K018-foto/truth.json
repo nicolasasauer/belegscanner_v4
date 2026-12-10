@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K018-foto",
+  "group": "K018",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "menge",
+    "foto"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-06",
+  "time": "13:35",
+  "currency": "EUR",
+  "total_cents": 3467,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 876,
+      "tax_cents": 167,
+      "gross_cents": 1043
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 2265,
+      "tax_cents": 159,
+      "gross_cents": 2424
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 3467
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 0.939,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 375,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.7,
+          "top": 336.1,
+          "right": 672.0,
+          "bottom": 390.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.7,
+          "top": 398.6,
+          "right": 672.0,
+          "bottom": 423.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 1.391,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 555,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.7,
+          "top": 428.4,
+          "right": 672.0,
+          "bottom": 483.0
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 356,
+      "tax_code": "B",
+      "qty": 4,
+      "unit": "stk",
+      "unit_price_cents": 89,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.6,
+          "top": 490.6,
+          "right": 671.9,
+          "bottom": 544.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 1.656,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 412,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.6,
+          "top": 552.1,
+          "right": 671.9,
+          "bottom": 606.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KUECHENROLLE",
+      "amount_cents": 249,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.5,
+          "top": 610.9,
+          "right": 671.8,
+          "bottom": 638.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SAFT 1L",
+      "amount_cents": 149,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.5,
+          "top": 643.9,
+          "right": 671.8,
+          "bottom": 669.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAESE",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.5,
+          "top": 675.6,
+          "right": 671.8,
+          "bottom": 700.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAESE",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.5,
+          "top": 706.3,
+          "right": 671.7,
+          "bottom": 731.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 645,
+      "tax_code": "A",
+      "qty": 5,
+      "unit": "stk",
+      "unit_price_cents": 129,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.4,
+          "top": 734.4,
+          "right": 671.7,
+          "bottom": 790.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "PAPRIKA",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.4,
+          "top": 797.8,
+          "right": 671.7,
+          "bottom": 823.6
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 89.5,
+      "bottom": 336.2
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 335.8,
+      "bottom": 828.7
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 828.2,
+      "bottom": 921.0
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 920.6,
+      "bottom": 982.6
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 982.1,
+      "bottom": 1105.7
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 1105.2,
+      "bottom": 1413.5
+    }
+  ],
+  "note": "Zufallsbon"
+}

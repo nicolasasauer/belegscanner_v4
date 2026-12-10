@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K001-flach",
+  "group": "K001",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "menge",
+    "pfand",
+    "flach"
+  ],
+  "store": {
+    "name": "FRISCHMARKT LINDENHOF"
+  },
+  "date": "2026-11-03",
+  "time": "14:12",
+  "currency": "EUR",
+  "total_cents": 995,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 292,
+      "tax_cents": 56,
+      "gross_cents": 348
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 605,
+      "tax_cents": 42,
+      "gross_cents": 647
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 2000,
+    "change_cents": 1005
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "MILCH 3,5% 1L",
+      "amount_cents": 119,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MILCH 3,5% 1L",
+      "amount_cents": 119,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROETCHEN",
+      "amount_cents": 210,
+      "tax_code": "B",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 35,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "APFELSAFT 1L",
+      "amount_cents": 149,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 465,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "APFELSAFT 1L",
+      "amount_cents": 149,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 550
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 550,
+      "bottom": 640
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 640,
+      "bottom": 730
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 730,
+      "bottom": 850
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 850,
+      "bottom": 970
+    }
+  ],
+  "note": "gleiche Artikel untereinander, Mengenzeile unter dem Artikel"
+}

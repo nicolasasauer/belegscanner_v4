@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K003-foto",
+  "group": "K003",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "menge",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "DROGERIE KAISERTAL"
+  },
+  "date": "2026-11-07",
+  "time": "17:03",
+  "currency": "EUR",
+  "total_cents": 997,
+  "tax": [
+    {
+      "code": "1",
+      "rate_permille": 190,
+      "net_cents": 838,
+      "tax_cents": 159,
+      "gross_cents": 997
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 997
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "ZAHNCREME",
+      "amount_cents": 145,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 82.5,
+          "top": 273.5,
+          "right": 689.1,
+          "bottom": 300.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ZAHNCREME",
+      "amount_cents": 145,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 82.4,
+          "top": 304.4,
+          "right": 689.0,
+          "bottom": 331.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ZAHNCREME",
+      "amount_cents": 145,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 82.3,
+          "top": 335.4,
+          "right": 688.9,
+          "bottom": 362.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SHAMPOO VOLUMEN",
+      "amount_cents": 295,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 82.1,
+          "top": 365.1,
+          "right": 688.8,
+          "bottom": 393.0
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -50,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 82.0,
+          "top": 396.5,
+          "right": 688.6,
+          "bottom": 424.0
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TASCHENTUECHER",
+      "amount_cents": 297,
+      "tax_code": "1",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 99,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 81.9,
+          "top": 426.9,
+          "right": 688.5,
+          "bottom": 454.9
+        }
+      }
+    },
+    {
+      "type": "fee",
+      "name": "TRAGETASCHE",
+      "amount_cents": 20,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 81.8,
+          "top": 458.6,
+          "right": 688.4,
+          "bottom": 485.9
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 86.5,
+      "bottom": 274.4
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 272.2,
+      "bottom": 491.0
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 488.8,
+      "bottom": 583.9
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 581.6,
+      "bottom": 645.8
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 643.5,
+      "bottom": 738.6
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 736.4,
+      "bottom": 1079.0
+    }
+  ],
+  "note": "Steuerkennzeichen 1/2, gleiche Artikel, Preisvorteil"
+}

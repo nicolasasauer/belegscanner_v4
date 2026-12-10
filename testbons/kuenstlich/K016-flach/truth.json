@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K016-flach",
+  "group": "K016",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "mehrseitig",
+    "pfand",
+    "rabatt",
+    "flach"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-04",
+  "time": "11:21",
+  "currency": "EUR",
+  "total_cents": 3090,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 296,
+      "tax_cents": 56,
+      "gross_cents": 352
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 2559,
+      "tax_cents": 179,
+      "gross_cents": 2738
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 4000,
+    "change_cents": 910
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 345,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 1.016,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 405,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MILCH 1,5% 1L",
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -21,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 465,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SAFT 1L",
+      "amount_cents": 149,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 585,
+          "right": 616,
+          "bottom": 605
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 0.31,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 124,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 615,
+          "right": 616,
+          "bottom": 635
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 165,
+          "right": 616,
+          "bottom": 185
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 195,
+          "right": 616,
+          "bottom": 215
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -11,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 56,
+          "top": 225,
+          "right": 616,
+          "bottom": 245
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 616,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 640
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 40,
+      "bottom": 340
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 340,
+      "bottom": 430
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 430,
+      "bottom": 520
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 520,
+      "bottom": 640
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 640,
+      "bottom": 760
+    }
+  ],
+  "note": "Zufallsbon"
+}

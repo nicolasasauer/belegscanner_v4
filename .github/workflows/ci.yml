@@ -1,0 +1,105 @@
+name: CI
+
+# Prüft jeden Pull Request und jeden Push auf main:
+# - Schutz: keine echten Bonbilder oder Soll-Dateien außerhalb von testbons/kuenstlich/
+# - Rust: Format, Clippy, Tests (inkl. Selbsttest der Messlatte)
+# - Testbons: Generator deterministisch, Schemas gültig
+# - Messung: bench auf den künstlichen Testbons, Vergleich mit berichte/referenz.json;
+#   der Trainingsteil darf nicht schlechter werden, der Holdout wird nur berichtet.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schutz:
+    name: Schutz (keine echten Belege)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Pillow für die EXIF-Prüfung
+        run: python3 -m pip install --quiet pillow
+      - name: Tests der Schutzprüfung
+        run: python3 -m unittest discover -s tools/schutz -v
+      - name: Schutzprüfung
+        run: python3 tools/schutz/pruefe_repo.py
+
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Werkzeugkette
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+          cargo --version
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --all --locked
+
+  testbons:
+    name: Testbons (Generator, Schemas)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: python3 -m pip install --quiet jsonschema numpy pillow
+      - name: Generator erzeugt genau die eingecheckten Dateien
+        run: python3 tools/testbons/erzeuge.py --pruefen
+      - name: Schemas
+        run: python3 tools/schemas/pruefe.py testbons/kuenstlich
+
+  messung:
+    name: Messung (bench)
+    runs-on: ubuntu-latest
+    needs: rust
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo build --release --locked -p bench
+      - name: Holdout-Vergabe stimmt
+        run: ./target/release/bench holdout --set testbons/kuenstlich --pruefen
+      - name: Grundmessung baseline-akt
+        run: |
+          ./target/release/bench measure --set testbons/kuenstlich --engine baseline-akt \
+            --out messung --vorher berichte/referenz.json --pruefe-regression
+      - name: Ergebnisse gegen Schema
+        if: always()
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 tools/schemas/pruefe.py --ergebnisse messung/ergebnisse
+      - name: Zusammenfassung
+        if: always()
+        run: cat messung/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: messbericht
+          path: |
+            messung/bericht.html
+            messung/bericht.json
+            messung/bericht.md
+            messung/ergebnisse/
+            testbons/kuenstlich/**/seite-*.*
+          retention-days: 30

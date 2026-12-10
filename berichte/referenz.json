@@ -1,0 +1,5137 @@
+{
+  "schema_version": 1,
+  "bench_version": "0.1.0",
+  "engine": "baseline-akt",
+  "engine_version": "0.1.0",
+  "set": "kuenstlich",
+  "summary": {
+    "alle": {
+      "cases": 48,
+      "missing_results": 0,
+      "truth_items": 462,
+      "result_items": 472,
+      "matched_items": 410,
+      "precision": 0.8686440677966102,
+      "recall": 0.8874458874458875,
+      "f1": 0.8779443254817987,
+      "f1_amount_only": 0.9464668094218416,
+      "qty_correct_rate": 0.9853658536585366,
+      "source_hit_rate": 0.9853658536585366,
+      "duplicate_groups": 64,
+      "duplicate_groups_short": 8,
+      "swallowed_duplicates": 14,
+      "phantoms": 62,
+      "phantoms_by_zone": {
+        "kopf": 3,
+        "positionen": 58,
+        "summe": 1
+      },
+      "total_hit_rate": 0.9375,
+      "tax_hit_rate": 0.8541666666666666,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.6666666666666666,
+      "false_green_rate": 0.0,
+      "green_rate": 0.6666666666666666,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.18222116666666668,
+      "cost_micro_eur_total": 0
+    },
+    "holdout": {
+      "cases": 8,
+      "missing_results": 0,
+      "truth_items": 80,
+      "result_items": 87,
+      "matched_items": 76,
+      "precision": 0.8735632183908046,
+      "recall": 0.95,
+      "f1": 0.9101796407185629,
+      "f1_amount_only": 0.9461077844311377,
+      "qty_correct_rate": 1.0,
+      "source_hit_rate": 1.0,
+      "duplicate_groups": 14,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms": 11,
+      "phantoms_by_zone": {
+        "positionen": 10,
+        "summe": 1
+      },
+      "total_hit_rate": 0.875,
+      "tax_hit_rate": 0.875,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.75,
+      "false_green_rate": 0.0,
+      "green_rate": 0.75,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.114810625,
+      "cost_micro_eur_total": 0
+    },
+    "training": {
+      "cases": 40,
+      "missing_results": 0,
+      "truth_items": 382,
+      "result_items": 385,
+      "matched_items": 334,
+      "precision": 0.8675324675324675,
+      "recall": 0.8743455497382199,
+      "f1": 0.8709256844850065,
+      "f1_amount_only": 0.9465449804432856,
+      "qty_correct_rate": 0.9820359281437125,
+      "source_hit_rate": 0.9820359281437125,
+      "duplicate_groups": 50,
+      "duplicate_groups_short": 8,
+      "swallowed_duplicates": 14,
+      "phantoms": 51,
+      "phantoms_by_zone": {
+        "kopf": 3,
+        "positionen": 48
+      },
+      "total_hit_rate": 0.95,
+      "tax_hit_rate": 0.85,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.65,
+      "false_green_rate": 0.0,
+      "green_rate": 0.65,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.19570327500000004,
+      "cost_micro_eur_total": 0
+    }
+  },
+  "by_tag": {
+    "duplikate": {
+      "cases": 36,
+      "missing_results": 0,
+      "truth_items": 398,
+      "result_items": 409,
+      "matched_items": 352,
+      "precision": 0.8606356968215159,
+      "recall": 0.8844221105527639,
+      "f1": 0.872366790582404,
+      "f1_amount_only": 0.9392812887236679,
+      "qty_correct_rate": 0.9829545454545454,
+      "source_hit_rate": 0.9829545454545454,
+      "duplicate_groups": 64,
+      "duplicate_groups_short": 8,
+      "swallowed_duplicates": 14,
+      "phantoms": 57,
+      "phantoms_by_zone": {
+        "kopf": 2,
+        "positionen": 54,
+        "summe": 1
+      },
+      "total_hit_rate": 0.9166666666666666,
+      "tax_hit_rate": 0.8611111111111112,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.6111111111111112,
+      "false_green_rate": 0.0,
+      "green_rate": 0.6111111111111112,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.21929577777777784,
+      "cost_micro_eur_total": 0
+    },
+    "flach": {
+      "cases": 24,
+      "missing_results": 0,
+      "truth_items": 231,
+      "result_items": 246,
+      "matched_items": 231,
+      "precision": 0.9390243902439024,
+      "recall": 1.0,
+      "f1": 0.9685534591194969,
+      "f1_amount_only": 0.9685534591194969,
+      "qty_correct_rate": 0.9913419913419913,
+      "source_hit_rate": 0.9956709956709957,
+      "duplicate_groups": 32,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms": 15,
+      "phantoms_by_zone": {
+        "positionen": 15
+      },
+      "total_hit_rate": 1.0,
+      "tax_hit_rate": 1.0,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.75,
+      "false_green_rate": 0.0,
+      "green_rate": 0.75,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.2728968333333334,
+      "cost_micro_eur_total": 0
+    },
+    "foto": {
+      "cases": 24,
+      "missing_results": 0,
+      "truth_items": 231,
+      "result_items": 226,
+      "matched_items": 179,
+      "precision": 0.7920353982300885,
+      "recall": 0.7748917748917749,
+      "f1": 0.7833698030634574,
+      "f1_amount_only": 0.9234135667396062,
+      "qty_correct_rate": 0.9776536312849162,
+      "source_hit_rate": 0.9720670391061452,
+      "duplicate_groups": 32,
+      "duplicate_groups_short": 8,
+      "swallowed_duplicates": 14,
+      "phantoms": 47,
+      "phantoms_by_zone": {
+        "kopf": 3,
+        "positionen": 43,
+        "summe": 1
+      },
+      "total_hit_rate": 0.875,
+      "tax_hit_rate": 0.7083333333333334,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.5833333333333334,
+      "false_green_rate": 0.0,
+      "green_rate": 0.5833333333333334,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.09154549999999999,
+      "cost_micro_eur_total": 0
+    },
+    "gewicht": {
+      "cases": 24,
+      "missing_results": 0,
+      "truth_items": 272,
+      "result_items": 296,
+      "matched_items": 251,
+      "precision": 0.847972972972973,
+      "recall": 0.9227941176470589,
+      "f1": 0.8838028169014085,
+      "f1_amount_only": 0.9471830985915493,
+      "qty_correct_rate": 0.9760956175298805,
+      "source_hit_rate": 0.9880478087649402,
+      "duplicate_groups": 34,
+      "duplicate_groups_short": 3,
+      "swallowed_duplicates": 4,
+      "phantoms": 45,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 43,
+        "summe": 1
+      },
+      "total_hit_rate": 0.875,
+      "tax_hit_rate": 0.8333333333333334,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.5833333333333334,
+      "false_green_rate": 0.0,
+      "green_rate": 0.5833333333333334,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.09870112499999999,
+      "cost_micro_eur_total": 0
+    },
+    "mehrseitig": {
+      "cases": 12,
+      "missing_results": 0,
+      "truth_items": 206,
+      "result_items": 222,
+      "matched_items": 174,
+      "precision": 0.7837837837837838,
+      "recall": 0.8446601941747572,
+      "f1": 0.8130841121495326,
+      "f1_amount_only": 0.8971962616822431,
+      "qty_correct_rate": 0.9655172413793104,
+      "source_hit_rate": 0.9655172413793104,
+      "duplicate_groups": 24,
+      "duplicate_groups_short": 4,
+      "swallowed_duplicates": 6,
+      "phantoms": 48,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 46,
+        "summe": 1
+      },
+      "total_hit_rate": 0.75,
+      "tax_hit_rate": 0.6666666666666666,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.0,
+      "false_green_rate": 0.0,
+      "green_rate": 0.0,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.1378330833333333,
+      "cost_micro_eur_total": 0
+    },
+    "menge": {
+      "cases": 22,
+      "missing_results": 0,
+      "truth_items": 214,
+      "result_items": 225,
+      "matched_items": 189,
+      "precision": 0.84,
+      "recall": 0.883177570093458,
+      "f1": 0.8610478359908884,
+      "f1_amount_only": 0.9658314350797266,
+      "qty_correct_rate": 0.9788359788359788,
+      "source_hit_rate": 0.9841269841269841,
+      "duplicate_groups": 24,
+      "duplicate_groups_short": 4,
+      "swallowed_duplicates": 6,
+      "phantoms": 36,
+      "phantoms_by_zone": {
+        "kopf": 3,
+        "positionen": 33
+      },
+      "total_hit_rate": 0.9545454545454546,
+      "tax_hit_rate": 0.7727272727272727,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.5909090909090909,
+      "false_green_rate": 0.0,
+      "green_rate": 0.5909090909090909,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.3033334545454545,
+      "cost_micro_eur_total": 0
+    },
+    "pfand": {
+      "cases": 18,
+      "missing_results": 0,
+      "truth_items": 206,
+      "result_items": 221,
+      "matched_items": 184,
+      "precision": 0.832579185520362,
+      "recall": 0.8932038834951457,
+      "f1": 0.8618266978922716,
+      "f1_amount_only": 0.9508196721311474,
+      "qty_correct_rate": 0.9728260869565217,
+      "source_hit_rate": 1.0,
+      "duplicate_groups": 36,
+      "duplicate_groups_short": 5,
+      "swallowed_duplicates": 8,
+      "phantoms": 37,
+      "phantoms_by_zone": {
+        "kopf": 2,
+        "positionen": 34,
+        "summe": 1
+      },
+      "total_hit_rate": 0.8888888888888888,
+      "tax_hit_rate": 0.7222222222222222,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.5555555555555556,
+      "false_green_rate": 0.0,
+      "green_rate": 0.5555555555555556,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.35859283333333347,
+      "cost_micro_eur_total": 0
+    },
+    "rabatt": {
+      "cases": 20,
+      "missing_results": 0,
+      "truth_items": 208,
+      "result_items": 225,
+      "matched_items": 191,
+      "precision": 0.8488888888888889,
+      "recall": 0.9182692307692307,
+      "f1": 0.8822170900692841,
+      "f1_amount_only": 0.9515011547344111,
+      "qty_correct_rate": 0.9685863874345549,
+      "source_hit_rate": 0.9842931937172775,
+      "duplicate_groups": 26,
+      "duplicate_groups_short": 3,
+      "swallowed_duplicates": 4,
+      "phantoms": 34,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 33
+      },
+      "total_hit_rate": 0.9,
+      "tax_hit_rate": 0.8,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.55,
+      "false_green_rate": 0.0,
+      "green_rate": 0.55,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.0925038,
+      "cost_micro_eur_total": 0
+    },
+    "storno": {
+      "cases": 8,
+      "missing_results": 0,
+      "truth_items": 60,
+      "result_items": 55,
+      "matched_items": 53,
+      "precision": 0.9636363636363636,
+      "recall": 0.8833333333333333,
+      "f1": 0.9217391304347826,
+      "f1_amount_only": 0.9565217391304348,
+      "qty_correct_rate": 1.0,
+      "source_hit_rate": 1.0,
+      "duplicate_groups": 10,
+      "duplicate_groups_short": 1,
+      "swallowed_duplicates": 3,
+      "phantoms": 2,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_hit_rate": 1.0,
+      "tax_hit_rate": 1.0,
+      "head_hit_rate": 1.0,
+      "fully_correct_rate": 0.875,
+      "false_green_rate": 0.0,
+      "green_rate": 0.875,
+      "flag_hit_rate": 1.0,
+      "runtime_ms_mean": 0.055096624999999996,
+      "cost_micro_eur_total": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "K001-flach",
+      "group": "K001",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "pfand",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 8,
+      "result_items": 8,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 8,
+      "duplicate_groups": 3,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 4.711754,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K001-foto",
+      "group": "K001",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "pfand",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 8,
+      "result_items": 8,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unmatched_result": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "matched_amount_only": 8,
+      "duplicate_groups": 3,
+      "duplicate_groups_short": 3,
+      "swallowed_duplicates": 5,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 6
+      },
+      "total_ok": true,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.159716,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K002-flach",
+      "group": "K002",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.169505,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K002-foto",
+      "group": "K002",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.071191,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K003-flach",
+      "group": "K003",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 7,
+      "result_items": 7,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 7,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.067073,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K003-foto",
+      "group": "K003",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 7,
+      "result_items": 7,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 7,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.054298,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K004-flach",
+      "group": "K004",
+      "holdout": false,
+      "tags": [
+        "storno",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.071197,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K004-foto",
+      "group": "K004",
+      "holdout": false,
+      "tags": [
+        "storno",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.050938,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K005-flach",
+      "group": "K005",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 7,
+      "result_items": 7,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 7,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.07116700000000001,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K005-foto",
+      "group": "K005",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 7,
+      "result_items": 7,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 7,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.054968,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K006-flach",
+      "group": "K006",
+      "holdout": false,
+      "tags": [
+        "menge",
+        "pfand",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.054334,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K006-foto",
+      "group": "K006",
+      "holdout": false,
+      "tags": [
+        "menge",
+        "pfand",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 6,
+      "result_items": 5,
+      "pairs": [],
+      "unmatched_truth": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unmatched_result": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 4
+      },
+      "total_ok": true,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.060232999999999995,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K007-flach",
+      "group": "K007",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.06593399999999999,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K007-foto",
+      "group": "K007",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.115606,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K008-flach",
+      "group": "K008",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "storno",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 7,
+      "result_items": 7,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 7,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.0534,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K008-foto",
+      "group": "K008",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "storno",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 7,
+      "result_items": 2,
+      "pairs": [],
+      "unmatched_truth": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "unmatched_result": [
+        0,
+        1
+      ],
+      "matched_amount_only": 2,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 1,
+      "swallowed_duplicates": 3,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.043017,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K009-flach",
+      "group": "K009",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "mehrseitig",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 22,
+      "result_items": 25,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 13,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 19,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 17,
+          "result": 20,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 18,
+          "result": 21,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 19,
+          "result": 22,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 20,
+          "result": 23,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 21,
+          "result": 24,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        14,
+        15,
+        16
+      ],
+      "matched_amount_only": 22,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 3
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.13261499999999998,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K009-foto",
+      "group": "K009",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "mehrseitig",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 22,
+      "result_items": 11,
+      "pairs": [
+        {
+          "truth": 11,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        },
+        {
+          "truth": 12,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        },
+        {
+          "truth": 13,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        },
+        {
+          "truth": 14,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 17,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 18,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 19,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 20,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 21,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "unmatched_result": [],
+      "matched_amount_only": 11,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 1,
+      "swallowed_duplicates": 2,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.092541,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K010-flach",
+      "group": "K010",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "pfand",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 13,
+      "result_items": 16,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 13,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 14,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        9,
+        10,
+        11
+      ],
+      "matched_amount_only": 13,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 3
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.093815,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K010-foto",
+      "group": "K010",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "pfand",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 13,
+      "result_items": 17,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 0.875,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "unmatched_result": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "matched_amount_only": 12,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 7,
+        "summe": 1
+      },
+      "total_ok": false,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.445548,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K011-flach",
+      "group": "K011",
+      "holdout": false,
+      "tags": [
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.121338,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K011-foto",
+      "group": "K011",
+      "holdout": false,
+      "tags": [
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 0.9090909090909091,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.07557499999999999,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K012-flach",
+      "group": "K012",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 3,
+      "result_items": 3,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 3,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.044438,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K012-foto",
+      "group": "K012",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 3,
+      "result_items": 3,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 3,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.036499,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K013-flach",
+      "group": "K013",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "pfand",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 20,
+      "result_items": 22,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 16,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 17,
+          "result": 19,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 18,
+          "result": 20,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 19,
+          "result": 21,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        13,
+        14
+      ],
+      "matched_amount_only": 20,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.113167,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K013-foto",
+      "group": "K013",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "pfand",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 20,
+      "result_items": 22,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 16,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 17,
+          "result": 19,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 18,
+          "result": 20,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 19,
+          "result": 21,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        13,
+        14
+      ],
+      "matched_amount_only": 20,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_ok": true,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.105889,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K014-flach",
+      "group": "K014",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "pfand",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 9,
+      "result_items": 9,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 9,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.058341,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K014-foto",
+      "group": "K014",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "pfand",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 9,
+      "result_items": 9,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 9,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.059406,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K015-flach",
+      "group": "K015",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "menge",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 8,
+      "result_items": 8,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 8,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.06132,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K015-foto",
+      "group": "K015",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "menge",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 8,
+      "result_items": 8,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 8,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.058654,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K016-flach",
+      "group": "K016",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "pfand",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 17,
+      "result_items": 20,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 14,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 16,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 19,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        11,
+        12,
+        13
+      ],
+      "matched_amount_only": 17,
+      "duplicate_groups": 4,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 3
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.113965,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K016-foto",
+      "group": "K016",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "pfand",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 17,
+      "result_items": 19,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "unmatched_result": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "matched_amount_only": 16,
+      "duplicate_groups": 4,
+      "duplicate_groups_short": 2,
+      "swallowed_duplicates": 3,
+      "phantoms_by_zone": {
+        "positionen": 7
+      },
+      "total_ok": false,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.093446,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K017-flach",
+      "group": "K017",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.043119,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K017-foto",
+      "group": "K017",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 5,
+      "result_items": 5,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 5,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.040595,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K018-flach",
+      "group": "K018",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "menge",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 11,
+      "result_items": 11,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 11,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.073464,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K018-foto",
+      "group": "K018",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "menge",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 11,
+      "result_items": 11,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 11,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.07127399999999999,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K019-flach",
+      "group": "K019",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "pfand",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.050433000000000006,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K019-foto",
+      "group": "K019",
+      "holdout": false,
+      "tags": [
+        "gewicht",
+        "pfand",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 0,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.04351,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K020-flach",
+      "group": "K020",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 17,
+      "result_items": 19,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 13,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 14,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 16,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        10,
+        11
+      ],
+      "matched_amount_only": 17,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.097899,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K020-foto",
+      "group": "K020",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 17,
+      "result_items": 19,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": false,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 13,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 14,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 14,
+          "result": 16,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 15,
+          "result": 17,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 16,
+          "result": 18,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [
+        1
+      ],
+      "unmatched_result": [
+        1,
+        10,
+        11
+      ],
+      "matched_amount_only": 17,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 3
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.129136,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K021-flach",
+      "group": "K021",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "pfand",
+        "storno",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 12,
+      "result_items": 12,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 12,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.06926,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K021-foto",
+      "group": "K021",
+      "holdout": true,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "pfand",
+        "storno",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 12,
+      "result_items": 12,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 0.875,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 0.9333333333333333,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 12,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.063753,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K022-flach",
+      "group": "K022",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "storno",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.046749000000000006,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K022-foto",
+      "group": "K022",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "storno",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 6,
+      "result_items": 6,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 6,
+      "duplicate_groups": 2,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.042459,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K023-flach",
+      "group": "K023",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "rabatt",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 14,
+      "result_items": 16,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        },
+        {
+          "truth": 10,
+          "result": 12,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 13,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 12,
+          "result": 14,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 13,
+          "result": 15,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [
+        9,
+        10
+      ],
+      "matched_amount_only": 14,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {
+        "positionen": 2
+      },
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.089843,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K023-foto",
+      "group": "K023",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "gewicht",
+        "mehrseitig",
+        "menge",
+        "rabatt",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "needs_review",
+      "truth_items": 14,
+      "result_items": 16,
+      "pairs": [
+        {
+          "truth": 3,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        },
+        {
+          "truth": 7,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": false
+        }
+      ],
+      "unmatched_truth": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "unmatched_result": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        13,
+        14,
+        15
+      ],
+      "matched_amount_only": 13,
+      "duplicate_groups": 1,
+      "duplicate_groups_short": 1,
+      "swallowed_duplicates": 1,
+      "phantoms_by_zone": {
+        "kopf": 1,
+        "positionen": 12
+      },
+      "total_ok": false,
+      "tax_ok": false,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": false,
+      "fully_correct": false,
+      "green": false,
+      "false_green": false,
+      "flagged": true,
+      "runtime_ms": 0.146133,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K024-flach",
+      "group": "K024",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "pfand",
+        "flach"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 12,
+      "result_items": 12,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 12,
+      "duplicate_groups": 4,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.075394,
+      "cost_micro_eur": 0
+    },
+    {
+      "id": "K024-foto",
+      "group": "K024",
+      "holdout": false,
+      "tags": [
+        "duplikate",
+        "pfand",
+        "foto"
+      ],
+      "missing_result": false,
+      "status": "ok",
+      "truth_items": 12,
+      "result_items": 12,
+      "pairs": [
+        {
+          "truth": 0,
+          "result": 0,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 1,
+          "result": 1,
+          "name_similarity": 0.875,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 2,
+          "result": 2,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 3,
+          "result": 3,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 4,
+          "result": 4,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 5,
+          "result": 5,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 6,
+          "result": 6,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 7,
+          "result": 7,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 8,
+          "result": 8,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 9,
+          "result": 9,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 10,
+          "result": 10,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        },
+        {
+          "truth": 11,
+          "result": 11,
+          "name_similarity": 1.0,
+          "qty_ok": true,
+          "source_ok": true
+        }
+      ],
+      "unmatched_truth": [],
+      "unmatched_result": [],
+      "matched_amount_only": 12,
+      "duplicate_groups": 4,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms_by_zone": {},
+      "total_ok": true,
+      "tax_ok": true,
+      "store_ok": true,
+      "date_ok": true,
+      "head_ok": true,
+      "items_ok": true,
+      "fully_correct": true,
+      "green": true,
+      "false_green": false,
+      "flagged": false,
+      "runtime_ms": 0.082707,
+      "cost_micro_eur": 0
+    }
+  ]
+}

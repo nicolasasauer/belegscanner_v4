@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K006-foto",
+  "group": "K006",
+  "holdout": false,
+  "tags": [
+    "menge",
+    "pfand",
+    "foto"
+  ],
+  "store": {
+    "name": "FRISCHMARKT LINDENHOF"
+  },
+  "date": "2026-11-12",
+  "time": "18:02",
+  "currency": "EUR",
+  "total_cents": 323,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 145,
+      "tax_cents": 28,
+      "gross_cents": 173
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 140,
+      "tax_cents": 10,
+      "gross_cents": 150
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 5000,
+    "change_cents": 4677
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "WASSER 1,5L",
+      "amount_cents": 150,
+      "tax_code": "B",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 25,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 48.7,
+          "top": 328.7,
+          "right": 602.7,
+          "bottom": 382.3
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand Kiste",
+      "amount_cents": 150,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 73.2,
+          "top": 386.1,
+          "right": 600.8,
+          "bottom": 422.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "COLA 1L",
+      "amount_cents": 119,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 45.9,
+          "top": 413.3,
+          "right": 599.8,
+          "bottom": 450.7
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 71.3,
+          "top": 442.5,
+          "right": 598.9,
+          "bottom": 478.9
+        }
+      }
+    },
+    {
+      "type": "deposit_return",
+      "name": "Leergut",
+      "amount_cents": -300,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 44.0,
+          "top": 469.8,
+          "right": 597.9,
+          "bottom": 507.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 43.0,
+          "top": 498.0,
+          "right": 597.0,
+          "bottom": 535.4
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 98.1,
+      "bottom": 342.5
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 323.9,
+      "bottom": 540.1
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 521.6,
+      "bottom": 624.8
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 606.3,
+      "bottom": 709.5
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 690.9,
+      "bottom": 822.4
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 803.9,
+      "bottom": 935.3
+    }
+  ],
+  "note": "Pfand und Leergut, Getränkekiste"
+}

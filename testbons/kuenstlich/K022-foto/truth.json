@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K022-foto",
+  "group": "K022",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "storno",
+    "foto"
+  ],
+  "store": {
+    "name": "SPARKAUF"
+  },
+  "date": "2026-10-10",
+  "time": "17:03",
+  "currency": "EUR",
+  "total_cents": 856,
+  "tax": [
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 800,
+      "tax_cents": 56,
+      "gross_cents": 856
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 856
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 85.7,
+          "top": 291.1,
+          "right": 639.0,
+          "bottom": 316.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 85.4,
+          "top": 320.8,
+          "right": 638.7,
+          "bottom": 345.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 85.2,
+          "top": 350.5,
+          "right": 638.5,
+          "bottom": 375.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 84.9,
+          "top": 380.0,
+          "right": 638.2,
+          "bottom": 405.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 84.6,
+          "top": 409.6,
+          "right": 637.9,
+          "bottom": 434.7
+        }
+      }
+    },
+    {
+      "type": "storno",
+      "name": "STORNO KAFFEE",
+      "amount_cents": -549,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 84.4,
+          "top": 439.3,
+          "right": 637.7,
+          "bottom": 464.4
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 79.1,
+      "bottom": 291.5
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 286.6,
+      "bottom": 469.3
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 464.3,
+      "bottom": 528.6
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 523.6,
+      "bottom": 587.8
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 582.9,
+      "bottom": 676.7
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 671.8,
+      "bottom": 973.0
+    }
+  ],
+  "note": "Zufallsbon"
+}

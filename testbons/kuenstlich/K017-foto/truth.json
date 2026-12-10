@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K017-foto",
+  "group": "K017",
+  "holdout": false,
+  "tags": [
+    "gewicht",
+    "foto"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-05",
+  "time": "12:28",
+  "currency": "EUR",
+  "total_cents": 929,
+  "tax": [
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 868,
+      "tax_cents": 61,
+      "gross_cents": 929
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 1000,
+    "change_cents": 71
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56.7,
+          "top": 349.5,
+          "right": 665.1,
+          "bottom": 385.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 55.9,
+          "top": 380.5,
+          "right": 664.3,
+          "bottom": 416.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 0.815,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 203,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 55.1,
+          "top": 411.5,
+          "right": 663.5,
+          "bottom": 472.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 53.5,
+          "top": 473.6,
+          "right": 661.9,
+          "bottom": 509.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 52.7,
+          "top": 504.6,
+          "right": 661.1,
+          "bottom": 540.9
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 96.3,
+      "bottom": 360.0
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 344.3,
+      "bottom": 546.1
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 530.4,
+      "bottom": 639.1
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 623.4,
+      "bottom": 732.2
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 716.5,
+      "bottom": 825.2
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 809.5,
+      "bottom": 949.2
+    }
+  ],
+  "note": "Zufallsbon"
+}

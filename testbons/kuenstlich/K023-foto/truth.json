@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K023-foto",
+  "group": "K023",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "mehrseitig",
+    "menge",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "SPARKAUF"
+  },
+  "date": "2026-10-11",
+  "time": "18:10",
+  "currency": "EUR",
+  "total_cents": 4613,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 434,
+      "tax_cents": 83,
+      "gross_cents": 517
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 3828,
+      "tax_cents": 268,
+      "gross_cents": 4096
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 5000,
+    "change_cents": 387
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 83.5,
+          "top": 248.4,
+          "right": 599.4,
+          "bottom": 286.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 84.6,
+          "top": 276.0,
+          "right": 600.5,
+          "bottom": 314.3
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 0.392,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 98,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 85.7,
+          "top": 314.6,
+          "right": 602.6,
+          "bottom": 369.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 87.8,
+          "top": 358.8,
+          "right": 603.7,
+          "bottom": 397.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TEE",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 88.9,
+          "top": 386.4,
+          "right": 604.8,
+          "bottom": 424.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 89.9,
+          "top": 414.0,
+          "right": 605.8,
+          "bottom": 452.3
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 774,
+      "tax_code": "B",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 129,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 91.0,
+          "top": 458.9,
+          "right": 608.0,
+          "bottom": 507.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 93.1,
+          "top": 496.8,
+          "right": 609.0,
+          "bottom": 535.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 94.2,
+          "top": 524.4,
+          "right": 610.1,
+          "bottom": 562.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 177,
+      "tax_code": "B",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 59,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 95.3,
+          "top": 569.3,
+          "right": 199.1,
+          "bottom": 590.3
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 1495,
+      "tax_code": "B",
+      "qty": 5,
+      "unit": "stk",
+      "unit_price_cents": 299,
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 94.8,
+          "top": 205.9,
+          "right": 628.2,
+          "bottom": 261.3
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MILCH 1,5% 1L",
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 96.8,
+          "top": 252.2,
+          "right": 629.1,
+          "bottom": 289.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SEIFE",
+      "amount_cents": 534,
+      "tax_code": "A",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 89,
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 97.7,
+          "top": 291.4,
+          "right": 631.1,
+          "bottom": 346.7
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -17,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 126.2,
+          "top": 337.6,
+          "right": 632.0,
+          "bottom": 373.0
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 50.6,
+      "bottom": 263.7
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 243.8,
+      "bottom": 594.9
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 77.2,
+      "bottom": 380.0
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 362.1,
+      "bottom": 436.9
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 419.1,
+      "bottom": 522.4
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 504.5,
+      "bottom": 636.3
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 618.5,
+      "bottom": 750.3
+    }
+  ],
+  "note": "Zufallsbon"
+}
