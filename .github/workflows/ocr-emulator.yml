@@ -59,9 +59,11 @@ jobs:
         run: ./gradlew --no-daemon -q assembleDebug assembleDebugAndroidTest
 
       - name: Emulator starten
+        timeout-minutes: 15
         run: bash tools/erfassung/emulator_starten.sh 34
 
       - name: OCR mit ML Kit
+        timeout-minutes: 30
         run: bash tools/erfassung/ocr_im_emulator.sh mlkit/faelle
 
       - name: Fixtures gegen Schema

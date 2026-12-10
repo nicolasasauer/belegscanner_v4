@@ -15,27 +15,45 @@ fi
 bin="$sdk/cmdline-tools/latest/bin"
 image="system-images;android-$api;google_apis;x86_64"
 
+echo "SDK-Pakete installieren …"
 yes | "$bin/sdkmanager" --licenses >/dev/null || true
 "$bin/sdkmanager" --install "emulator" "platform-tools" "$image" >/dev/null
+echo "AVD anlegen …"
 echo "no" | "$bin/avdmanager" create avd --force -n ocr -k "$image" -d pixel_6 >/dev/null
 
 export PATH="$sdk/emulator:$sdk/platform-tools:$PATH"
+log="${RUNNER_TEMP:-/tmp}/emulator.log"
+echo "Emulator: $(emulator -version 2>/dev/null | head -1)"
+emulator -list-avds
+ls -l /dev/kvm || true
+adb start-server >/dev/null
 nohup emulator -avd ocr -no-window -no-audio -no-boot-anim -no-snapshot \
   -gpu swiftshader_indirect -memory 4096 -camera-back none -camera-front none \
-  >"${RUNNER_TEMP:-/tmp}/emulator.log" 2>&1 &
+  -accel on >"$log" 2>&1 &
+pid=$!
 
-adb wait-for-device
-for i in $(seq 1 180); do
-  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+abbruch() {
+  echo "Emulator nicht bereit: $1" >&2
+  tail -80 "$log" >&2 || true
+  adb devices >&2 || true
+  kill "$pid" 2>/dev/null || true
+  exit 1
+}
+
+# Höchstens 10 Minuten bis zum fertigen Start; nie ohne Zeitlimit warten.
+bereit=""
+for i in $(seq 1 120); do
+  kill -0 "$pid" 2>/dev/null || abbruch "Prozess beendet"
+  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+    bereit=1
     break
   fi
-  sleep 2
+  if [ $((i % 12)) -eq 0 ]; then
+    echo "… warte seit $((i * 5)) s: $(adb devices | sed -n 2p)"
+  fi
+  sleep 5
 done
-if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; then
-  echo "Emulator nicht gebootet:" >&2
-  tail -50 "${RUNNER_TEMP:-/tmp}/emulator.log" >&2
-  exit 1
-fi
+[ -n "$bereit" ] || abbruch "Zeitlimit"
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0

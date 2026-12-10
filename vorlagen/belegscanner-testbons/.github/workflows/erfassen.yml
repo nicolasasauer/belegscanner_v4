@@ -74,10 +74,12 @@ jobs:
 
       - name: Emulator starten
         if: steps.neu.outputs.faelle != ''
+        timeout-minutes: 15
         run: bash werkzeug/tools/erfassung/emulator_starten.sh 34
 
       - name: OCR mit ML Kit
         if: steps.neu.outputs.faelle != ''
+        timeout-minutes: 45
         run: bash werkzeug/tools/erfassung/ocr_im_emulator.sh faelle
 
       - name: Schwärzen und truth-Entwurf
