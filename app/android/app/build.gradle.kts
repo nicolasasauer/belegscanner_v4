@@ -16,7 +16,8 @@ val schluessel = Properties().apply {
 
 android {
     namespace = "de.belegscanner.app"
-    compileSdk = flutter.compileSdkVersion
+    // receive_sharing_intent 1.9 verlangt compileSdk 37 (targetSdk bleibt beim Flutter-Standard).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
