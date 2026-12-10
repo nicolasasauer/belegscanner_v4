@@ -190,7 +190,23 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
       - run: flutter pub get
-      - run: flutter build apk --debug
+      - name: Debug-APK bauen
+        # Maven Central antwortet GitHub-Runnern zeitweise mit 429 (Too Many
+        # Requests). Nur bei solchen Netzwerkfehlern wird mit Wartezeit
+        # wiederholt; jeder andere Fehler bricht sofort ab.
+        run: |
+          set -o pipefail
+          for versuch in 1 2 3; do
+            if flutter build apk --debug 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+              exit 0
+            fi
+            if ! grep -qE 'status code 429|Too Many Requests|Could not GET|Connection reset|timed out' "$RUNNER_TEMP/build.log"; then
+              exit 1
+            fi
+            echo "::warning::Netzwerkfehler beim Laden der Gradle-Abhängigkeiten (Versuch $versuch), warte und wiederhole"
+            sleep $((versuch * 60))
+          done
+          exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: belegscanner-debug-apk
