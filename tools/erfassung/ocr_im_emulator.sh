@@ -30,8 +30,14 @@ if [ -z "$ordner" ] || [ ! -d "$ordner" ]; then
   exit 2
 fi
 port="${OCR_PORT:-8765}"
-adb=(adb)
-if [ -n "$geraet" ]; then adb=(adb -s "$geraet"); fi
+# adb aus dem PATH, sonst aus dem Android-SDK (auf GitHub-Runnern nicht im PATH).
+adb_bin="adb"
+if ! command -v adb >/dev/null 2>&1; then
+  sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
+  adb_bin="$sdk/platform-tools/adb"
+fi
+adb=("$adb_bin")
+if [ -n "$geraet" ]; then adb=("$adb_bin" -s "$geraet"); fi
 
 server=""
 aufraeumen() {
