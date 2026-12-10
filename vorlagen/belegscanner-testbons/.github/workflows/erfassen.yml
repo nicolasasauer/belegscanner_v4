@@ -1,0 +1,108 @@
+name: Erfassen
+
+# Neue Fotos in eingang/ werden zu Fällen in faelle/R###/:
+#   1. vorbereiten: Drehung aus EXIF, alle Metadaten (auch GPS) entfernen
+#   2. OCR mit echtem ML Kit im Android-Emulator (GitHub-Runner, kein eigener Rechner)
+#   3. schwärzen: Karten-, Kunden-, Payback-, TA-Nummern und Namen in Bild und OCR
+#   4. Entwurf der truth.json (truth.entwurf.json) zum Prüfen
+# Danach wird alles eingecheckt und eingang/ geleert.
+# Das Werkzeug kommt aus dem öffentlichen Repo belegscanner_v4 (nur lesen).
+on:
+  push:
+    branches: [main]
+    paths: ["eingang/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: erfassen
+  cancel-in-progress: false
+
+jobs:
+  erfassen:
+    name: Fotos erfassen
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Werkzeug holen (öffentlich, nur lesen)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: nicolasasauer/belegscanner_v4
+          ref: main
+          path: werkzeug
+          persist-credentials: false
+
+      - name: Python-Pakete
+        run: python3 -m pip install --quiet pillow pillow-heif numpy
+
+      - name: Fotos vorbereiten
+        run: python3 werkzeug/tools/erfassung/vorbereiten.py --eingang eingang --faelle faelle --entfernen
+
+      - name: Neue Fälle ermitteln
+        id: neu
+        run: |
+          neu=""
+          for d in faelle/*/; do
+            [ -d "$d" ] || continue
+            [ -f "$d/ocr.json" ] || neu="$neu $(basename "$d")"
+          done
+          echo "faelle=${neu# }" >> "$GITHUB_OUTPUT"
+          echo "Neue Fälle: ${neu:-keine}"
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        if: steps.neu.outputs.faelle != ''
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: KVM für den Emulator freigeben
+        if: steps.neu.outputs.faelle != ''
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Erfassungs-App bauen
+        if: steps.neu.outputs.faelle != ''
+        working-directory: werkzeug/android/ocr-erfassung
+        run: ./gradlew --no-daemon -q assembleDebug assembleDebugAndroidTest
+
+      - name: Emulator starten
+        if: steps.neu.outputs.faelle != ''
+        timeout-minutes: 15
+        run: bash werkzeug/tools/erfassung/emulator_starten.sh 34
+
+      - name: OCR mit ML Kit
+        if: steps.neu.outputs.faelle != ''
+        timeout-minutes: 45
+        run: bash werkzeug/tools/erfassung/ocr_im_emulator.sh faelle
+
+      - name: Schwärzen und truth-Entwurf
+        if: steps.neu.outputs.faelle != ''
+        run: |
+          cargo build --release --locked --manifest-path werkzeug/Cargo.toml -p bench
+          for f in ${{ steps.neu.outputs.faelle }}; do
+            python3 werkzeug/tools/erfassung/schwaerzen.py "faelle/$f" --auto
+            werkzeug/target/release/bench draft --fall "faelle/$f"
+          done
+
+      - name: Einchecken
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A eingang faelle
+          if git diff --cached --quiet; then
+            echo "Nichts Neues."
+            exit 0
+          fi
+          git commit -m "Erfasst: ${{ steps.neu.outputs.faelle }}"
+          git push origin HEAD:main
+
+      - name: Emulator-Protokoll bei Fehler
+        if: failure()
+        run: tail -100 "$RUNNER_TEMP/emulator.log" || true

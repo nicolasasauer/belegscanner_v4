@@ -1,0 +1,55 @@
+name: Messen
+
+# Misst die Engines aus belegscanner_v4 auf dem echten Set (alle Fälle mit
+# truth.json). Bericht als Artefakt (privat) und in der Zusammenfassung des
+# Laufs. Der Holdout (etwa 20 %, fest je Fall) wird nur für den Lauf gesetzt.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "faelle/**/truth.json"
+      - "berichte/**"
+      - ".github/workflows/messen.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1" # montags: neuen Stand des Werkzeugs messen
+
+permissions:
+  contents: read
+
+jobs:
+  messen:
+    name: bench auf dem echten Set
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Werkzeug holen (öffentlich, nur lesen)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: nicolasasauer/belegscanner_v4
+          ref: main
+          path: werkzeug
+          persist-credentials: false
+
+      - name: bench bauen
+        run: cargo build --release --locked --manifest-path werkzeug/Cargo.toml -p bench
+
+      - name: Holdout setzen (nur für diesen Lauf)
+        run: werkzeug/target/release/bench holdout --set faelle --schreiben
+
+      - name: Messen
+        run: |
+          vorher=""
+          [ -f berichte/referenz.json ] && vorher="--vorher berichte/referenz.json"
+          werkzeug/target/release/bench measure --set faelle --engine baseline-akt --out messung $vorher
+          cat messung/bericht.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: messbericht
+          path: |
+            messung/
+            faelle/**/seite-*.jpg
+          retention-days: 30

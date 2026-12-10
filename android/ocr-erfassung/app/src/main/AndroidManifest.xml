@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keine Oberfläche: Die App dient nur als Träger für den Instrumentierungstest,
+     der Bilder vom Rechner lädt (adb reverse auf 127.0.0.1) und die OCR zurückschickt.
+     Klartext-HTTP nur, weil der Server lokal auf dem Rechner des Laufs liegt. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="OCR-Erfassung"
+        android:usesCleartextTraffic="true" />
+</manifest>
