@@ -1,0 +1,41 @@
+# Belegscanner v4
+
+Kassenbons fotografieren und **jede Position genau** erfassen: Artikel,
+Mengen, Rabatte, Pfand, Storno, auch gleiche Artikel mehrfach. Ziel sind
+Ausgaben und Preisverlauf **je Artikel**, nicht nur je Markt.
+
+Das Konzept steht in [`docs/KONZEPT.md`](docs/KONZEPT.md). Gebaut wird in
+Meilensteinen; zuerst kommt die **Messlatte (M0)**, damit jede Erkennung
+objektiv gemessen wird, bevor die App entsteht.
+
+## Stand: M0 – Messlatte
+- **`receipt-core`** (Rust): Datentypen für OCR-Wörter und -Zeilen mit Boxen,
+  Beleg-Ergebnis, Positionen mit Typ und Quellzeilen, Prüfregeln (Summe, MwSt
+  je Satz, Zeilenrechnung, Zahlung, Betragsspalte, Plausibilität) als reine
+  Funktionen, Engine-Schnittstelle.
+- **`bench`** (Rust): misst Engine-Ergebnisse gegen das Soll – Positions-F1
+  als Multimenge, verschluckte Duplikate, Phantom-Positionen je Zone,
+  Summen-, MwSt- und Kopf-Treffer, **Bon ohne Korrektur**, falsch-grün,
+  Markier-Treffer. Bericht als JSON, Markdown und HTML (Ansicht je Bon,
+  Vergleich zur Vorversion), Holdout 20 %.
+- **Künstliche Testbons** mit bekannter Wahrheit (gedruckt und
+  „fotografiert“) in [`testbons/`](testbons/README.md).
+- **Grundmessung** `baseline-akt`: der Ansatz des Beleglesers aus dem Auto
+  Tracker, übertragen auf Positionen.
+
+Mehr: [Formate](docs/FORMATE.md) · [bench](docs/BENCH.md)
+
+## Schnellstart
+```sh
+cargo test --all
+cargo run -p bench -- measure --set testbons/kuenstlich --engine baseline-akt --out messung
+# Bericht: messung/bericht.html
+```
+
+## Datenschutz
+Dieses Repo ist öffentlich und enthält **nur künstliche Testbons**. Echte
+Belege liegen ausschließlich in einem privaten Repo; eine CI-Prüfung
+verhindert, dass Bonbilder oder Soll-Dateien hier landen.
+
+## Lizenz
+Wahlweise [MIT](LICENSE-MIT) oder [Apache-2.0](LICENSE-APACHE).

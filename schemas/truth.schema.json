@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/truth.schema.json",
+  "title": "Soll-Ergebnis eines Belegs (truth.json)",
+  "description": "Was auf dem Bon steht, wie gedruckt. Positionen nie zusammenfassen: zwei gleiche Bonzeilen sind zwei Positionen. Siehe docs/FORMATE.md.",
+  "type": "object",
+  "required": ["schema_version", "receipt_id", "total_cents", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "receipt_id": { "$ref": "ocr.schema.json#/$defs/id" },
+    "group": { "type": "string", "description": "Varianten desselben Bons teilen die Gruppe (Holdout je Gruppe)" },
+    "holdout": { "type": "boolean", "default": false },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "store": { "$ref": "common.schema.json#/$defs/store" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "total_cents": { "$ref": "common.schema.json#/$defs/cents" },
+    "tax": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/tax_line" } },
+    "payment": { "$ref": "common.schema.json#/$defs/payment" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "name", "amount_cents"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "$ref": "common.schema.json#/$defs/item_type" },
+          "name": { "type": "string", "description": "wie gedruckt" },
+          "qty": { "type": "number", "exclusiveMinimum": 0 },
+          "unit": { "$ref": "common.schema.json#/$defs/unit" },
+          "unit_price_cents": { "$ref": "common.schema.json#/$defs/cents" },
+          "amount_cents": { "$ref": "common.schema.json#/$defs/cents" },
+          "tax_code": { "type": "string" },
+          "source": {
+            "type": "object", "required": ["page", "bbox"], "additionalProperties": false,
+            "properties": { "page": { "type": "integer", "minimum": 0 }, "bbox": { "$ref": "common.schema.json#/$defs/bbox" } }
+          }
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["zone", "page", "top", "bottom"], "additionalProperties": false,
+        "properties": {
+          "zone": { "enum": ["kopf", "positionen", "summe", "zahlung", "mwst", "fuss"] },
+          "page": { "type": "integer", "minimum": 0 },
+          "top": { "type": "number" }, "bottom": { "type": "number" }
+        }
+      }
+    },
+    "printed_item_count": { "type": "integer", "minimum": 0 },
+    "note": { "type": "string" }
+  }
+}

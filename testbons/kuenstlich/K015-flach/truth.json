@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K015-flach",
+  "group": "K015",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "menge",
+    "flach"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-03",
+  "time": "10:14",
+  "currency": "EUR",
+  "total_cents": 2633,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 1623,
+      "tax_cents": 308,
+      "gross_cents": 1931
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 656,
+      "tax_cents": 46,
+      "gross_cents": 702
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 2633
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 295,
+      "tax_code": "B",
+      "qty": 5,
+      "unit": "stk",
+      "unit_price_cents": 59,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KUECHENROLLE",
+      "amount_cents": 1494,
+      "tax_code": "A",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 249,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SCHOKOLADE",
+      "amount_cents": 99,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 129,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 129,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 580
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 580,
+      "bottom": 670
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 670,
+      "bottom": 730
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 730,
+      "bottom": 850
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 850,
+      "bottom": 1150
+    }
+  ],
+  "note": "Zufallsbon"
+}

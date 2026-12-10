@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K005-foto",
+  "group": "K005",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-11-10",
+  "time": "16:45",
+  "currency": "EUR",
+  "total_cents": 1688,
+  "tax": [
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 1578,
+      "tax_cents": 110,
+      "gross_cents": 1688
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 1688
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 0.456,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 182,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56.5,
+          "top": 328.7,
+          "right": 661.2,
+          "bottom": 396.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 1.234,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 307,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 54.8,
+          "top": 390.3,
+          "right": 659.5,
+          "bottom": 458.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 1.234,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 307,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 53.1,
+          "top": 452.0,
+          "right": 657.8,
+          "bottom": 520.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "HONIG",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 51.4,
+          "top": 513.6,
+          "right": 656.1,
+          "bottom": 552.1
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Rabatt 10%",
+      "amount_cents": -55,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 79.2,
+          "top": 546.6,
+          "right": 655.3,
+          "bottom": 583.0
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "HAFERMILCH",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 49.7,
+          "top": 575.3,
+          "right": 654.4,
+          "bottom": 613.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "HAFERMILCH",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 48.8,
+          "top": 606.1,
+          "right": 653.6,
+          "bottom": 644.6
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 76.9,
+      "bottom": 340.3
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 323.5,
+      "bottom": 648.5
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 631.8,
+      "bottom": 741.0
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 724.3,
+      "bottom": 802.6
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 785.9,
+      "bottom": 895.1
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 878.4,
+      "bottom": 1203.4
+    }
+  ],
+  "note": "mehrere Gewichtszeilen, Rabatt auf Artikel"
+}

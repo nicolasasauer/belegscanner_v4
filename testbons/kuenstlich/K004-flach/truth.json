@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K004-flach",
+  "group": "K004",
+  "holdout": false,
+  "tags": [
+    "storno",
+    "flach"
+  ],
+  "store": {
+    "name": "KLEINMARKT AM ECK"
+  },
+  "date": "2026-11-08",
+  "time": "11:20",
+  "currency": "EUR",
+  "total_cents": 817,
+  "tax": [
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 764,
+      "tax_cents": 53,
+      "gross_cents": 817
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 1000,
+    "change_cents": 183
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 249,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 476,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 476,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "storno",
+      "name": "STORNO BUTTER",
+      "amount_cents": -199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 476,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAESE",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 476,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIER 10ER",
+      "amount_cents": 289,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 476,
+          "bottom": 395
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 250
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 250,
+      "bottom": 400
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 400,
+      "bottom": 460
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 460,
+      "bottom": 550
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 550,
+      "bottom": 640
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 640,
+      "bottom": 760
+    }
+  ],
+  "note": "schmaler Bon (58 mm), Storno"
+}

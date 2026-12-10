@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K019-foto",
+  "group": "K019",
+  "holdout": false,
+  "tags": [
+    "gewicht",
+    "pfand",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "KLEINMARKT AM ECK"
+  },
+  "date": "2026-10-07",
+  "time": "14:42",
+  "currency": "EUR",
+  "total_cents": 1182,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 104,
+      "tax_cents": 20,
+      "gross_cents": 124
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 989,
+      "tax_cents": 69,
+      "gross_cents": 1058
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 2000,
+    "change_cents": 818
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 54.8,
+          "top": 295.5,
+          "right": 492.2,
+          "bottom": 324.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 54.2,
+          "top": 324.8,
+          "right": 491.7,
+          "bottom": 353.4
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -13,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 80.9,
+          "top": 355.4,
+          "right": 491.1,
+          "bottom": 382.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 1.818,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 453,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 52.5,
+          "top": 383.3,
+          "right": 489.9,
+          "bottom": 441.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SAFT 1L",
+      "amount_cents": 149,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 51.9,
+          "top": 441.9,
+          "right": 489.4,
+          "bottom": 470.4
+        }
+      }
+    },
+    {
+      "type": "deposit_return",
+      "name": "Leergut",
+      "amount_cents": -25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 51.3,
+          "top": 471.1,
+          "right": 488.8,
+          "bottom": 499.7
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 85.8,
+      "bottom": 299.3
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 290.6,
+      "bottom": 504.1
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 495.5,
+      "bottom": 562.7
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 554.0,
+      "bottom": 650.5
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 641.8,
+      "bottom": 767.5
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 758.9,
+      "bottom": 884.6
+    }
+  ],
+  "note": "Zufallsbon"
+}

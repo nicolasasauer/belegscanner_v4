@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K007-foto",
+  "group": "K007",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "menge",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "WERKHAUS BAUMARKT"
+  },
+  "date": "2026-11-14",
+  "time": "10:15",
+  "currency": "EUR",
+  "total_cents": 6543,
+  "tax": [
+    {
+      "code": "1",
+      "rate_permille": 190,
+      "net_cents": 5498,
+      "tax_cents": 1045,
+      "gross_cents": 6543
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 6543
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "SCHRAUBEN 4X40",
+      "amount_cents": 1197,
+      "tax_code": "1",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 399,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 71.8,
+          "top": 268.3,
+          "right": 672.2,
+          "bottom": 304.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "DUEBEL 6MM",
+      "amount_cents": 249,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 71.0,
+          "top": 298.9,
+          "right": 671.4,
+          "bottom": 335.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WANDFARBE WEISS 10L",
+      "amount_cents": 4999,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 70.2,
+          "top": 329.5,
+          "right": 670.6,
+          "bottom": 366.0
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Rabatt",
+      "amount_cents": -500,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 69.4,
+          "top": 360.1,
+          "right": 669.7,
+          "bottom": 396.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "PINSEL",
+      "amount_cents": 299,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 68.5,
+          "top": 390.7,
+          "right": 668.9,
+          "bottom": 427.2
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "PINSEL",
+      "amount_cents": 299,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 67.7,
+          "top": 421.3,
+          "right": 668.1,
+          "bottom": 457.8
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 79.6,
+      "bottom": 279.3
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 263.2,
+      "bottom": 462.9
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 446.8,
+      "bottom": 554.8
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 538.6,
+      "bottom": 616.0
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 599.8,
+      "bottom": 707.8
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 691.6,
+      "bottom": 1044.4
+    }
+  ],
+  "note": "Baumarkt, hohe Beträge, Mengenzeile"
+}

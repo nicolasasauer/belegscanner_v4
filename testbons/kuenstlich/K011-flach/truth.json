@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K011-flach",
+  "group": "K011",
+  "holdout": false,
+  "tags": [
+    "menge",
+    "rabatt",
+    "flach"
+  ],
+  "store": {
+    "name": "DROGERIE KAISERTAL"
+  },
+  "date": "2026-11-21",
+  "time": "15:33",
+  "currency": "EUR",
+  "total_cents": 892,
+  "tax": [
+    {
+      "code": "1",
+      "rate_permille": 190,
+      "net_cents": 316,
+      "tax_cents": 60,
+      "gross_cents": 376
+    },
+    {
+      "code": "2",
+      "rate_permille": 70,
+      "net_cents": 482,
+      "tax_cents": 34,
+      "gross_cents": 516
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 892
+  },
+  "printed_item_count": 8,
+  "items": [
+    {
+      "type": "article",
+      "name": "DUSCHGEL",
+      "amount_cents": 190,
+      "tax_code": "1",
+      "qty": 2,
+      "unit": "stk",
+      "unit_price_cents": 95,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 225,
+          "right": 616,
+          "bottom": 245
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ZAHNBUERSTE",
+      "amount_cents": 199,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 616,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WATTEPADS",
+      "amount_cents": 89,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BABYNAHRUNG",
+      "amount_cents": 516,
+      "tax_code": "2",
+      "qty": 4,
+      "unit": "stk",
+      "unit_price_cents": 129,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "coupon",
+      "name": "COUPON 10%",
+      "amount_cents": -102,
+      "tax_code": "1",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 220
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 220,
+      "bottom": 400
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 400,
+      "bottom": 520
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 520,
+      "bottom": 580
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 580,
+      "bottom": 700
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 700,
+      "bottom": 1030
+    }
+  ],
+  "note": "Coupon nach Zwischensumme, Artikelanzahl gedruckt"
+}

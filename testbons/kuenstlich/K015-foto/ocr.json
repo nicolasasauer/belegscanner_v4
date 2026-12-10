@@ -1,0 +1,3000 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K015-foto",
+  "source": {
+    "engine": "simuliert",
+    "engine_version": "testbons-1",
+    "device": "generator"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 800,
+      "height": 1352,
+      "image": "seite-1.jpg",
+      "blocks": [
+        {
+          "id": "p0b0",
+          "bbox": {
+            "left": 88.9,
+            "top": 88.4,
+            "right": 512.3,
+            "bottom": 275.5
+          },
+          "lines": [
+            {
+              "id": "p0b0l0",
+              "text": "BIOHOF SONNENFELD",
+              "bbox": {
+                "left": 259.9,
+                "top": 88.4,
+                "right": 509.7,
+                "bottom": 149.4
+              },
+              "corners": [
+                {
+                  "x": 259.9,
+                  "y": 95.2
+                },
+                {
+                  "x": 508.2,
+                  "y": 88.4
+                },
+                {
+                  "x": 509.7,
+                  "y": 142.7
+                },
+                {
+                  "x": 261.4,
+                  "y": 149.4
+                }
+              ],
+              "confidence": 0.938,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b0l0w0",
+                  "text": "BIOHOF",
+                  "bbox": {
+                    "left": 259.9,
+                    "top": 93.3,
+                    "right": 349.0,
+                    "bottom": 149.4
+                  },
+                  "confidence": 0.946
+                },
+                {
+                  "id": "p0b0l0w1",
+                  "text": "SONNENFELD",
+                  "bbox": {
+                    "left": 362.2,
+                    "top": 88.4,
+                    "right": 509.7,
+                    "bottom": 147.2
+                  },
+                  "confidence": 0.93
+                }
+              ]
+            },
+            {
+              "id": "p0b0l1",
+              "text": "Feldweg 7",
+              "bbox": {
+                "left": 320.1,
+                "top": 154.1,
+                "right": 452.1,
+                "bottom": 178.5
+              },
+              "corners": [
+                {
+                  "x": 320.1,
+                  "y": 157.6
+                },
+                {
+                  "x": 451.5,
+                  "y": 154.1
+                },
+                {
+                  "x": 452.1,
+                  "y": 174.9
+                },
+                {
+                  "x": 320.7,
+                  "y": 178.5
+                }
+              ],
+              "confidence": 0.963,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b0l1w0",
+                  "text": "Feldweg",
+                  "bbox": {
+                    "left": 320.1,
+                    "top": 155.0,
+                    "right": 422.9,
+                    "bottom": 178.5
+                  },
+                  "confidence": 0.968
+                },
+                {
+                  "id": "p0b0l1w1",
+                  "text": "7",
+                  "bbox": {
+                    "left": 436.9,
+                    "top": 154.1,
+                    "right": 452.1,
+                    "bottom": 175.4
+                  },
+                  "confidence": 0.958
+                }
+              ]
+            },
+            {
+              "id": "p0b0l2",
+              "text": "56789 Grünau",
+              "bbox": {
+                "left": 306.3,
+                "top": 184.4,
+                "right": 482.2,
+                "bottom": 210.1
+              },
+              "corners": [
+                {
+                  "x": 306.3,
+                  "y": 189.2
+                },
+                {
+                  "x": 481.6,
+                  "y": 184.4
+                },
+                {
+                  "x": 482.2,
+                  "y": 205.3
+                },
+                {
+                  "x": 306.9,
+                  "y": 210.1
+                }
+              ],
+              "confidence": 0.96,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b0l2w0",
+                  "text": "56789",
+                  "bbox": {
+                    "left": 306.3,
+                    "top": 187.5,
+                    "right": 380.0,
+                    "bottom": 210.1
+                  },
+                  "confidence": 0.971
+                },
+                {
+                  "id": "p0b0l2w1",
+                  "text": "Grünau",
+                  "bbox": {
+                    "left": 394.0,
+                    "top": 184.4,
+                    "right": 482.2,
+                    "bottom": 208.0
+                  },
+                  "confidence": 0.948
+                }
+              ]
+            },
+            {
+              "id": "p0b0l3",
+              "text": "Tel. 01234/567890",
+              "bbox": {
+                "left": 263.4,
+                "top": 214.7,
+                "right": 512.3,
+                "bottom": 242.3
+              },
+              "corners": [
+                {
+                  "x": 263.4,
+                  "y": 221.4
+                },
+                {
+                  "x": 511.7,
+                  "y": 214.7
+                },
+                {
+                  "x": 512.3,
+                  "y": 235.5
+                },
+                {
+                  "x": 264.0,
+                  "y": 242.3
+                }
+              ],
+              "confidence": 0.978,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b0l3w0",
+                  "text": "Tel.",
+                  "bbox": {
+                    "left": 263.4,
+                    "top": 220.2,
+                    "right": 322.4,
+                    "bottom": 242.3
+                  },
+                  "confidence": 0.973
+                },
+                {
+                  "id": "p0b0l3w1",
+                  "text": "01234/567890",
+                  "bbox": {
+                    "left": 336.4,
+                    "top": 214.7,
+                    "right": 512.3,
+                    "bottom": 240.8
+                  },
+                  "confidence": 0.983
+                }
+              ]
+            },
+            {
+              "id": "p0b0l4",
+              "text": "03.10.2026 10:14",
+              "bbox": {
+                "left": 88.9,
+                "top": 251.5,
+                "right": 323.3,
+                "bottom": 275.5
+              },
+              "corners": [
+                {
+                  "x": 88.9,
+                  "y": 254.6
+                },
+                {
+                  "x": 322.7,
+                  "y": 251.5
+                },
+                {
+                  "x": 323.3,
+                  "y": 272.4
+                },
+                {
+                  "x": 89.5,
+                  "y": 275.5
+                }
+              ],
+              "confidence": 0.944,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b0l4w0",
+                  "text": "03.10.2026",
+                  "bbox": {
+                    "left": 88.9,
+                    "top": 253.2,
+                    "right": 235.6,
+                    "bottom": 275.5
+                  },
+                  "confidence": 0.976
+                },
+                {
+                  "id": "p0b0l4w1",
+                  "text": "10:14",
+                  "bbox": {
+                    "left": 249.6,
+                    "top": 251.5,
+                    "right": 323.3,
+                    "bottom": 273.8
+                  },
+                  "confidence": 0.912
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b1",
+          "bbox": {
+            "left": 585.5,
+            "top": 237.7,
+            "right": 702.9,
+            "bottom": 264.0
+          },
+          "lines": [
+            {
+              "id": "p0b1l0",
+              "text": "Bon 5048",
+              "bbox": {
+                "left": 585.5,
+                "top": 237.7,
+                "right": 702.9,
+                "bottom": 264.0
+              },
+              "corners": [
+                {
+                  "x": 585.5,
+                  "y": 243.1
+                },
+                {
+                  "x": 702.3,
+                  "y": 237.7
+                },
+                {
+                  "x": 702.9,
+                  "y": 258.6
+                },
+                {
+                  "x": 586.1,
+                  "y": 264.0
+                }
+              ],
+              "confidence": 0.931,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b1l0w0",
+                  "text": "Bon",
+                  "bbox": {
+                    "left": 585.5,
+                    "top": 241.2,
+                    "right": 629.9,
+                    "bottom": 264.0
+                  },
+                  "confidence": 0.96
+                },
+                {
+                  "id": "p0b1l0w1",
+                  "text": "5048",
+                  "bbox": {
+                    "left": 643.9,
+                    "top": 237.7,
+                    "right": 702.9,
+                    "bottom": 261.4
+                  },
+                  "confidence": 0.903
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b2",
+          "bbox": {
+            "left": 660.3,
+            "top": 300.3,
+            "right": 704.6,
+            "bottom": 323.3
+          },
+          "lines": [
+            {
+              "id": "p0b2l0",
+              "text": "EUR",
+              "bbox": {
+                "left": 660.3,
+                "top": 300.3,
+                "right": 704.6,
+                "bottom": 323.3
+              },
+              "corners": [
+                {
+                  "x": 660.3,
+                  "y": 302.5
+                },
+                {
+                  "x": 704.1,
+                  "y": 300.3
+                },
+                {
+                  "x": 704.6,
+                  "y": 321.2
+                },
+                {
+                  "x": 660.8,
+                  "y": 323.3
+                }
+              ],
+              "confidence": 0.94,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b2l0w0",
+                  "text": "EUR",
+                  "bbox": {
+                    "left": 660.3,
+                    "top": 300.3,
+                    "right": 704.6,
+                    "bottom": 323.3
+                  },
+                  "confidence": 0.94
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b3",
+          "bbox": {
+            "left": 91.5,
+            "top": 347.7,
+            "right": 301.8,
+            "bottom": 651.0
+          },
+          "lines": [
+            {
+              "id": "p0b3l0",
+              "text": "JOGHURT",
+              "bbox": {
+                "left": 91.5,
+                "top": 347.7,
+                "right": 194.4,
+                "bottom": 369.4
+              },
+              "corners": [
+                {
+                  "x": 91.5,
+                  "y": 348.5
+                },
+                {
+                  "x": 193.8,
+                  "y": 347.7
+                },
+                {
+                  "x": 194.4,
+                  "y": 368.5
+                },
+                {
+                  "x": 92.1,
+                  "y": 369.4
+                }
+              ],
+              "confidence": 0.939,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l0w0",
+                  "text": "JOGHURT",
+                  "bbox": {
+                    "left": 91.5,
+                    "top": 347.7,
+                    "right": 194.4,
+                    "bottom": 369.4
+                  },
+                  "confidence": 0.939
+                }
+              ]
+            },
+            {
+              "id": "p0b3l1",
+              "text": "5 Stk x 0,59",
+              "bbox": {
+                "left": 121.6,
+                "top": 377.3,
+                "right": 297.5,
+                "bottom": 400.5
+              },
+              "corners": [
+                {
+                  "x": 121.6,
+                  "y": 379.6
+                },
+                {
+                  "x": 296.9,
+                  "y": 377.3
+                },
+                {
+                  "x": 297.5,
+                  "y": 398.2
+                },
+                {
+                  "x": 122.2,
+                  "y": 400.5
+                }
+              ],
+              "confidence": 0.951,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l1w0",
+                  "text": "5",
+                  "bbox": {
+                    "left": 121.6,
+                    "top": 379.5,
+                    "right": 136.8,
+                    "bottom": 400.5
+                  },
+                  "confidence": 0.954
+                },
+                {
+                  "id": "p0b3l1w1",
+                  "text": "Stk",
+                  "bbox": {
+                    "left": 150.8,
+                    "top": 379.0,
+                    "right": 195.2,
+                    "bottom": 400.3
+                  },
+                  "confidence": 0.966
+                },
+                {
+                  "id": "p0b3l1w2",
+                  "text": "x",
+                  "bbox": {
+                    "left": 209.3,
+                    "top": 378.6,
+                    "right": 224.4,
+                    "bottom": 399.6
+                  },
+                  "confidence": 0.941
+                },
+                {
+                  "id": "p0b3l1w3",
+                  "text": "0,59",
+                  "bbox": {
+                    "left": 238.5,
+                    "top": 377.3,
+                    "right": 297.5,
+                    "bottom": 399.2
+                  },
+                  "confidence": 0.944
+                }
+              ]
+            },
+            {
+              "id": "p0b3l2",
+              "text": "GURKE",
+              "bbox": {
+                "left": 93.2,
+                "top": 410.6,
+                "right": 166.9,
+                "bottom": 432.0
+              },
+              "corners": [
+                {
+                  "x": 93.2,
+                  "y": 411.1
+                },
+                {
+                  "x": 166.3,
+                  "y": 410.6
+                },
+                {
+                  "x": 166.9,
+                  "y": 431.4
+                },
+                {
+                  "x": 93.8,
+                  "y": 432.0
+                }
+              ],
+              "confidence": 0.925,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l2w0",
+                  "text": "GURKE",
+                  "bbox": {
+                    "left": 93.2,
+                    "top": 410.6,
+                    "right": 166.9,
+                    "bottom": 432.0
+                  },
+                  "confidence": 0.925
+                }
+              ]
+            },
+            {
+              "id": "p0b3l3",
+              "text": "CHIPS",
+              "bbox": {
+                "left": 94.1,
+                "top": 441.9,
+                "right": 167.7,
+                "bottom": 463.3
+              },
+              "corners": [
+                {
+                  "x": 94.1,
+                  "y": 442.4
+                },
+                {
+                  "x": 167.1,
+                  "y": 441.9
+                },
+                {
+                  "x": 167.7,
+                  "y": 462.7
+                },
+                {
+                  "x": 94.6,
+                  "y": 463.3
+                }
+              ],
+              "confidence": 0.917,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l3w0",
+                  "text": "CHIPS",
+                  "bbox": {
+                    "left": 94.1,
+                    "top": 441.9,
+                    "right": 167.7,
+                    "bottom": 463.3
+                  },
+                  "confidence": 0.917
+                }
+              ]
+            },
+            {
+              "id": "p0b3l4",
+              "text": "BROT",
+              "bbox": {
+                "left": 94.9,
+                "top": 473.3,
+                "right": 154.0,
+                "bottom": 494.6
+              },
+              "corners": [
+                {
+                  "x": 94.9,
+                  "y": 473.7
+                },
+                {
+                  "x": 153.4,
+                  "y": 473.3
+                },
+                {
+                  "x": 154.0,
+                  "y": 494.2
+                },
+                {
+                  "x": 95.5,
+                  "y": 494.6
+                }
+              ],
+              "confidence": 0.913,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l4w0",
+                  "text": "BROT",
+                  "bbox": {
+                    "left": 94.9,
+                    "top": 473.3,
+                    "right": 154.0,
+                    "bottom": 494.6
+                  },
+                  "confidence": 0.913
+                }
+              ]
+            },
+            {
+              "id": "p0b3l5",
+              "text": "KUECHENROLLE",
+              "bbox": {
+                "left": 95.8,
+                "top": 503.1,
+                "right": 271.7,
+                "bottom": 525.9
+              },
+              "corners": [
+                {
+                  "x": 95.8,
+                  "y": 505.0
+                },
+                {
+                  "x": 271.1,
+                  "y": 503.1
+                },
+                {
+                  "x": 271.7,
+                  "y": 523.9
+                },
+                {
+                  "x": 96.4,
+                  "y": 525.9
+                }
+              ],
+              "confidence": 0.96,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l5w0",
+                  "text": "KUECHENROLLE",
+                  "bbox": {
+                    "left": 95.8,
+                    "top": 503.1,
+                    "right": 271.7,
+                    "bottom": 525.9
+                  },
+                  "confidence": 0.96
+                }
+              ]
+            },
+            {
+              "id": "p0b3l6",
+              "text": "6 Stk x 2,49",
+              "bbox": {
+                "left": 125.9,
+                "top": 533.8,
+                "right": 301.8,
+                "bottom": 557.0
+              },
+              "corners": [
+                {
+                  "x": 125.9,
+                  "y": 536.1
+                },
+                {
+                  "x": 301.2,
+                  "y": 533.8
+                },
+                {
+                  "x": 301.8,
+                  "y": 554.7
+                },
+                {
+                  "x": 126.5,
+                  "y": 557.0
+                }
+              ],
+              "confidence": 0.939,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l6w0",
+                  "text": "6",
+                  "bbox": {
+                    "left": 125.9,
+                    "top": 536.0,
+                    "right": 141.1,
+                    "bottom": 557.0
+                  },
+                  "confidence": 0.932
+                },
+                {
+                  "id": "p0b3l6w1",
+                  "text": "Stk",
+                  "bbox": {
+                    "left": 155.1,
+                    "top": 535.4,
+                    "right": 199.5,
+                    "bottom": 556.8
+                  },
+                  "confidence": 0.957
+                },
+                {
+                  "id": "p0b3l6w2",
+                  "text": "x",
+                  "bbox": {
+                    "left": 213.6,
+                    "top": 535.1,
+                    "right": 228.7,
+                    "bottom": 556.1
+                  },
+                  "confidence": 0.963
+                },
+                {
+                  "id": "p0b3l6w3",
+                  "text": "2,49",
+                  "bbox": {
+                    "left": 242.8,
+                    "top": 533.8,
+                    "right": 301.8,
+                    "bottom": 555.7
+                  },
+                  "confidence": 0.903
+                }
+              ]
+            },
+            {
+              "id": "p0b3l7",
+              "text": "SCHOKOLADE",
+              "bbox": {
+                "left": 97.5,
+                "top": 566.1,
+                "right": 244.2,
+                "bottom": 588.4
+              },
+              "corners": [
+                {
+                  "x": 97.5,
+                  "y": 567.6
+                },
+                {
+                  "x": 243.6,
+                  "y": 566.1
+                },
+                {
+                  "x": 244.2,
+                  "y": 587.0
+                },
+                {
+                  "x": 98.1,
+                  "y": 588.4
+                }
+              ],
+              "confidence": 0.919,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l7w0",
+                  "text": "SCHOKOLADE",
+                  "bbox": {
+                    "left": 97.5,
+                    "top": 566.1,
+                    "right": 244.2,
+                    "bottom": 588.4
+                  },
+                  "confidence": 0.919
+                }
+              ]
+            },
+            {
+              "id": "p0b3l8",
+              "text": "SPUELMITTEL",
+              "bbox": {
+                "left": 98.4,
+                "top": 597.2,
+                "right": 259.7,
+                "bottom": 619.7
+              },
+              "corners": [
+                {
+                  "x": 98.4,
+                  "y": 598.9
+                },
+                {
+                  "x": 259.1,
+                  "y": 597.2
+                },
+                {
+                  "x": 259.7,
+                  "y": 618.1
+                },
+                {
+                  "x": 99.0,
+                  "y": 619.7
+                }
+              ],
+              "confidence": 0.929,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l8w0",
+                  "text": "SPUELMITTEL",
+                  "bbox": {
+                    "left": 98.4,
+                    "top": 597.2,
+                    "right": 259.7,
+                    "bottom": 619.7
+                  },
+                  "confidence": 0.929
+                }
+              ]
+            },
+            {
+              "id": "p0b3l9",
+              "text": "SPUELMITTEL",
+              "bbox": {
+                "left": 99.2,
+                "top": 628.5,
+                "right": 260.6,
+                "bottom": 651.0
+              },
+              "corners": [
+                {
+                  "x": 99.2,
+                  "y": 630.2
+                },
+                {
+                  "x": 260.0,
+                  "y": 628.5
+                },
+                {
+                  "x": 260.6,
+                  "y": 649.4
+                },
+                {
+                  "x": 99.8,
+                  "y": 651.0
+                }
+              ],
+              "confidence": 0.984,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b3l9w0",
+                  "text": "SPUELMITTEL",
+                  "bbox": {
+                    "left": 99.2,
+                    "top": 628.5,
+                    "right": 260.6,
+                    "bottom": 651.0
+                  },
+                  "confidence": 0.984
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b4",
+          "bbox": {
+            "left": 617.3,
+            "top": 331.6,
+            "right": 705.5,
+            "bottom": 356.6
+          },
+          "lines": [
+            {
+              "id": "p0b4l0",
+              "text": "2,95 B",
+              "bbox": {
+                "left": 617.3,
+                "top": 331.6,
+                "right": 705.5,
+                "bottom": 356.6
+              },
+              "corners": [
+                {
+                  "x": 617.3,
+                  "y": 335.8
+                },
+                {
+                  "x": 704.9,
+                  "y": 331.6
+                },
+                {
+                  "x": 705.5,
+                  "y": 352.5
+                },
+                {
+                  "x": 617.9,
+                  "y": 356.6
+                }
+              ],
+              "confidence": 0.94,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b4l0w0",
+                  "text": "2,95",
+                  "bbox": {
+                    "left": 617.3,
+                    "top": 333.0,
+                    "right": 676.3,
+                    "bottom": 356.6
+                  },
+                  "confidence": 0.905
+                },
+                {
+                  "id": "p0b4l0w1",
+                  "text": "B",
+                  "bbox": {
+                    "left": 690.3,
+                    "top": 331.6,
+                    "right": 705.5,
+                    "bottom": 353.2
+                  },
+                  "confidence": 0.975
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b5",
+          "bbox": {
+            "left": 607.0,
+            "top": 394.2,
+            "right": 709.8,
+            "bottom": 513.7
+          },
+          "lines": [
+            {
+              "id": "p0b5l0",
+              "text": "0, 69 B",
+              "bbox": {
+                "left": 619.1,
+                "top": 394.2,
+                "right": 707.2,
+                "bottom": 419.2
+              },
+              "corners": [
+                {
+                  "x": 619.1,
+                  "y": 398.4
+                },
+                {
+                  "x": 706.6,
+                  "y": 394.2
+                },
+                {
+                  "x": 707.2,
+                  "y": 415.1
+                },
+                {
+                  "x": 619.6,
+                  "y": 419.2
+                }
+              ],
+              "confidence": 0.861,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b5l0w0",
+                  "text": "0,",
+                  "bbox": {
+                    "left": 619.1,
+                    "top": 397.0,
+                    "right": 648.8,
+                    "bottom": 419.2
+                  },
+                  "confidence": 0.825
+                },
+                {
+                  "id": "p0b5l0w1",
+                  "text": "69",
+                  "bbox": {
+                    "left": 648.2,
+                    "top": 395.6,
+                    "right": 678.0,
+                    "bottom": 417.9
+                  },
+                  "confidence": 0.825
+                },
+                {
+                  "id": "p0b5l0w2",
+                  "text": "B",
+                  "bbox": {
+                    "left": 692.0,
+                    "top": 394.2,
+                    "right": 707.2,
+                    "bottom": 415.8
+                  },
+                  "confidence": 0.933
+                }
+              ]
+            },
+            {
+              "id": "p0b5l1",
+              "text": "1,79 A",
+              "bbox": {
+                "left": 619.9,
+                "top": 425.5,
+                "right": 708.1,
+                "bottom": 450.5
+              },
+              "corners": [
+                {
+                  "x": 619.9,
+                  "y": 429.6
+                },
+                {
+                  "x": 707.5,
+                  "y": 425.5
+                },
+                {
+                  "x": 708.1,
+                  "y": 446.4
+                },
+                {
+                  "x": 620.5,
+                  "y": 450.5
+                }
+              ],
+              "confidence": 0.924,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b5l1w0",
+                  "text": "1,79",
+                  "bbox": {
+                    "left": 619.9,
+                    "top": 426.9,
+                    "right": 678.9,
+                    "bottom": 450.5
+                  },
+                  "confidence": 0.918
+                },
+                {
+                  "id": "p0b5l1w1",
+                  "text": "A",
+                  "bbox": {
+                    "left": 692.9,
+                    "top": 425.5,
+                    "right": 708.1,
+                    "bottom": 447.1
+                  },
+                  "confidence": 0.93
+                }
+              ]
+            },
+            {
+              "id": "p0b5l2",
+              "text": "2,39 B",
+              "bbox": {
+                "left": 620.8,
+                "top": 456.8,
+                "right": 708.9,
+                "bottom": 481.8
+              },
+              "corners": [
+                {
+                  "x": 620.8,
+                  "y": 460.9
+                },
+                {
+                  "x": 708.4,
+                  "y": 456.8
+                },
+                {
+                  "x": 708.9,
+                  "y": 477.7
+                },
+                {
+                  "x": 621.4,
+                  "y": 481.8
+                }
+              ],
+              "confidence": 0.924,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b5l2w0",
+                  "text": "2,39",
+                  "bbox": {
+                    "left": 620.8,
+                    "top": 458.2,
+                    "right": 679.7,
+                    "bottom": 481.8
+                  },
+                  "confidence": 0.944
+                },
+                {
+                  "id": "p0b5l2w1",
+                  "text": "B",
+                  "bbox": {
+                    "left": 693.8,
+                    "top": 456.8,
+                    "right": 708.9,
+                    "bottom": 478.4
+                  },
+                  "confidence": 0.905
+                }
+              ]
+            },
+            {
+              "id": "p0b5l3",
+              "text": "14,94 A",
+              "bbox": {
+                "left": 607.0,
+                "top": 488.1,
+                "right": 709.8,
+                "bottom": 513.7
+              },
+              "corners": [
+                {
+                  "x": 607.0,
+                  "y": 492.9
+                },
+                {
+                  "x": 709.2,
+                  "y": 488.1
+                },
+                {
+                  "x": 709.8,
+                  "y": 509.0
+                },
+                {
+                  "x": 607.6,
+                  "y": 513.7
+                }
+              ],
+              "confidence": 0.929,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b5l3w0",
+                  "text": "14,94",
+                  "bbox": {
+                    "left": 607.0,
+                    "top": 489.5,
+                    "right": 680.6,
+                    "bottom": 513.7
+                  },
+                  "confidence": 0.923
+                },
+                {
+                  "id": "p0b5l3w1",
+                  "text": "A",
+                  "bbox": {
+                    "left": 694.6,
+                    "top": 488.1,
+                    "right": 709.8,
+                    "bottom": 509.7
+                  },
+                  "confidence": 0.936
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b6",
+          "bbox": {
+            "left": 623.4,
+            "top": 550.7,
+            "right": 713.2,
+            "bottom": 638.3
+          },
+          "lines": [
+            {
+              "id": "p0b6l0",
+              "text": "0,99 B",
+              "bbox": {
+                "left": 623.4,
+                "top": 550.7,
+                "right": 711.5,
+                "bottom": 575.7
+              },
+              "corners": [
+                {
+                  "x": 623.4,
+                  "y": 554.8
+                },
+                {
+                  "x": 710.9,
+                  "y": 550.7
+                },
+                {
+                  "x": 711.5,
+                  "y": 571.5
+                },
+                {
+                  "x": 623.9,
+                  "y": 575.7
+                }
+              ],
+              "confidence": 0.973,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b6l0w0",
+                  "text": "0,99",
+                  "bbox": {
+                    "left": 623.4,
+                    "top": 552.1,
+                    "right": 682.3,
+                    "bottom": 575.7
+                  },
+                  "confidence": 0.988
+                },
+                {
+                  "id": "p0b6l0w1",
+                  "text": "B",
+                  "bbox": {
+                    "left": 696.4,
+                    "top": 550.7,
+                    "right": 711.5,
+                    "bottom": 572.3
+                  },
+                  "confidence": 0.958
+                }
+              ]
+            },
+            {
+              "id": "p0b6l1",
+              "text": "1,29 A",
+              "bbox": {
+                "left": 624.2,
+                "top": 582.0,
+                "right": 712.4,
+                "bottom": 607.0
+              },
+              "corners": [
+                {
+                  "x": 624.2,
+                  "y": 586.1
+                },
+                {
+                  "x": 711.8,
+                  "y": 582.0
+                },
+                {
+                  "x": 712.4,
+                  "y": 602.8
+                },
+                {
+                  "x": 624.8,
+                  "y": 607.0
+                }
+              ],
+              "confidence": 0.974,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b6l1w0",
+                  "text": "1,29",
+                  "bbox": {
+                    "left": 624.2,
+                    "top": 583.4,
+                    "right": 683.2,
+                    "bottom": 607.0
+                  },
+                  "confidence": 0.969
+                },
+                {
+                  "id": "p0b6l1w1",
+                  "text": "A",
+                  "bbox": {
+                    "left": 697.2,
+                    "top": 582.0,
+                    "right": 712.4,
+                    "bottom": 603.6
+                  },
+                  "confidence": 0.979
+                }
+              ]
+            },
+            {
+              "id": "p0b6l2",
+              "text": "1,29 A",
+              "bbox": {
+                "left": 625.1,
+                "top": 613.3,
+                "right": 713.2,
+                "bottom": 638.3
+              },
+              "corners": [
+                {
+                  "x": 625.1,
+                  "y": 617.4
+                },
+                {
+                  "x": 712.7,
+                  "y": 613.3
+                },
+                {
+                  "x": 713.2,
+                  "y": 634.1
+                },
+                {
+                  "x": 625.7,
+                  "y": 638.3
+                }
+              ],
+              "confidence": 0.982,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b6l2w0",
+                  "text": "1,29",
+                  "bbox": {
+                    "left": 625.1,
+                    "top": 614.7,
+                    "right": 684.1,
+                    "bottom": 638.3
+                  },
+                  "confidence": 0.982
+                },
+                {
+                  "id": "p0b6l2w1",
+                  "text": "A",
+                  "bbox": {
+                    "left": 698.1,
+                    "top": 613.3,
+                    "right": 713.2,
+                    "bottom": 634.9
+                  },
+                  "confidence": 0.981
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b7",
+          "bbox": {
+            "left": 100.1,
+            "top": 644.6,
+            "right": 714.1,
+            "bottom": 746.0
+          },
+          "lines": [
+            {
+              "id": "p0b7l0",
+              "text": "------------------------------------------",
+              "bbox": {
+                "left": 100.1,
+                "top": 644.6,
+                "right": 714.1,
+                "bottom": 682.3
+              },
+              "corners": [
+                {
+                  "x": 100.1,
+                  "y": 661.5
+                },
+                {
+                  "x": 713.5,
+                  "y": 644.6
+                },
+                {
+                  "x": 714.1,
+                  "y": 665.4
+                },
+                {
+                  "x": 100.7,
+                  "y": 682.3
+                }
+              ],
+              "confidence": 0.953,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b7l0w0",
+                  "text": "------------------------------------------",
+                  "bbox": {
+                    "left": 100.1,
+                    "top": 644.6,
+                    "right": 714.1,
+                    "bottom": 682.3
+                  },
+                  "confidence": 0.953
+                }
+              ]
+            },
+            {
+              "id": "p0b7l1",
+              "text": "SUMME EUR",
+              "bbox": {
+                "left": 100.9,
+                "top": 690.5,
+                "right": 234.0,
+                "bottom": 746.0
+              },
+              "corners": [
+                {
+                  "x": 100.9,
+                  "y": 691.7
+                },
+                {
+                  "x": 232.5,
+                  "y": 690.5
+                },
+                {
+                  "x": 234.0,
+                  "y": 744.8
+                },
+                {
+                  "x": 102.4,
+                  "y": 746.0
+                }
+              ],
+              "confidence": 0.933,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b7l1w0",
+                  "text": "SUMME",
+                  "bbox": {
+                    "left": 100.9,
+                    "top": 691.2,
+                    "right": 175.5,
+                    "bottom": 746.0
+                  },
+                  "confidence": 0.91
+                },
+                {
+                  "id": "p0b7l1w1",
+                  "text": "EUR",
+                  "bbox": {
+                    "left": 188.6,
+                    "top": 690.5,
+                    "right": 234.0,
+                    "bottom": 745.3
+                  },
+                  "confidence": 0.957
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b8",
+          "bbox": {
+            "left": 641.4,
+            "top": 674.8,
+            "right": 715.9,
+            "bottom": 732.6
+          },
+          "lines": [
+            {
+              "id": "p0b8l0",
+              "text": "26,33",
+              "bbox": {
+                "left": 641.4,
+                "top": 674.8,
+                "right": 715.9,
+                "bottom": 732.6
+              },
+              "corners": [
+                {
+                  "x": 641.4,
+                  "y": 678.3
+                },
+                {
+                  "x": 714.4,
+                  "y": 674.8
+                },
+                {
+                  "x": 715.9,
+                  "y": 729.1
+                },
+                {
+                  "x": 642.9,
+                  "y": 732.6
+                }
+              ],
+              "confidence": 0.958,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b8l0w0",
+                  "text": "26,33",
+                  "bbox": {
+                    "left": 641.4,
+                    "top": 674.8,
+                    "right": 715.9,
+                    "bottom": 732.6
+                  },
+                  "confidence": 0.958
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b9",
+          "bbox": {
+            "left": 102.7,
+            "top": 750.1,
+            "right": 424.7,
+            "bottom": 776.2
+          },
+          "lines": [
+            {
+              "id": "p0b9l0",
+              "text": "Kartenzahlung girocard",
+              "bbox": {
+                "left": 102.7,
+                "top": 750.1,
+                "right": 424.7,
+                "bottom": 776.2
+              },
+              "corners": [
+                {
+                  "x": 102.7,
+                  "y": 755.4
+                },
+                {
+                  "x": 424.1,
+                  "y": 750.1
+                },
+                {
+                  "x": 424.7,
+                  "y": 770.9
+                },
+                {
+                  "x": 103.3,
+                  "y": 776.2
+                }
+              ],
+              "confidence": 0.942,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b9l0w0",
+                  "text": "Kartenzahlung",
+                  "bbox": {
+                    "left": 102.7,
+                    "top": 753.2,
+                    "right": 293.2,
+                    "bottom": 776.2
+                  },
+                  "confidence": 0.917
+                },
+                {
+                  "id": "p0b9l0w1",
+                  "text": "girocard",
+                  "bbox": {
+                    "left": 307.3,
+                    "top": 750.1,
+                    "right": 424.7,
+                    "bottom": 773.8
+                  },
+                  "confidence": 0.967
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b10",
+          "bbox": {
+            "left": 643.1,
+            "top": 738.5,
+            "right": 716.7,
+            "bottom": 762.8
+          },
+          "lines": [
+            {
+              "id": "p0b10l0",
+              "text": "26,33",
+              "bbox": {
+                "left": 643.1,
+                "top": 738.5,
+                "right": 716.7,
+                "bottom": 762.8
+              },
+              "corners": [
+                {
+                  "x": 643.1,
+                  "y": 742.0
+                },
+                {
+                  "x": 716.1,
+                  "y": 738.5
+                },
+                {
+                  "x": 716.7,
+                  "y": 759.3
+                },
+                {
+                  "x": 643.7,
+                  "y": 762.8
+                }
+              ],
+              "confidence": 0.923,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b10l0w0",
+                  "text": "26,33",
+                  "bbox": {
+                    "left": 643.1,
+                    "top": 738.5,
+                    "right": 716.7,
+                    "bottom": 762.8
+                  },
+                  "confidence": 0.923
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b11",
+          "bbox": {
+            "left": 104.4,
+            "top": 817.6,
+            "right": 163.5,
+            "bottom": 838.8
+          },
+          "lines": [
+            {
+              "id": "p0b11l0",
+              "text": "MwSt",
+              "bbox": {
+                "left": 104.4,
+                "top": 817.6,
+                "right": 163.5,
+                "bottom": 838.8
+              },
+              "corners": [
+                {
+                  "x": 104.4,
+                  "y": 818.0
+                },
+                {
+                  "x": 162.9,
+                  "y": 817.6
+                },
+                {
+                  "x": 163.5,
+                  "y": 838.4
+                },
+                {
+                  "x": 105.0,
+                  "y": 838.8
+                }
+              ],
+              "confidence": 0.938,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b11l0w0",
+                  "text": "MwSt",
+                  "bbox": {
+                    "left": 104.4,
+                    "top": 817.6,
+                    "right": 163.5,
+                    "bottom": 838.8
+                  },
+                  "confidence": 0.938
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b12",
+          "bbox": {
+            "left": 105.3,
+            "top": 815.5,
+            "right": 309.6,
+            "bottom": 870.1
+          },
+          "lines": [
+            {
+              "id": "p0b12l0",
+              "text": "Netto",
+              "bbox": {
+                "left": 235.9,
+                "top": 815.5,
+                "right": 309.6,
+                "bottom": 837.6
+              },
+              "corners": [
+                {
+                  "x": 235.9,
+                  "y": 816.7
+                },
+                {
+                  "x": 309.0,
+                  "y": 815.5
+                },
+                {
+                  "x": 309.6,
+                  "y": 836.4
+                },
+                {
+                  "x": 236.5,
+                  "y": 837.6
+                }
+              ],
+              "confidence": 0.947,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b12l0w0",
+                  "text": "Netto",
+                  "bbox": {
+                    "left": 235.9,
+                    "top": 815.5,
+                    "right": 309.6,
+                    "bottom": 837.6
+                  },
+                  "confidence": 0.947
+                }
+              ]
+            },
+            {
+              "id": "p0b12l1",
+              "text": "A 19,00%",
+              "bbox": {
+                "left": 105.3,
+                "top": 848.2,
+                "right": 222.8,
+                "bottom": 870.1
+              },
+              "corners": [
+                {
+                  "x": 105.3,
+                  "y": 849.3
+                },
+                {
+                  "x": 222.2,
+                  "y": 848.2
+                },
+                {
+                  "x": 222.8,
+                  "y": 869.1
+                },
+                {
+                  "x": 105.9,
+                  "y": 870.1
+                }
+              ],
+              "confidence": 0.903,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b12l1w0",
+                  "text": "A",
+                  "bbox": {
+                    "left": 105.3,
+                    "top": 849.2,
+                    "right": 120.5,
+                    "bottom": 870.1
+                  },
+                  "confidence": 0.902
+                },
+                {
+                  "id": "p0b12l1w1",
+                  "text": "19,00%",
+                  "bbox": {
+                    "left": 134.5,
+                    "top": 848.2,
+                    "right": 222.8,
+                    "bottom": 870.0
+                  },
+                  "confidence": 0.903
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b13",
+          "bbox": {
+            "left": 528.1,
+            "top": 807.1,
+            "right": 587.0,
+            "bottom": 830.2
+          },
+          "lines": [
+            {
+              "id": "p0b13l0",
+              "text": "MwSt",
+              "bbox": {
+                "left": 528.1,
+                "top": 807.1,
+                "right": 587.0,
+                "bottom": 830.2
+              },
+              "corners": [
+                {
+                  "x": 528.1,
+                  "y": 809.3
+                },
+                {
+                  "x": 586.5,
+                  "y": 807.1
+                },
+                {
+                  "x": 587.0,
+                  "y": 827.9
+                },
+                {
+                  "x": 528.6,
+                  "y": 830.2
+                }
+              ],
+              "confidence": 0.922,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b13l0w0",
+                  "text": "MwSt",
+                  "bbox": {
+                    "left": 528.1,
+                    "top": 807.1,
+                    "right": 587.0,
+                    "bottom": 830.2
+                  },
+                  "confidence": 0.922
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b14",
+          "bbox": {
+            "left": 528.9,
+            "top": 801.1,
+            "right": 718.4,
+            "bottom": 861.5
+          },
+          "lines": [
+            {
+              "id": "p0b14l0",
+              "text": "Brutto",
+              "bbox": {
+                "left": 630.3,
+                "top": 801.1,
+                "right": 718.4,
+                "bottom": 826.1
+              },
+              "corners": [
+                {
+                  "x": 630.3,
+                  "y": 805.2
+                },
+                {
+                  "x": 717.8,
+                  "y": 801.1
+                },
+                {
+                  "x": 718.4,
+                  "y": 821.9
+                },
+                {
+                  "x": 630.8,
+                  "y": 826.1
+                }
+              ],
+              "confidence": 0.973,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b14l0w0",
+                  "text": "Brutto",
+                  "bbox": {
+                    "left": 630.3,
+                    "top": 801.1,
+                    "right": 718.4,
+                    "bottom": 826.1
+                  },
+                  "confidence": 0.973
+                }
+              ]
+            },
+            {
+              "id": "p0b14l1",
+              "text": "3,08",
+              "bbox": {
+                "left": 528.9,
+                "top": 838.4,
+                "right": 587.9,
+                "bottom": 861.5
+              },
+              "corners": [
+                {
+                  "x": 528.9,
+                  "y": 840.6
+                },
+                {
+                  "x": 587.3,
+                  "y": 838.4
+                },
+                {
+                  "x": 587.9,
+                  "y": 859.2
+                },
+                {
+                  "x": 529.5,
+                  "y": 861.5
+                }
+              ],
+              "confidence": 0.943,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b14l1w0",
+                  "text": "3,08",
+                  "bbox": {
+                    "left": 528.9,
+                    "top": 838.4,
+                    "right": 587.9,
+                    "bottom": 861.5
+                  },
+                  "confidence": 0.943
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b15",
+          "bbox": {
+            "left": 106.1,
+            "top": 845.8,
+            "right": 354.2,
+            "bottom": 901.4
+          },
+          "lines": [
+            {
+              "id": "p0b15l0",
+              "text": "16,23",
+              "bbox": {
+                "left": 280.6,
+                "top": 845.8,
+                "right": 354.2,
+                "bottom": 868.2
+              },
+              "corners": [
+                {
+                  "x": 280.6,
+                  "y": 847.3
+                },
+                {
+                  "x": 353.7,
+                  "y": 845.8
+                },
+                {
+                  "x": 354.2,
+                  "y": 866.7
+                },
+                {
+                  "x": 281.2,
+                  "y": 868.2
+                }
+              ],
+              "confidence": 0.987,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b15l0w0",
+                  "text": "16,23",
+                  "bbox": {
+                    "left": 280.6,
+                    "top": 845.8,
+                    "right": 354.2,
+                    "bottom": 868.2
+                  },
+                  "confidence": 0.987
+                }
+              ]
+            },
+            {
+              "id": "p0b15l1",
+              "text": "B 7,00%",
+              "bbox": {
+                "left": 106.1,
+                "top": 879.5,
+                "right": 223.6,
+                "bottom": 901.4
+              },
+              "corners": [
+                {
+                  "x": 106.1,
+                  "y": 880.6
+                },
+                {
+                  "x": 223.0,
+                  "y": 879.5
+                },
+                {
+                  "x": 223.6,
+                  "y": 900.4
+                },
+                {
+                  "x": 106.7,
+                  "y": 901.4
+                }
+              ],
+              "confidence": 0.949,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b15l1w0",
+                  "text": "B",
+                  "bbox": {
+                    "left": 106.1,
+                    "top": 880.5,
+                    "right": 121.3,
+                    "bottom": 901.4
+                  },
+                  "confidence": 0.983
+                },
+                {
+                  "id": "p0b15l1w1",
+                  "text": "7,00%",
+                  "bbox": {
+                    "left": 150.0,
+                    "top": 879.5,
+                    "right": 223.6,
+                    "bottom": 901.2
+                  },
+                  "confidence": 0.915
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b16",
+          "bbox": {
+            "left": 529.8,
+            "top": 832.4,
+            "right": 719.3,
+            "bottom": 892.8
+          },
+          "lines": [
+            {
+              "id": "p0b16l0",
+              "text": "19,31",
+              "bbox": {
+                "left": 645.7,
+                "top": 832.4,
+                "right": 719.3,
+                "bottom": 856.7
+              },
+              "corners": [
+                {
+                  "x": 645.7,
+                  "y": 835.9
+                },
+                {
+                  "x": 718.7,
+                  "y": 832.4
+                },
+                {
+                  "x": 719.3,
+                  "y": 853.2
+                },
+                {
+                  "x": 646.3,
+                  "y": 856.7
+                }
+              ],
+              "confidence": 0.941,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b16l0w0",
+                  "text": "19,31",
+                  "bbox": {
+                    "left": 645.7,
+                    "top": 832.4,
+                    "right": 719.3,
+                    "bottom": 856.7
+                  },
+                  "confidence": 0.941
+                }
+              ]
+            },
+            {
+              "id": "p0b16l1",
+              "text": "0,46",
+              "bbox": {
+                "left": 529.8,
+                "top": 869.7,
+                "right": 588.8,
+                "bottom": 892.8
+              },
+              "corners": [
+                {
+                  "x": 529.8,
+                  "y": 871.9
+                },
+                {
+                  "x": 588.2,
+                  "y": 869.7
+                },
+                {
+                  "x": 588.8,
+                  "y": 890.5
+                },
+                {
+                  "x": 530.4,
+                  "y": 892.8
+                }
+              ],
+              "confidence": 0.926,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b16l1w0",
+                  "text": "0,46",
+                  "bbox": {
+                    "left": 529.8,
+                    "top": 869.7,
+                    "right": 588.8,
+                    "bottom": 892.8
+                  },
+                  "confidence": 0.926
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b17",
+          "bbox": {
+            "left": 296.1,
+            "top": 877.1,
+            "right": 355.1,
+            "bottom": 899.2
+          },
+          "lines": [
+            {
+              "id": "p0b17l0",
+              "text": "6,56",
+              "bbox": {
+                "left": 296.1,
+                "top": 877.1,
+                "right": 355.1,
+                "bottom": 899.2
+              },
+              "corners": [
+                {
+                  "x": 296.1,
+                  "y": 878.4
+                },
+                {
+                  "x": 354.5,
+                  "y": 877.1
+                },
+                {
+                  "x": 355.1,
+                  "y": 898.0
+                },
+                {
+                  "x": 296.7,
+                  "y": 899.2
+                }
+              ],
+              "confidence": 0.986,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b17l0w0",
+                  "text": "6,56",
+                  "bbox": {
+                    "left": 296.1,
+                    "top": 877.1,
+                    "right": 355.1,
+                    "bottom": 899.2
+                  },
+                  "confidence": 0.986
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b18",
+          "bbox": {
+            "left": 661.2,
+            "top": 863.7,
+            "right": 720.1,
+            "bottom": 887.4
+          },
+          "lines": [
+            {
+              "id": "p0b18l0",
+              "text": "7, 02",
+              "bbox": {
+                "left": 661.2,
+                "top": 863.7,
+                "right": 720.1,
+                "bottom": 887.4
+              },
+              "corners": [
+                {
+                  "x": 661.2,
+                  "y": 866.5
+                },
+                {
+                  "x": 719.6,
+                  "y": 863.7
+                },
+                {
+                  "x": 720.1,
+                  "y": 884.5
+                },
+                {
+                  "x": 661.8,
+                  "y": 887.4
+                }
+              ],
+              "confidence": 0.809,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b18l0w0",
+                  "text": "7,",
+                  "bbox": {
+                    "left": 661.2,
+                    "top": 865.1,
+                    "right": 691.0,
+                    "bottom": 887.4
+                  },
+                  "confidence": 0.809
+                },
+                {
+                  "id": "p0b18l0w1",
+                  "text": "02",
+                  "bbox": {
+                    "left": 690.4,
+                    "top": 863.7,
+                    "right": 720.1,
+                    "bottom": 886.0
+                  },
+                  "confidence": 0.809
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b19",
+          "bbox": {
+            "left": 108.7,
+            "top": 935.6,
+            "right": 502.9,
+            "bottom": 1089.2
+          },
+          "lines": [
+            {
+              "id": "p0b19l0",
+              "text": "Kartenzahlung",
+              "bbox": {
+                "left": 312.4,
+                "top": 935.6,
+                "right": 502.9,
+                "bottom": 961.5
+              },
+              "corners": [
+                {
+                  "x": 312.4,
+                  "y": 940.7
+                },
+                {
+                  "x": 502.3,
+                  "y": 935.6
+                },
+                {
+                  "x": 502.9,
+                  "y": 956.4
+                },
+                {
+                  "x": 313.0,
+                  "y": 961.5
+                }
+              ],
+              "confidence": 0.923,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b19l0w0",
+                  "text": "Kartenzahlung",
+                  "bbox": {
+                    "left": 312.4,
+                    "top": 935.6,
+                    "right": 502.9,
+                    "bottom": 961.5
+                  },
+                  "confidence": 0.923
+                }
+              ]
+            },
+            {
+              "id": "p0b19l1",
+              "text": "Terminal-ID",
+              "bbox": {
+                "left": 108.7,
+                "top": 972.8,
+                "right": 270.0,
+                "bottom": 995.3
+              },
+              "corners": [
+                {
+                  "x": 108.7,
+                  "y": 974.4
+                },
+                {
+                  "x": 269.5,
+                  "y": 972.8
+                },
+                {
+                  "x": 270.0,
+                  "y": 993.6
+                },
+                {
+                  "x": 109.3,
+                  "y": 995.3
+                }
+              ],
+              "confidence": 0.921,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b19l1w0",
+                  "text": "Terminal-ID",
+                  "bbox": {
+                    "left": 108.7,
+                    "top": 972.8,
+                    "right": 270.0,
+                    "bottom": 995.3
+                  },
+                  "confidence": 0.921
+                }
+              ]
+            },
+            {
+              "id": "p0b19l2",
+              "text": "Karte",
+              "bbox": {
+                "left": 109.6,
+                "top": 1005.2,
+                "right": 183.2,
+                "bottom": 1026.6
+              },
+              "corners": [
+                {
+                  "x": 109.6,
+                  "y": 1005.7
+                },
+                {
+                  "x": 182.7,
+                  "y": 1005.2
+                },
+                {
+                  "x": 183.2,
+                  "y": 1026.1
+                },
+                {
+                  "x": 110.2,
+                  "y": 1026.6
+                }
+              ],
+              "confidence": 0.988,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b19l2w0",
+                  "text": "Karte",
+                  "bbox": {
+                    "left": 109.6,
+                    "top": 1005.2,
+                    "right": 183.2,
+                    "bottom": 1026.6
+                  },
+                  "confidence": 0.988
+                }
+              ]
+            },
+            {
+              "id": "p0b19l3",
+              "text": "Betrag EUR",
+              "bbox": {
+                "left": 110.5,
+                "top": 1035.6,
+                "right": 257.2,
+                "bottom": 1057.9
+              },
+              "corners": [
+                {
+                  "x": 110.5,
+                  "y": 1037.0
+                },
+                {
+                  "x": 256.6,
+                  "y": 1035.6
+                },
+                {
+                  "x": 257.2,
+                  "y": 1056.5
+                },
+                {
+                  "x": 111.0,
+                  "y": 1057.9
+                }
+              ],
+              "confidence": 0.974,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b19l3w0",
+                  "text": "Betrag",
+                  "bbox": {
+                    "left": 110.5,
+                    "top": 1036.4,
+                    "right": 198.7,
+                    "bottom": 1057.9
+                  },
+                  "confidence": 0.986
+                },
+                {
+                  "id": "p0b19l3w1",
+                  "text": "EUR",
+                  "bbox": {
+                    "left": 212.7,
+                    "top": 1035.6,
+                    "right": 257.2,
+                    "bottom": 1057.1
+                  },
+                  "confidence": 0.961
+                }
+              ]
+            },
+            {
+              "id": "p0b19l4",
+              "text": "Genehmigungs-Nr.",
+              "bbox": {
+                "left": 111.3,
+                "top": 1065.3,
+                "right": 345.7,
+                "bottom": 1089.2
+              },
+              "corners": [
+                {
+                  "x": 111.3,
+                  "y": 1068.3
+                },
+                {
+                  "x": 345.1,
+                  "y": 1065.3
+                },
+                {
+                  "x": 345.7,
+                  "y": 1086.1
+                },
+                {
+                  "x": 111.9,
+                  "y": 1089.2
+                }
+              ],
+              "confidence": 0.908,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b19l4w0",
+                  "text": "Genehmigungs-Nr.",
+                  "bbox": {
+                    "left": 111.3,
+                    "top": 1065.3,
+                    "right": 345.7,
+                    "bottom": 1089.2
+                  },
+                  "confidence": 0.908
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b20",
+          "bbox": {
+            "left": 489.4,
+            "top": 957.5,
+            "right": 725.3,
+            "bottom": 1076.5
+          },
+          "lines": [
+            {
+              "id": "p0b20l0",
+              "text": "56781234",
+              "bbox": {
+                "left": 605.4,
+                "top": 957.5,
+                "right": 722.7,
+                "bottom": 983.8
+              },
+              "corners": [
+                {
+                  "x": 605.4,
+                  "y": 963.0
+                },
+                {
+                  "x": 722.2,
+                  "y": 957.5
+                },
+                {
+                  "x": 722.7,
+                  "y": 978.4
+                },
+                {
+                  "x": 606.0,
+                  "y": 983.8
+                }
+              ],
+              "confidence": 0.935,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b20l0w0",
+                  "text": "56781234",
+                  "bbox": {
+                    "left": 605.4,
+                    "top": 957.5,
+                    "right": 722.7,
+                    "bottom": 983.8
+                  },
+                  "confidence": 0.935
+                }
+              ]
+            },
+            {
+              "id": "p0b20l1",
+              "text": "############4711",
+              "bbox": {
+                "left": 489.4,
+                "top": 988.8,
+                "right": 723.6,
+                "bottom": 1019.5
+              },
+              "corners": [
+                {
+                  "x": 489.4,
+                  "y": 998.6
+                },
+                {
+                  "x": 723.0,
+                  "y": 988.8
+                },
+                {
+                  "x": 723.6,
+                  "y": 1009.7
+                },
+                {
+                  "x": 490.0,
+                  "y": 1019.5
+                }
+              ],
+              "confidence": 0.957,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b20l1w0",
+                  "text": "############4711",
+                  "bbox": {
+                    "left": 489.4,
+                    "top": 988.8,
+                    "right": 723.6,
+                    "bottom": 1019.5
+                  },
+                  "confidence": 0.957
+                }
+              ]
+            },
+            {
+              "id": "p0b20l2",
+              "text": "26,33",
+              "bbox": {
+                "left": 650.9,
+                "top": 1020.1,
+                "right": 724.5,
+                "bottom": 1044.5
+              },
+              "corners": [
+                {
+                  "x": 650.9,
+                  "y": 1023.6
+                },
+                {
+                  "x": 723.9,
+                  "y": 1020.1
+                },
+                {
+                  "x": 724.5,
+                  "y": 1041.0
+                },
+                {
+                  "x": 651.5,
+                  "y": 1044.5
+                }
+              ],
+              "confidence": 0.96,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b20l2w0",
+                  "text": "26,33",
+                  "bbox": {
+                    "left": 650.9,
+                    "top": 1020.1,
+                    "right": 724.5,
+                    "bottom": 1044.5
+                  },
+                  "confidence": 0.96
+                }
+              ]
+            },
+            {
+              "id": "p0b20l3",
+              "text": "123456",
+              "bbox": {
+                "left": 637.2,
+                "top": 1051.4,
+                "right": 725.3,
+                "bottom": 1076.5
+              },
+              "corners": [
+                {
+                  "x": 637.2,
+                  "y": 1055.6
+                },
+                {
+                  "x": 724.7,
+                  "y": 1051.4
+                },
+                {
+                  "x": 725.3,
+                  "y": 1072.3
+                },
+                {
+                  "x": 637.7,
+                  "y": 1076.5
+                }
+              ],
+              "confidence": 0.927,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b20l3w0",
+                  "text": "123456",
+                  "bbox": {
+                    "left": 637.2,
+                    "top": 1051.4,
+                    "right": 725.3,
+                    "bottom": 1076.5
+                  },
+                  "confidence": 0.927
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p0b21",
+          "bbox": {
+            "left": 113.0,
+            "top": 1121.8,
+            "right": 642.0,
+            "bottom": 1245.0
+          },
+          "lines": [
+            {
+              "id": "p0b21l0",
+              "text": "TSE-Start: 2026-10-03T10:14:03",
+              "bbox": {
+                "left": 113.0,
+                "top": 1121.8,
+                "right": 551.9,
+                "bottom": 1151.8
+              },
+              "corners": [
+                {
+                  "x": 113.0,
+                  "y": 1130.9
+                },
+                {
+                  "x": 551.3,
+                  "y": 1121.8
+                },
+                {
+                  "x": 551.9,
+                  "y": 1142.6
+                },
+                {
+                  "x": 113.6,
+                  "y": 1151.8
+                }
+              ],
+              "confidence": 0.933,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b21l0w0",
+                  "text": "TSE-Start:",
+                  "bbox": {
+                    "left": 113.0,
+                    "top": 1129.5,
+                    "right": 259.7,
+                    "bottom": 1151.8
+                  },
+                  "confidence": 0.96
+                },
+                {
+                  "id": "p0b21l0w1",
+                  "text": "2026-10-03T10:14:03",
+                  "bbox": {
+                    "left": 273.8,
+                    "top": 1121.8,
+                    "right": 551.9,
+                    "bottom": 1150.1
+                  },
+                  "confidence": 0.907
+                }
+              ]
+            },
+            {
+              "id": "p0b21l1",
+              "text": "TSE-Ende: 2026-10-03T10:14:41",
+              "bbox": {
+                "left": 113.9,
+                "top": 1153.1,
+                "right": 552.7,
+                "bottom": 1183.1
+              },
+              "corners": [
+                {
+                  "x": 113.9,
+                  "y": 1162.2
+                },
+                {
+                  "x": 552.1,
+                  "y": 1153.1
+                },
+                {
+                  "x": 552.7,
+                  "y": 1173.9
+                },
+                {
+                  "x": 114.5,
+                  "y": 1183.1
+                }
+              ],
+              "confidence": 0.97,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b21l1w0",
+                  "text": "TSE-Ende:",
+                  "bbox": {
+                    "left": 113.9,
+                    "top": 1161.0,
+                    "right": 246.0,
+                    "bottom": 1183.1
+                  },
+                  "confidence": 0.975
+                },
+                {
+                  "id": "p0b21l1w1",
+                  "text": "2026-10-03T10:14:41",
+                  "bbox": {
+                    "left": 274.6,
+                    "top": 1153.1,
+                    "right": 552.7,
+                    "bottom": 1181.4
+                  },
+                  "confidence": 0.964
+                }
+              ]
+            },
+            {
+              "id": "p0b21l2",
+              "text": "TSE-Seriennr.: 3a9f0c7d21be44",
+              "bbox": {
+                "left": 114.8,
+                "top": 1184.9,
+                "right": 539.0,
+                "bottom": 1214.4
+              },
+              "corners": [
+                {
+                  "x": 114.8,
+                  "y": 1193.5
+                },
+                {
+                  "x": 538.4,
+                  "y": 1184.9
+                },
+                {
+                  "x": 539.0,
+                  "y": 1205.8
+                },
+                {
+                  "x": 115.3,
+                  "y": 1214.4
+                }
+              ],
+              "confidence": 0.946,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b21l2w0",
+                  "text": "TSE-Seriennr.:",
+                  "bbox": {
+                    "left": 114.8,
+                    "top": 1191.1,
+                    "right": 319.9,
+                    "bottom": 1214.4
+                  },
+                  "confidence": 0.935
+                },
+                {
+                  "id": "p0b21l2w1",
+                  "text": "3a9f0c7d21be44",
+                  "bbox": {
+                    "left": 333.9,
+                    "top": 1184.9,
+                    "right": 539.0,
+                    "bottom": 1211.6
+                  },
+                  "confidence": 0.957
+                }
+              ]
+            },
+            {
+              "id": "p0b21l3",
+              "text": "Vielen Dank für Ihren Einkauf!",
+              "bbox": {
+                "left": 203.3,
+                "top": 1212.1,
+                "right": 642.0,
+                "bottom": 1245.0
+              },
+              "corners": [
+                {
+                  "x": 203.3,
+                  "y": 1224.2
+                },
+                {
+                  "x": 641.5,
+                  "y": 1212.1
+                },
+                {
+                  "x": 642.0,
+                  "y": 1232.9
+                },
+                {
+                  "x": 203.9,
+                  "y": 1245.0
+                }
+              ],
+              "confidence": 0.941,
+              "angle": -1.58,
+              "words": [
+                {
+                  "id": "p0b21l3w0",
+                  "text": "Vielen",
+                  "bbox": {
+                    "left": 203.3,
+                    "top": 1222.9,
+                    "right": 291.6,
+                    "bottom": 1245.0
+                  },
+                  "confidence": 0.925
+                },
+                {
+                  "id": "p0b21l3w1",
+                  "text": "Dank",
+                  "bbox": {
+                    "left": 305.6,
+                    "top": 1221.4,
+                    "right": 364.6,
+                    "bottom": 1243.5
+                  },
+                  "confidence": 0.929
+                },
+                {
+                  "id": "p0b21l3w2",
+                  "text": "für",
+                  "bbox": {
+                    "left": 378.6,
+                    "top": 1219.9,
+                    "right": 423.0,
+                    "bottom": 1241.9
+                  },
+                  "confidence": 0.952
+                },
+                {
+                  "id": "p0b21l3w3",
+                  "text": "Ihren",
+                  "bbox": {
+                    "left": 437.0,
+                    "top": 1217.2,
+                    "right": 510.6,
+                    "bottom": 1240.4
+                  },
+                  "confidence": 0.948
+                },
+                {
+                  "id": "p0b21l3w4",
+                  "text": "Einkauf!",
+                  "bbox": {
+                    "left": 524.7,
+                    "top": 1212.1,
+                    "right": 642.0,
+                    "bottom": 1237.6
+                  },
+                  "confidence": 0.95
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

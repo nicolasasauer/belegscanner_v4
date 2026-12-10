@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K020-foto",
+  "group": "K020",
+  "holdout": true,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "mehrseitig",
+    "menge",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "FRISCHMARKT LINDENHOF"
+  },
+  "date": "2026-10-08",
+  "time": "15:49",
+  "currency": "EUR",
+  "total_cents": 4525,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 1539,
+      "tax_cents": 292,
+      "gross_cents": 1831
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 2518,
+      "tax_cents": 176,
+      "gross_cents": 2694
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 4525
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BANANEN",
+      "qty": 1.797,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 358,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 86.4,
+          "top": 320.9,
+          "right": 694.9,
+          "bottom": 389.3
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 88.0,
+          "top": 383.0,
+          "right": 696.6,
+          "bottom": 420.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "REIS",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 88.9,
+          "top": 414.0,
+          "right": 697.4,
+          "bottom": 451.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 0.296,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 118,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 89.7,
+          "top": 445.0,
+          "right": 698.2,
+          "bottom": 513.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 91.4,
+          "top": 507.0,
+          "right": 699.9,
+          "bottom": 544.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 92.2,
+          "top": 538.1,
+          "right": 700.7,
+          "bottom": 575.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 717,
+      "tax_code": "B",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 239,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 93.0,
+          "top": 569.1,
+          "right": 701.6,
+          "bottom": 637.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SEIFE",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 94.7,
+          "top": 631.1,
+          "right": 703.2,
+          "bottom": 668.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 516,
+      "tax_code": "A",
+      "qty": 4,
+      "unit": "stk",
+      "unit_price_cents": 129,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 95.5,
+          "top": 662.1,
+          "right": 704.1,
+          "bottom": 730.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 129,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 97.2,
+          "top": 724.2,
+          "right": 705.7,
+          "bottom": 761.7
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SPUELMITTEL",
+      "amount_cents": 774,
+      "tax_code": "A",
+      "qty": 6,
+      "unit": "stk",
+      "unit_price_cents": 129,
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 71.2,
+          "top": 180.5,
+          "right": 685.9,
+          "bottom": 239.0
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE",
+      "amount_cents": 549,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 69.9,
+          "top": 243.2,
+          "right": 684.5,
+          "bottom": 277.5
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -109,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 98.4,
+          "top": 275.5,
+          "right": 683.8,
+          "bottom": 308.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SCHOKOLADE",
+      "amount_cents": 495,
+      "tax_code": "B",
+      "qty": 5,
+      "unit": "stk",
+      "unit_price_cents": 99,
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 68.5,
+          "top": 305.8,
+          "right": 683.1,
+          "bottom": 364.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 67.1,
+          "top": 368.5,
+          "right": 681.7,
+          "bottom": 402.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 66.4,
+          "top": 399.8,
+          "right": 681.1,
+          "bottom": 434.2
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -35,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 95.0,
+          "top": 432.2,
+          "right": 680.4,
+          "bottom": 465.5
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 67.6,
+      "bottom": 332.1
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 315.7,
+      "bottom": 766.3
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 81.3,
+      "bottom": 470.7
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 457.3,
+      "bottom": 564.7
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 551.3,
+      "bottom": 627.4
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 614.0,
+      "bottom": 752.7
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 739.3,
+      "bottom": 1066.1
+    }
+  ],
+  "note": "Zufallsbon"
+}

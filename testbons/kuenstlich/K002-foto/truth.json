@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K002-foto",
+  "group": "K002",
+  "holdout": false,
+  "tags": [
+    "gewicht",
+    "menge",
+    "rabatt",
+    "foto"
+  ],
+  "store": {
+    "name": "SPARKAUF"
+  },
+  "date": "2026-11-05",
+  "time": "09:41",
+  "currency": "EUR",
+  "total_cents": 954,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 335,
+      "tax_cents": 64,
+      "gross_cents": 399
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 519,
+      "tax_cents": 36,
+      "gross_cents": 555
+    }
+  ],
+  "payment": {
+    "method": "karte",
+    "card_cents": 954
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "JOGHURT NATUR",
+      "amount_cents": 196,
+      "tax_code": "B",
+      "qty": 4,
+      "unit": "stk",
+      "unit_price_cents": 49,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 95.8,
+          "top": 298.3,
+          "right": 637.1,
+          "bottom": 347.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAFFEE GEMAHLEN",
+      "amount_cents": 499,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 96.4,
+          "top": 350.9,
+          "right": 637.4,
+          "bottom": 376.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BANANEN",
+      "qty": 0.912,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 181,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 96.6,
+          "top": 385.2,
+          "right": 638.0,
+          "bottom": 434.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 178,
+      "tax_code": "B",
+      "qty": 2,
+      "unit": "stk",
+      "unit_price_cents": 89,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 97.2,
+          "top": 443.2,
+          "right": 638.5,
+          "bottom": 492.4
+        }
+      }
+    },
+    {
+      "type": "coupon",
+      "name": "COUPON KAFFEE",
+      "amount_cents": -100,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 98.1,
+          "top": 524.7,
+          "right": 639.1,
+          "bottom": 550.7
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 85.3,
+      "bottom": 293.5
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 288.1,
+      "bottom": 554.2
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 548.9,
+      "bottom": 612.2
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 606.8,
+      "bottom": 670.1
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 664.8,
+      "bottom": 786.0
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 780.7,
+      "bottom": 1075.7
+    }
+  ],
+  "note": "Mengenzeile über dem Artikel, Rabatt nach Zwischensumme"
+}

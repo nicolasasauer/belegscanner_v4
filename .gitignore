@@ -1,0 +1,37 @@
+# Rust
+/target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Android (Erfassungswerkzeug)
+android/**/build/
+android/**/.gradle/
+android/**/local.properties
+android/**/.idea/
+android/**/*.iml
+android/**/src/androidTest/assets/
+
+# Messläufe und Berichte (nur die Referenz unter berichte/ wird eingecheckt)
+/messung/
+/out/
+
+# Entwürfe beim Erfassen gehören nie in dieses Repo
+truth.entwurf.json
+
+# Echte Belege gehören nur ins private Repo belegscanner-testbons
+/fotos/
+/eingang/
+/faelle/
+*.heic
+*.HEIC
+
+# Editor, System, Geheimnisse
+.DS_Store
+.vscode/
+.idea/
+.env
+*.keystore
+*.jks

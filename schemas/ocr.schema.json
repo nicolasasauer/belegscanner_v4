@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/ocr.schema.json",
+  "title": "OCR-Fixture (ML Kit Text Recognition v2)",
+  "description": "Aufgezeichnete OCR eines Belegs: Seiten, Blöcke, Zeilen, Wörter mit Boxen in Bildpixeln. Siehe docs/FORMATE.md.",
+  "type": "object",
+  "required": ["schema_version", "receipt_id", "source", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "receipt_id": { "$ref": "#/$defs/id" },
+    "source": {
+      "type": "object",
+      "required": ["engine"],
+      "additionalProperties": false,
+      "properties": {
+        "engine": { "type": "string", "examples": ["mlkit-text-recognition-v2", "simuliert"] },
+        "engine_version": { "type": "string" },
+        "device": { "type": "string" },
+        "recorded_at": { "type": "string" }
+      }
+    },
+    "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "bbox": {
+      "type": "object",
+      "required": ["left", "top", "right", "bottom"],
+      "additionalProperties": false,
+      "properties": {
+        "left": { "type": "number" }, "top": { "type": "number" },
+        "right": { "type": "number" }, "bottom": { "type": "number" }
+      }
+    },
+    "corners": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "required": ["x", "y"], "additionalProperties": false,
+        "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "word": {
+      "type": "object",
+      "required": ["id", "text", "bbox"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" }, "text": { "type": "string" }, "bbox": { "$ref": "#/$defs/bbox" },
+        "corners": { "$ref": "#/$defs/corners" }, "confidence": { "$ref": "#/$defs/confidence" },
+        "angle": { "type": "number" }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "text", "bbox"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" }, "text": { "type": "string" }, "bbox": { "$ref": "#/$defs/bbox" },
+        "corners": { "$ref": "#/$defs/corners" }, "confidence": { "$ref": "#/$defs/confidence" },
+        "angle": { "type": "number" },
+        "words": { "type": "array", "items": { "$ref": "#/$defs/word" } }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["id", "bbox", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" }, "bbox": { "$ref": "#/$defs/bbox" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["index", "width", "height", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "image": { "type": "string", "description": "Bilddatei relativ zum Fallordner" },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      }
+    }
+  }
+}

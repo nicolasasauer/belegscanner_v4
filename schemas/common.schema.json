@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/common.schema.json",
+  "title": "Gemeinsame Typen für truth.json und Engine-Ergebnis",
+  "$defs": {
+    "cents": { "type": "integer", "description": "Geld in Cent, mit Vorzeichen" },
+    "item_type": { "enum": ["article", "discount", "coupon", "deposit", "deposit_return", "storno", "fee"] },
+    "unit": { "enum": ["stk", "kg", "l"] },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+    "bbox": { "$ref": "ocr.schema.json#/$defs/bbox" },
+    "store": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "chain": { "type": "string" } }
+    },
+    "tax_line": {
+      "type": "object",
+      "required": ["rate_permille", "gross_cents"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "rate_permille": { "type": "integer", "description": "19 % = 190" },
+        "net_cents": { "$ref": "#/$defs/cents" },
+        "tax_cents": { "$ref": "#/$defs/cents" },
+        "gross_cents": { "$ref": "#/$defs/cents" }
+      }
+    },
+    "payment": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string" },
+        "given_cents": { "$ref": "#/$defs/cents" },
+        "change_cents": { "$ref": "#/$defs/cents" },
+        "card_cents": { "$ref": "#/$defs/cents" },
+        "voucher_cents": { "$ref": "#/$defs/cents" }
+      }
+    }
+  }
+}

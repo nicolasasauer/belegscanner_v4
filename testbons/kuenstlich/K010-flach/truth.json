@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K010-flach",
+  "group": "K010",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "mehrseitig",
+    "pfand",
+    "flach"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-11-19",
+  "time": "08:10",
+  "currency": "EUR",
+  "total_cents": 3101,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 222,
+      "tax_cents": 42,
+      "gross_cents": 264
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 2651,
+      "tax_cents": 186,
+      "gross_cents": 2837
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 4000,
+    "change_cents": 899
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "DINKELBROT",
+      "amount_cents": 449,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAROTTEN",
+      "qty": 0.812,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 202,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIER 6ER",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIER 6ER",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ZWIEBELN",
+      "qty": 0.5,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 100,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAEFIR",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAEFIR",
+      "amount_cents": 129,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "APFELSAFT 1L",
+      "amount_cents": 249,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 15,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 585,
+          "right": 616,
+          "bottom": 605
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "LINSEN",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 135,
+          "right": 616,
+          "bottom": 155
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOFU",
+      "amount_cents": 249,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 165,
+          "right": 616,
+          "bottom": 185
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KARTOFFELN",
+      "qty": 2.5,
+      "unit": "kg",
+      "unit_price_cents": 129,
+      "amount_cents": 323,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 195,
+          "right": 616,
+          "bottom": 245
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BLUMEN",
+      "amount_cents": 499,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 616,
+          "bottom": 275
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 610
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 280,
+      "bottom": 370
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 370,
+      "bottom": 460
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 460,
+      "bottom": 580
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 580,
+      "bottom": 700
+    }
+  ],
+  "note": "mehrseitig, Gewichtsware über die Seitengrenze"
+}

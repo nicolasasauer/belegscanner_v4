@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K014-flach",
+  "group": "K014",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "pfand",
+    "flach"
+  ],
+  "store": {
+    "name": "FRISCHMARKT LINDENHOF"
+  },
+  "date": "2026-10-02",
+  "time": "09:07",
+  "currency": "EUR",
+  "total_cents": 1133,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 96,
+      "tax_cents": 18,
+      "gross_cents": 114
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 952,
+      "tax_cents": 67,
+      "gross_cents": 1019
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 2000,
+    "change_cents": 867
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BANANEN",
+      "qty": 0.932,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 185,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 435,
+          "right": 616,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "GURKE",
+      "amount_cents": 69,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 465,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MILCH 1,5% 1L",
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "EIS",
+      "amount_cents": 299,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 580
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 580,
+      "bottom": 670
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 670,
+      "bottom": 760
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 760,
+      "bottom": 880
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 880,
+      "bottom": 1000
+    }
+  ],
+  "note": "Zufallsbon"
+}

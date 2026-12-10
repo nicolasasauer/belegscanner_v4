@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K021-foto",
+  "group": "K021",
+  "holdout": true,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "pfand",
+    "storno",
+    "foto"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-09",
+  "time": "16:56",
+  "currency": "EUR",
+  "total_cents": 1675,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 70,
+      "tax_cents": 13,
+      "gross_cents": 83
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 1488,
+      "tax_cents": 104,
+      "gross_cents": 1592
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 2000,
+    "change_cents": 325
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "BUTTER",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 60.0,
+          "top": 327.6,
+          "right": 649.3,
+          "bottom": 350.4
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 60.0,
+          "top": 357.7,
+          "right": 649.2,
+          "bottom": 380.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.9,
+          "top": 387.7,
+          "right": 649.1,
+          "bottom": 410.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAESE",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.8,
+          "top": 417.8,
+          "right": 649.0,
+          "bottom": 440.6
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 1.624,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 648,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.7,
+          "top": 447.9,
+          "right": 648.9,
+          "bottom": 501.5
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WASSER 1,5L",
+      "amount_cents": 29,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.5,
+          "top": 508.0,
+          "right": 648.7,
+          "bottom": 530.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WASSER 1,5L",
+      "amount_cents": 29,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.4,
+          "top": 538.0,
+          "right": 648.6,
+          "bottom": 560.8
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 87.4,
+          "top": 568.6,
+          "right": 648.5,
+          "bottom": 590.9
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 0.273,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.2,
+          "top": 598.1,
+          "right": 648.4,
+          "bottom": 651.8
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.1,
+          "top": 658.3,
+          "right": 648.3,
+          "bottom": 681.1
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "WEIN ROT",
+      "amount_cents": 499,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 59.0,
+          "top": 688.3,
+          "right": 648.2,
+          "bottom": 711.1
+        }
+      }
+    },
+    {
+      "type": "storno",
+      "name": "STORNO WEIN ROT",
+      "amount_cents": -499,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 58.9,
+          "top": 718.4,
+          "right": 648.1,
+          "bottom": 741.4
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 82.1,
+      "bottom": 324.4
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 322.6,
+      "bottom": 745.2
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 743.4,
+      "bottom": 835.4
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 833.6,
+      "bottom": 925.5
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 923.8,
+      "bottom": 1045.8
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 1044.0,
+      "bottom": 1166.0
+    }
+  ],
+  "note": "Zufallsbon"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/result.schema.json",
+  "title": "Ergebnis einer Engine für einen Beleg",
+  "description": "Gleiches Format für lokale und Cloud-Engines; bench score bewertet jedes Ergebnisverzeichnis. Siehe docs/FORMATE.md.",
+  "type": "object",
+  "required": ["schema_version", "receipt_id", "engine", "engine_version", "items", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "receipt_id": { "$ref": "ocr.schema.json#/$defs/id" },
+    "engine": { "type": "string" },
+    "engine_version": { "type": "string" },
+    "store": { "$ref": "common.schema.json#/$defs/store" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "currency": { "type": "string" },
+    "total_cents": { "$ref": "common.schema.json#/$defs/cents" },
+    "tax": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/tax_line" } },
+    "payment": { "$ref": "common.schema.json#/$defs/payment" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "name", "amount_cents"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "$ref": "common.schema.json#/$defs/item_type" },
+          "name": { "type": "string" },
+          "qty": { "type": "number" },
+          "unit": { "$ref": "common.schema.json#/$defs/unit" },
+          "unit_price_cents": { "$ref": "common.schema.json#/$defs/cents" },
+          "amount_cents": { "$ref": "common.schema.json#/$defs/cents" },
+          "tax_code": { "type": "string" },
+          "source_line_ids": { "type": "array", "items": { "type": "string" }, "description": "Identität der Position: OCR-Zeilen- oder Wort-IDs" },
+          "confidence": { "enum": ["sicher", "pruefen", "unsicher"] }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "outcome"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "outcome": { "enum": ["passed", "failed", "skipped"] },
+          "expected_cents": { "type": "integer" }, "actual_cents": { "type": "integer" },
+          "message": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+          "line_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "status": { "enum": ["ok", "needs_review", "failed"] },
+    "runtime_ms": { "type": "number", "minimum": 0 },
+    "cost_micro_eur": { "type": "integer", "minimum": 0 },
+    "debug": { "description": "Freie Diagnose, wird nicht bewertet" }
+  }
+}

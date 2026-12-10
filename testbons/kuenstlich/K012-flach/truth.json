@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K012-flach",
+  "group": "K012",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "flach"
+  ],
+  "store": {
+    "name": "KLEINMARKT AM ECK"
+  },
+  "date": "2026-11-23",
+  "time": "20:01",
+  "currency": "EUR",
+  "total_cents": 399,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 83,
+      "tax_cents": 16,
+      "gross_cents": 99
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 280,
+      "tax_cents": 20,
+      "gross_cents": 300
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 500,
+    "change_cents": 101
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "ZEITUNG",
+      "amount_cents": 150,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 255,
+          "right": 476,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "ZEITUNG",
+      "amount_cents": 150,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 476,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "KAUGUMMI",
+      "amount_cents": 99,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 315,
+          "right": 476,
+          "bottom": 335
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 250
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 250,
+      "bottom": 340
+    },
+    {
+      "zone": "summe",
+      "page": 0,
+      "top": 340,
+      "bottom": 400
+    },
+    {
+      "zone": "zahlung",
+      "page": 0,
+      "top": 400,
+      "bottom": 490
+    },
+    {
+      "zone": "mwst",
+      "page": 0,
+      "top": 490,
+      "bottom": 610
+    },
+    {
+      "zone": "fuss",
+      "page": 0,
+      "top": 610,
+      "bottom": 730
+    }
+  ],
+  "note": "sehr kurzer Bon, ein Artikel zweimal"
+}

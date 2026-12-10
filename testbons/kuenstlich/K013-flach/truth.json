@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "receipt_id": "K013-flach",
+  "group": "K013",
+  "holdout": false,
+  "tags": [
+    "duplikate",
+    "gewicht",
+    "mehrseitig",
+    "menge",
+    "pfand",
+    "rabatt",
+    "flach"
+  ],
+  "store": {
+    "name": "BIOHOF SONNENFELD"
+  },
+  "date": "2026-10-01",
+  "time": "08:00",
+  "currency": "EUR",
+  "total_cents": 3633,
+  "tax": [
+    {
+      "code": "A",
+      "rate_permille": 190,
+      "net_cents": 871,
+      "tax_cents": 165,
+      "gross_cents": 1036
+    },
+    {
+      "code": "B",
+      "rate_permille": 70,
+      "net_cents": 2427,
+      "tax_cents": 170,
+      "gross_cents": 2597
+    }
+  ],
+  "payment": {
+    "method": "bar",
+    "given_cents": 4000,
+    "change_cents": 367
+  },
+  "items": [
+    {
+      "type": "article",
+      "name": "KAESE",
+      "amount_cents": 279,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -55,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BANANEN",
+      "qty": 1.162,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 231,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 537,
+      "tax_code": "A",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 179,
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 455
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "NUDELN",
+      "amount_cents": 89,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 465,
+          "right": 616,
+          "bottom": 485
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 495,
+          "right": 616,
+          "bottom": 515
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BIER 0,5L",
+      "amount_cents": 89,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 525,
+          "right": 616,
+          "bottom": 545
+        }
+      }
+    },
+    {
+      "type": "deposit",
+      "name": "Pfand",
+      "amount_cents": 25,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 56,
+          "top": 555,
+          "right": 616,
+          "bottom": 575
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BROT",
+      "amount_cents": 239,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 585,
+          "right": 616,
+          "bottom": 605
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "JOGHURT",
+      "amount_cents": 59,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 615,
+          "right": 616,
+          "bottom": 635
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "CHIPS",
+      "amount_cents": 179,
+      "tax_code": "A",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 645,
+          "right": 616,
+          "bottom": 665
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TOMATEN",
+      "qty": 1.043,
+      "unit": "kg",
+      "unit_price_cents": 399,
+      "amount_cents": 416,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 675,
+          "right": 616,
+          "bottom": 725
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "AEPFEL",
+      "qty": 1.97,
+      "unit": "kg",
+      "unit_price_cents": 249,
+      "amount_cents": 491,
+      "tax_code": "B",
+      "source": {
+        "page": 0,
+        "bbox": {
+          "left": 28,
+          "top": 735,
+          "right": 616,
+          "bottom": 755
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "BANANEN",
+      "qty": 1.817,
+      "unit": "kg",
+      "unit_price_cents": 199,
+      "amount_cents": 362,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 165,
+          "right": 616,
+          "bottom": 215
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "SEIFE",
+      "amount_cents": 267,
+      "tax_code": "A",
+      "qty": 3,
+      "unit": "stk",
+      "unit_price_cents": 89,
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 225,
+          "right": 616,
+          "bottom": 275
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "MILCH 1,5% 1L",
+      "amount_cents": 109,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 285,
+          "right": 616,
+          "bottom": 305
+        }
+      }
+    },
+    {
+      "type": "discount",
+      "name": "Preisvorteil",
+      "amount_cents": -21,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 56,
+          "top": 315,
+          "right": 616,
+          "bottom": 335
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TEE",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 345,
+          "right": 616,
+          "bottom": 365
+        }
+      }
+    },
+    {
+      "type": "article",
+      "name": "TEE",
+      "amount_cents": 199,
+      "tax_code": "B",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 375,
+          "right": 616,
+          "bottom": 395
+        }
+      }
+    },
+    {
+      "type": "deposit_return",
+      "name": "Leergut",
+      "amount_cents": -150,
+      "tax_code": "A",
+      "source": {
+        "page": 1,
+        "bbox": {
+          "left": 28,
+          "top": 405,
+          "right": 616,
+          "bottom": 425
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "zone": "kopf",
+      "page": 0,
+      "top": 40,
+      "bottom": 280
+    },
+    {
+      "zone": "positionen",
+      "page": 0,
+      "top": 280,
+      "bottom": 760
+    },
+    {
+      "zone": "positionen",
+      "page": 1,
+      "top": 40,
+      "bottom": 430
+    },
+    {
+      "zone": "summe",
+      "page": 1,
+      "top": 430,
+      "bottom": 520
+    },
+    {
+      "zone": "zahlung",
+      "page": 1,
+      "top": 520,
+      "bottom": 610
+    },
+    {
+      "zone": "mwst",
+      "page": 1,
+      "top": 610,
+      "bottom": 730
+    },
+    {
+      "zone": "fuss",
+      "page": 1,
+      "top": 730,
+      "bottom": 850
+    }
+  ],
+  "note": "Zufallsbon"
+}
