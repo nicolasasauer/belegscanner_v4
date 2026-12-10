@@ -23,7 +23,12 @@ objektiv gemessen wird, bevor die App entsteht.
 - **Grundmessung** `baseline-akt`: der Ansatz des Beleglesers aus dem Auto
   Tracker, übertragen auf Positionen.
 
-Mehr: [Formate](docs/FORMATE.md) · [bench](docs/BENCH.md)
+- **Erfassungsweg für das echte Set:** ML Kit im Android-Emulator auf
+  GitHub-Runnern, Schwärz-Werkzeug, truth-Editor, Vorlage für das private
+  Repo ([Erfassung](docs/ERFASSUNG.md)).
+
+Mehr: [Formate](docs/FORMATE.md) · [bench](docs/BENCH.md) ·
+[Erfassung](docs/ERFASSUNG.md)
 
 ## Schnellstart
 ```sh

@@ -32,5 +32,5 @@ python3 tools/testbons/erzeuge.py --pruefen # entspricht der Generator den Datei
 ```
 
 Die simulierte OCR ist eine Annäherung. Mit echtem ML Kit lassen sich
-dieselben Bilder im Emulator lesen (Erfassungsweg, siehe
-`docs/ERFASSUNG.md`, sobald vorhanden).
+dieselben Bilder im Emulator lesen: Workflow „OCR im Emulator“, siehe
+`docs/ERFASSUNG.md`.

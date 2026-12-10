@@ -20,6 +20,9 @@ künstliche Testbons, Erfassungsweg für das echte Set).
 | `tools/testbons/` | Generator der künstlichen Testbons |
 | `tools/schemas/` | Schema-Prüfung |
 | `tools/schutz/` | CI-Schutz gegen echte Belege |
+| `tools/erfassung/` | Erfassung echter Bons: Vorbereiten, OCR im Emulator, Schwärzen, truth-Editor |
+| `android/ocr-erfassung/` | Android-App (nur Test) für ML-Kit-OCR im Emulator |
+| `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows) |
 | `berichte/referenz.json` | Referenzmessung für den Vergleich in der CI |
 | `docs/` | Konzept, Formate, Bench, Erfassung |
 
@@ -33,6 +36,8 @@ python3 tools/testbons/erzeuge.py                  # Testbons neu erzeugen (Pill
 python3 tools/testbons/erzeuge.py --pruefen        # deterministisch?
 python3 tools/schemas/pruefe.py testbons/kuenstlich
 python3 tools/schutz/pruefe_repo.py                # Schutzprüfung wie in der CI
+python3 -m unittest discover -s tools/erfassung    # Erfassungswerkzeuge
+bash tools/erfassung/ocr_im_emulator.sh ORDNER -s emulator-5554  # ML-Kit-OCR (Gerät/Emulator)
 ```
 
 ## Regeln
