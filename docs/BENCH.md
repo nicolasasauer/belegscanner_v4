@@ -54,8 +54,10 @@ Alle Kennzahlen gibt es für **alle**, **training** und **holdout** sowie je
 Merkmal (`tags`).
 
 ## Holdout und CI-Regel
-- 20 % der **Gruppen** (Varianten eines Bons gemeinsam) sind Holdout:
-  FNV-1a-Hash der Gruppe, die kleinsten `round(0,2 · n)`. `bench holdout
+- Etwa 20 % der **Gruppen** (Varianten eines Bons gemeinsam) sind Holdout:
+  eine Gruppe gehört dazu, wenn FNV-1a(Gruppe) mod 1000 < 200. Die
+  Zuordnung hängt nur am Namen, darum wechselt ein Bon nie nachträglich
+  zwischen Training und Holdout, wenn das Set wächst. `bench holdout
   --schreiben` setzt das Feld, `--pruefen` prüft es (CI).
 - Holdout-Fälle werden **nie** zum Optimieren von Regeln angesehen. Im
   Bericht stehen sie getrennt.
@@ -95,17 +97,17 @@ mit Schräglage, Seitenüberlappung.
 Stand 10.12.2026, künstliche Testbons (24 Bons, je gedruckt und
 „fotografiert“, 48 Fälle):
 
-| Kennzahl | alle (48) | training (38) | holdout (10) |
+| Kennzahl | alle (48) | training (40) | holdout (8) |
 |---|---:|---:|---:|
-| Bon ohne Korrektur korrekt | 66,7 % | 68,4 % | 60,0 % |
-| Positions-F1 | 0,878 | 0,880 | 0,873 |
-| Positions-Präzision | 0,869 | 0,877 | 0,846 |
-| Positions-Recall | 0,887 | 0,882 | 0,902 |
-| F1 nur Betrag | 0,946 | 0,941 | 0,960 |
-| Verschluckte Duplikate | 14 | 13 | 1 |
-| Phantom-Positionen | 62 | 42 | 20 |
-| Summen-Treffer | 93,8 % | 94,7 % | 90,0 % |
-| MwSt-Treffer | 85,4 % | 84,2 % | 90,0 % |
+| Bon ohne Korrektur korrekt | 66,7 % | 65,0 % | 75,0 % |
+| Positions-F1 | 0,878 | 0,871 | 0,910 |
+| Positions-Präzision | 0,869 | 0,868 | 0,874 |
+| Positions-Recall | 0,887 | 0,874 | 0,950 |
+| F1 nur Betrag | 0,946 | 0,947 | 0,946 |
+| Verschluckte Duplikate | 14 | 14 | 0 |
+| Phantom-Positionen | 62 | 51 | 11 |
+| Summen-Treffer | 93,8 % | 95,0 % | 87,5 % |
+| MwSt-Treffer | 85,4 % | 85,0 % | 87,5 % |
 | Kopf-Treffer | 100 % | 100 % | 100 % |
 | Falsch-grün | 0,0 % | 0,0 % | 0,0 % |
 | Markier-Treffer | 100 % | 100 % | 100 % |

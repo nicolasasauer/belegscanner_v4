@@ -59,16 +59,12 @@ def fnv1a(s):
 
 
 def holdout_gruppen(gruppen, anteil=HOLDOUT_ANTEIL):
-    """Wie `bench holdout`: nach FNV-1a sortiert, die ersten round(anteil·n)."""
-    g = sorted(set(gruppen))
-    n = _rust_round(len(g) * anteil)
-    g.sort(key=lambda x: (fnv1a(x), x))
-    return sorted(g[:n])
+    """Wie `bench holdout`: Holdout, wenn FNV-1a(Gruppe) mod 1000 < Anteil · 1000.
 
-
-def _rust_round(x):
-    # Rust rundet .5 von der Null weg, Python zur geraden Zahl.
-    return int(math.floor(x + 0.5))
+    Die Zuordnung hängt nur am Namen und bleibt stabil, wenn das Set wächst.
+    """
+    grenze = int(math.floor(anteil * 1000 + 0.5))
+    return sorted({g for g in gruppen if fnv1a(g) % 1000 < grenze})
 
 
 def zeile(links, rechts, breite):

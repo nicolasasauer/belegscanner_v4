@@ -2,7 +2,7 @@
   "schema_version": 1,
   "receipt_id": "K024-foto",
   "group": "K024",
-  "holdout": true,
+  "holdout": false,
   "tags": [
     "duplikate",
     "pfand",

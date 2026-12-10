@@ -2,7 +2,7 @@
   "schema_version": 1,
   "receipt_id": "K022-flach",
   "group": "K022",
-  "holdout": true,
+  "holdout": false,
   "tags": [
     "duplikate",
     "storno",

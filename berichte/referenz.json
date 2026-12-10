@@ -33,68 +33,67 @@
       "false_green_rate": 0.0,
       "green_rate": 0.6666666666666666,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 1.2486985416666665,
+      "runtime_ms_mean": 0.18222116666666668,
       "cost_micro_eur_total": 0
     },
     "holdout": {
-      "cases": 10,
+      "cases": 8,
       "missing_results": 0,
-      "truth_items": 122,
-      "result_items": 130,
-      "matched_items": 110,
-      "precision": 0.8461538461538461,
-      "recall": 0.9016393442622951,
-      "f1": 0.873015873015873,
-      "f1_amount_only": 0.9603174603174605,
-      "qty_correct_rate": 0.990909090909091,
-      "source_hit_rate": 0.9727272727272728,
-      "duplicate_groups": 22,
-      "duplicate_groups_short": 1,
-      "swallowed_duplicates": 1,
-      "phantoms": 20,
+      "truth_items": 80,
+      "result_items": 87,
+      "matched_items": 76,
+      "precision": 0.8735632183908046,
+      "recall": 0.95,
+      "f1": 0.9101796407185629,
+      "f1_amount_only": 0.9461077844311377,
+      "qty_correct_rate": 1.0,
+      "source_hit_rate": 1.0,
+      "duplicate_groups": 14,
+      "duplicate_groups_short": 0,
+      "swallowed_duplicates": 0,
+      "phantoms": 11,
       "phantoms_by_zone": {
-        "kopf": 1,
-        "positionen": 19
+        "positionen": 10,
+        "summe": 1
       },
-      "total_hit_rate": 0.9,
-      "tax_hit_rate": 0.9,
+      "total_hit_rate": 0.875,
+      "tax_hit_rate": 0.875,
       "head_hit_rate": 1.0,
-      "fully_correct_rate": 0.6,
+      "fully_correct_rate": 0.75,
       "false_green_rate": 0.0,
-      "green_rate": 0.6,
+      "green_rate": 0.75,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.6500329,
+      "runtime_ms_mean": 0.114810625,
       "cost_micro_eur_total": 0
     },
     "training": {
-      "cases": 38,
+      "cases": 40,
       "missing_results": 0,
-      "truth_items": 340,
-      "result_items": 342,
-      "matched_items": 300,
-      "precision": 0.8771929824561403,
-      "recall": 0.8823529411764706,
-      "f1": 0.879765395894428,
-      "f1_amount_only": 0.9413489736070381,
-      "qty_correct_rate": 0.9833333333333333,
-      "source_hit_rate": 0.99,
-      "duplicate_groups": 42,
-      "duplicate_groups_short": 7,
-      "swallowed_duplicates": 13,
-      "phantoms": 42,
+      "truth_items": 382,
+      "result_items": 385,
+      "matched_items": 334,
+      "precision": 0.8675324675324675,
+      "recall": 0.8743455497382199,
+      "f1": 0.8709256844850065,
+      "f1_amount_only": 0.9465449804432856,
+      "qty_correct_rate": 0.9820359281437125,
+      "source_hit_rate": 0.9820359281437125,
+      "duplicate_groups": 50,
+      "duplicate_groups_short": 8,
+      "swallowed_duplicates": 14,
+      "phantoms": 51,
       "phantoms_by_zone": {
-        "kopf": 2,
-        "positionen": 39,
-        "summe": 1
+        "kopf": 3,
+        "positionen": 48
       },
-      "total_hit_rate": 0.9473684210526315,
-      "tax_hit_rate": 0.8421052631578947,
+      "total_hit_rate": 0.95,
+      "tax_hit_rate": 0.85,
       "head_hit_rate": 1.0,
-      "fully_correct_rate": 0.6842105263157895,
+      "fully_correct_rate": 0.65,
       "false_green_rate": 0.0,
-      "green_rate": 0.6842105263157895,
+      "green_rate": 0.65,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 1.406242131578947,
+      "runtime_ms_mean": 0.19570327500000004,
       "cost_micro_eur_total": 0
     }
   },
@@ -127,7 +126,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.6111111111111112,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 1.4727532499999998,
+      "runtime_ms_mean": 0.21929577777777784,
       "cost_micro_eur_total": 0
     },
     "flach": {
@@ -156,7 +155,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.75,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 1.8607777083333332,
+      "runtime_ms_mean": 0.2728968333333334,
       "cost_micro_eur_total": 0
     },
     "foto": {
@@ -187,7 +186,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.5833333333333334,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.6366193750000001,
+      "runtime_ms_mean": 0.09154549999999999,
       "cost_micro_eur_total": 0
     },
     "gewicht": {
@@ -218,7 +217,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.5833333333333334,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.7421842500000001,
+      "runtime_ms_mean": 0.09870112499999999,
       "cost_micro_eur_total": 0
     },
     "mehrseitig": {
@@ -249,7 +248,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.0,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.9440540833333332,
+      "runtime_ms_mean": 0.1378330833333333,
       "cost_micro_eur_total": 0
     },
     "menge": {
@@ -279,7 +278,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.5909090909090909,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 2.0461227272727274,
+      "runtime_ms_mean": 0.3033334545454545,
       "cost_micro_eur_total": 0
     },
     "pfand": {
@@ -310,7 +309,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.5555555555555556,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 2.3552463333333327,
+      "runtime_ms_mean": 0.35859283333333347,
       "cost_micro_eur_total": 0
     },
     "rabatt": {
@@ -340,7 +339,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.55,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.7050286000000001,
+      "runtime_ms_mean": 0.0925038,
       "cost_micro_eur_total": 0
     },
     "storno": {
@@ -369,7 +368,7 @@
       "false_green_rate": 0.0,
       "green_rate": 0.875,
       "flag_hit_rate": 1.0,
-      "runtime_ms_mean": 0.428795625,
+      "runtime_ms_mean": 0.055096624999999996,
       "cost_micro_eur_total": 0
     }
   },
@@ -463,7 +462,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 30.020845,
+      "runtime_ms": 4.711754,
       "cost_micro_eur": 0
     },
     {
@@ -525,7 +524,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.7414360000000001,
+      "runtime_ms": 0.159716,
       "cost_micro_eur": 0
     },
     {
@@ -596,7 +595,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 1.37651,
+      "runtime_ms": 0.169505,
       "cost_micro_eur": 0
     },
     {
@@ -667,7 +666,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.588282,
+      "runtime_ms": 0.071191,
       "cost_micro_eur": 0
     },
     {
@@ -752,7 +751,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.67596,
+      "runtime_ms": 0.067073,
       "cost_micro_eur": 0
     },
     {
@@ -837,7 +836,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.48845400000000005,
+      "runtime_ms": 0.054298,
       "cost_micro_eur": 0
     },
     {
@@ -906,7 +905,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.57547,
+      "runtime_ms": 0.071197,
       "cost_micro_eur": 0
     },
     {
@@ -975,13 +974,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.358522,
+      "runtime_ms": 0.050938,
       "cost_micro_eur": 0
     },
     {
       "id": "K005-flach",
       "group": "K005",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "gewicht",
@@ -1060,13 +1059,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.542051,
+      "runtime_ms": 0.07116700000000001,
       "cost_micro_eur": 0
     },
     {
       "id": "K005-foto",
       "group": "K005",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "gewicht",
@@ -1145,7 +1144,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.484978,
+      "runtime_ms": 0.054968,
       "cost_micro_eur": 0
     },
     {
@@ -1222,7 +1221,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.511968,
+      "runtime_ms": 0.054334,
       "cost_micro_eur": 0
     },
     {
@@ -1272,7 +1271,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.480805,
+      "runtime_ms": 0.060232999999999995,
       "cost_micro_eur": 0
     },
     {
@@ -1350,7 +1349,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.550886,
+      "runtime_ms": 0.06593399999999999,
       "cost_micro_eur": 0
     },
     {
@@ -1428,7 +1427,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.426504,
+      "runtime_ms": 0.115606,
       "cost_micro_eur": 0
     },
     {
@@ -1512,7 +1511,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.361334,
+      "runtime_ms": 0.0534,
       "cost_micro_eur": 0
     },
     {
@@ -1559,7 +1558,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.27797,
+      "runtime_ms": 0.043017,
       "cost_micro_eur": 0
     },
     {
@@ -1754,7 +1753,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.7665219999999999,
+      "runtime_ms": 0.13261499999999998,
       "cost_micro_eur": 0
     },
     {
@@ -1878,13 +1877,13 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.684321,
+      "runtime_ms": 0.092541,
       "cost_micro_eur": 0
     },
     {
       "id": "K010-flach",
       "group": "K010",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "gewicht",
@@ -2012,13 +2011,13 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.653373,
+      "runtime_ms": 0.093815,
       "cost_micro_eur": 0
     },
     {
       "id": "K010-foto",
       "group": "K010",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "gewicht",
@@ -2129,7 +2128,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 2.595765,
+      "runtime_ms": 0.445548,
       "cost_micro_eur": 0
     },
     {
@@ -2199,7 +2198,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 1.028565,
+      "runtime_ms": 0.121338,
       "cost_micro_eur": 0
     },
     {
@@ -2269,7 +2268,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.53809,
+      "runtime_ms": 0.07557499999999999,
       "cost_micro_eur": 0
     },
     {
@@ -2324,7 +2323,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.34869,
+      "runtime_ms": 0.044438,
       "cost_micro_eur": 0
     },
     {
@@ -2379,7 +2378,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.289414,
+      "runtime_ms": 0.036499,
       "cost_micro_eur": 0
     },
     {
@@ -2563,7 +2562,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.927589,
+      "runtime_ms": 0.113167,
       "cost_micro_eur": 0
     },
     {
@@ -2747,7 +2746,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.878688,
+      "runtime_ms": 0.105889,
       "cost_micro_eur": 0
     },
     {
@@ -2846,7 +2845,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.454777,
+      "runtime_ms": 0.058341,
       "cost_micro_eur": 0
     },
     {
@@ -2945,13 +2944,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.5096900000000001,
+      "runtime_ms": 0.059406,
       "cost_micro_eur": 0
     },
     {
       "id": "K015-flach",
       "group": "K015",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "menge",
@@ -3036,13 +3035,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.490936,
+      "runtime_ms": 0.06132,
       "cost_micro_eur": 0
     },
     {
       "id": "K015-foto",
       "group": "K015",
-      "holdout": false,
+      "holdout": true,
       "tags": [
         "duplikate",
         "menge",
@@ -3127,7 +3126,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.5347620000000001,
+      "runtime_ms": 0.058654,
       "cost_micro_eur": 0
     },
     {
@@ -3290,7 +3289,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.7156779999999999,
+      "runtime_ms": 0.113965,
       "cost_micro_eur": 0
     },
     {
@@ -3428,7 +3427,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.725229,
+      "runtime_ms": 0.093446,
       "cost_micro_eur": 0
     },
     {
@@ -3497,7 +3496,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.36172,
+      "runtime_ms": 0.043119,
       "cost_micro_eur": 0
     },
     {
@@ -3566,7 +3565,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.326857,
+      "runtime_ms": 0.040595,
       "cost_micro_eur": 0
     },
     {
@@ -3679,7 +3678,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.721035,
+      "runtime_ms": 0.073464,
       "cost_micro_eur": 0
     },
     {
@@ -3792,7 +3791,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.651901,
+      "runtime_ms": 0.07127399999999999,
       "cost_micro_eur": 0
     },
     {
@@ -3870,7 +3869,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.397361,
+      "runtime_ms": 0.050433000000000006,
       "cost_micro_eur": 0
     },
     {
@@ -3948,13 +3947,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.374263,
+      "runtime_ms": 0.04351,
       "cost_micro_eur": 0
     },
     {
       "id": "K020-flach",
       "group": "K020",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "gewicht",
@@ -4110,13 +4109,13 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.843293,
+      "runtime_ms": 0.097899,
       "cost_micro_eur": 0
     },
     {
       "id": "K020-foto",
       "group": "K020",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "gewicht",
@@ -4268,7 +4267,7 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.93217,
+      "runtime_ms": 0.129136,
       "cost_micro_eur": 0
     },
     {
@@ -4389,7 +4388,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.581702,
+      "runtime_ms": 0.06926,
       "cost_micro_eur": 0
     },
     {
@@ -4510,13 +4509,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.563489,
+      "runtime_ms": 0.063753,
       "cost_micro_eur": 0
     },
     {
       "id": "K022-flach",
       "group": "K022",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "storno",
@@ -4587,13 +4586,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.347269,
+      "runtime_ms": 0.046749000000000006,
       "cost_micro_eur": 0
     },
     {
       "id": "K022-foto",
       "group": "K022",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "storno",
@@ -4664,13 +4663,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.364609,
+      "runtime_ms": 0.042459,
       "cost_micro_eur": 0
     },
     {
       "id": "K023-flach",
       "group": "K023",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "gewicht",
@@ -4805,13 +4804,13 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.8351149999999999,
+      "runtime_ms": 0.089843,
       "cost_micro_eur": 0
     },
     {
       "id": "K023-foto",
       "group": "K023",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "gewicht",
@@ -4893,13 +4892,13 @@
       "green": false,
       "false_green": false,
       "flagged": true,
-      "runtime_ms": 0.770906,
+      "runtime_ms": 0.146133,
       "cost_micro_eur": 0
     },
     {
       "id": "K024-flach",
       "group": "K024",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "pfand",
@@ -5012,13 +5011,13 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.570016,
+      "runtime_ms": 0.075394,
       "cost_micro_eur": 0
     },
     {
       "id": "K024-foto",
       "group": "K024",
-      "holdout": true,
+      "holdout": false,
       "tags": [
         "duplikate",
         "pfand",
@@ -5131,7 +5130,7 @@
       "green": true,
       "false_green": false,
       "flagged": false,
-      "runtime_ms": 0.69176,
+      "runtime_ms": 0.082707,
       "cost_micro_eur": 0
     }
   ]

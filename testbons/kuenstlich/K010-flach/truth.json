@@ -2,7 +2,7 @@
   "schema_version": 1,
   "receipt_id": "K010-flach",
   "group": "K010",
-  "holdout": false,
+  "holdout": true,
   "tags": [
     "duplikate",
     "gewicht",

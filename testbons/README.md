@@ -24,7 +24,7 @@ Minus vorn und hinten (`0,99-`), Barzahlung mit Rückgeld, Kartenzahlung mit
 Kartenbeleg (wiederholt die Summe), MwSt-Tabelle, TSE-Block, gedruckte
 Artikelanzahl, schmale 58-mm-Bons. Die Fälle K001–K012 sind von Hand
 gebaut (je eine Notiz in `truth.json`), K013–K024 zufällig mit festem Seed.
-Holdout: die Gruppen K020–K024.
+Holdout: die Gruppen K005, K010, K015, K021 (Regel siehe docs/BENCH.md).
 
 ```sh
 python3 tools/testbons/erzeuge.py           # neu erzeugen (Pillow, numpy)

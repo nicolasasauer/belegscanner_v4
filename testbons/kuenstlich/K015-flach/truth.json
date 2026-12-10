@@ -2,7 +2,7 @@
   "schema_version": 1,
   "receipt_id": "K015-flach",
   "group": "K015",
-  "holdout": false,
+  "holdout": true,
   "tags": [
     "duplikate",
     "menge",

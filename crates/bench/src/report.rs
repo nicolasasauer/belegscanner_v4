@@ -242,8 +242,10 @@ fn fmt_delta(m: &Metric, now: Option<f64>, before: Option<f64>) -> (String, &'st
         format!("{:+.1} pp", d * 100.0)
     } else if m.key.contains("f1") || m.key.contains("precision") || m.key.contains("recall") {
         format!("{d:+.3}")
-    } else {
+    } else if m.key == "runtime_ms_mean" {
         format!("{d:+.2}")
+    } else {
+        format!("{d:+.0}")
     };
     (s, class)
 }
@@ -323,7 +325,7 @@ pub fn text_summary(r: &Report, before: Option<&Report>) -> String {
     let _ = write!(s, "{:<34}", "Kennzahl");
     for sp in splits {
         let n = r.summary.get(sp).map(|x| x.cases).unwrap_or(0);
-        let _ = write!(s, "{:>16}", format!("{sp} ({n})"));
+        let _ = write!(s, "{:>24}", format!("{sp} ({n})"));
     }
     let _ = writeln!(s);
     for m in metrics() {
@@ -337,7 +339,7 @@ pub fn text_summary(r: &Report, before: Option<&Report>) -> String {
                     cell = format!("{cell} ({d})");
                 }
             }
-            let _ = write!(s, "{cell:>16}");
+            let _ = write!(s, "{cell:>24}");
         }
         let _ = writeln!(s);
     }
