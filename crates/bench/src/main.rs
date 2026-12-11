@@ -8,7 +8,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 
 use receipt_core::engine::{builtin_engines, engine_by_id, EngineContext};
-use receipt_core::receipt::{ReceiptResult, SourceRegion, Truth, TruthItem, TRUTH_SCHEMA_VERSION};
+use receipt_core::receipt::{ReceiptResult, Truth};
 
 use bench::holdout_groups;
 use bench::report::{build_report, html_report, regressions, text_summary, Report};
@@ -478,49 +478,14 @@ fn draft(fall: &Path, engine: &str, out: Option<PathBuf>) -> Result<ExitCode, St
     let ocr: receipt_core::ocr::OcrDocument = read_json(&fall.join("ocr.json"))?;
     let e = engine_by_id(engine).ok_or_else(|| format!("Engine „{engine}“ unbekannt"))?;
     let r = e.recognize(&ocr, &EngineContext::default());
-    let items = r
-        .items
-        .iter()
-        .map(|it| {
-            let source = it
-                .source_line_ids
-                .iter()
-                .filter_map(|id| ocr.bbox_of(id))
-                .reduce(|(p, a), (_, b)| (p, a.union(&b)))
-                .map(|(page, bbox)| SourceRegion { page, bbox });
-            TruthItem {
-                item_type: it.item_type,
-                name: it.name.clone(),
-                qty: it.qty,
-                unit: it.unit,
-                unit_price_cents: it.unit_price_cents,
-                amount_cents: it.amount_cents,
-                tax_code: it.tax_code.clone(),
-                source,
-            }
-        })
-        .collect();
-    let truth = Truth {
-        schema_version: TRUTH_SCHEMA_VERSION,
-        receipt_id: ocr.receipt_id.clone(),
-        group: None,
-        holdout: false,
-        tags: vec![],
-        store: r.store.clone(),
-        date: r.date.clone(),
-        time: r.time.clone(),
-        currency: r.currency.clone(),
-        total_cents: r.total_cents.unwrap_or(0),
-        tax: r.tax.clone(),
-        payment: r.payment.clone(),
-        items,
-        zones: vec![],
-        printed_item_count: None,
-        note: Some(format!(
+    let truth = Truth::aus_ergebnis(
+        &r,
+        Some(&ocr),
+        Some(format!(
             "ENTWURF aus {} {}: jede Angabe prüfen, dann als truth.json speichern.",
             r.engine, r.engine_version
         )),
-    };
+    );
     let out = out.unwrap_or_else(|| fall.join("truth.entwurf.json"));
     write_json(&out, &truth)?;
     println!(

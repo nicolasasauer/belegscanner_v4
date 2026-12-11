@@ -69,3 +69,16 @@ Future<String> lerne({
   erkanntJson: erkanntJson,
   bestaetigtJson: bestaetigtJson,
 );
+
+/// Soll (`schemas/truth.schema.json`) aus einem Ergebnis, z. B. dem vom
+/// Nutzer bestätigten Stand, für den Feedback-Export („Erkennung melden“).
+/// Mit der OCR (`ocr_json`) bekommt jede Position ihre Bildstelle.
+Future<String> sollAusErgebnis({
+  required String resultJson,
+  String? ocrJson,
+  String? hinweis,
+}) => RustLib.instance.api.crateApiSollAusErgebnis(
+  resultJson: resultJson,
+  ocrJson: ocrJson,
+  hinweis: hinweis,
+);

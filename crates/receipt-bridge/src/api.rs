@@ -5,7 +5,7 @@ use receipt_core::checks::{self, CheckInput};
 use receipt_core::engine::{engine_by_id, EngineContext};
 use receipt_core::lernen::{erkenne_mit_wissen as erkenne_mit_wissen_kern, pruefe_neu, Wissen};
 use receipt_core::ocr::OcrDocument;
-use receipt_core::receipt::{Item, ReceiptResult, Status, Store, RESULT_SCHEMA_VERSION};
+use receipt_core::receipt::{Item, ReceiptResult, Status, Store, Truth, RESULT_SCHEMA_VERSION};
 
 /// Kurzname des Platzhalter-Laufs aus M1 (keine Erkennung, nur Prüfungen).
 pub const PLATZHALTER: &str = "platzhalter";
@@ -103,6 +103,23 @@ pub fn lerne(
     serde_json::to_string(&wissen).map_err(|e| format!("Wissen nicht serialisierbar: {e}"))
 }
 
+/// Soll (`schemas/truth.schema.json`) aus einem Ergebnis, z. B. dem vom
+/// Nutzer bestätigten Stand, für den Feedback-Export („Erkennung melden“).
+/// Mit der OCR (`ocr_json`) bekommt jede Position ihre Bildstelle.
+pub fn soll_aus_ergebnis(
+    result_json: String,
+    ocr_json: Option<String>,
+    hinweis: Option<String>,
+) -> Result<String, String> {
+    let r: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    let ocr: Option<OcrDocument> = ocr_json
+        .map(|o| serde_json::from_str(&o).map_err(|e| format!("OCR-JSON ungültig: {e}")))
+        .transpose()?;
+    let soll = Truth::aus_ergebnis(&r, ocr.as_ref(), hinweis);
+    serde_json::to_string_pretty(&soll).map_err(|e| format!("Soll nicht serialisierbar: {e}"))
+}
+
 /// Platzhalter-Lauf (M1): erkennt nichts, lässt aber alle Prüfregeln
 /// laufen. Der Beleg landet damit ehrlich in „Braucht Blick“, bis die
 /// Pipeline (M2) da ist.
@@ -154,6 +171,40 @@ mod tests {
         assert!(r.checks.iter().any(|c| c.name == "sum"));
         // Gegenprobe: ein Beleg ohne Summe ist nie grün.
         assert!(!checks::all_green(&r.checks));
+    }
+
+    #[test]
+    fn soll_aus_ergebnis_ueber_die_bruecke() {
+        let ocr = include_str!("../../../testbons/kuenstlich/K001-flach/ocr.json");
+        let ergebnis = erkenne(ocr.into(), "pipeline".into(), None).unwrap();
+        let r: ReceiptResult = serde_json::from_str(&ergebnis).unwrap();
+        let soll: Truth = serde_json::from_str(
+            &soll_aus_ergebnis(
+                ergebnis.clone(),
+                Some(ocr.into()),
+                Some("aus der App".into()),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        // Jede Position einzeln, mit Bildstelle, Beträge unverändert.
+        assert_eq!(soll.items.len(), r.items.len());
+        assert!(soll.items.iter().all(|i| i.source.is_some()));
+        assert_eq!(
+            soll.items
+                .iter()
+                .map(|i| i.amount_cents)
+                .collect::<Vec<_>>(),
+            r.items.iter().map(|i| i.amount_cents).collect::<Vec<_>>()
+        );
+        assert_eq!(soll.total_cents, r.total_cents.unwrap());
+        assert_eq!(soll.note.as_deref(), Some("aus der App"));
+        assert!(!soll.holdout);
+        // Ohne OCR keine Bildstelle; Gegenprobe: kaputtes JSON ist ein Fehler.
+        let ohne: Truth =
+            serde_json::from_str(&soll_aus_ergebnis(ergebnis, None, None).unwrap()).unwrap();
+        assert!(ohne.items.iter().all(|i| i.source.is_none()));
+        assert!(soll_aus_ergebnis("{".into(), None, None).is_err());
     }
 
     #[test]

@@ -328,5 +328,32 @@
   "leerAusgabenTitel": "Keine Ausgaben in diesem Monat",
   "leerAusgabenText": "Belege mit Kaufdatum in diesem Monat erscheinen hier.",
   "katalogArtikel": "Artikelzeile",
-  "katalogDiagramm": "Preisdiagramm"
+  "katalogDiagramm": "Preisdiagramm",
+  "aktionExport": "Exportieren (ZIP)",
+  "aktionImport": "Importieren",
+  "exportLaeuft": "Export wird erstellt …",
+  "exportFehler": "Export fehlgeschlagen.",
+  "importNeu": "{anzahl, plural, =0{Keine neuen Belege} =1{1 Beleg importiert} other{{anzahl} Belege importiert}}",
+  "@importNeu": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "importBekannt": "{anzahl, plural, =1{1 war schon vorhanden} other{{anzahl} waren schon vorhanden}}",
+  "@importBekannt": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "importFehler": "Import fehlgeschlagen: keine gültige Exportdatei.",
+  "aktionMelden": "Erkennung melden",
+  "meldenTitel": "Erkennung melden?",
+  "meldenText": "Erstellt eine ZIP-Datei mit Bild, Texterkennung und deinem aktuellen Stand dieses Belegs, damit daraus ein Testfall werden kann. Sie enthält den echten Beleg: teile sie nur an einem vertrauenswürdigen Ort, etwa im privaten Testbons-Repo. Die App sendet nichts von selbst.",
+  "meldenOk": "Datei erstellen",
+  "aktionAbbrechen": "Abbrechen",
+  "meldenNichtMoeglich": "Dieser Beleg ist noch nicht erkannt."
 }

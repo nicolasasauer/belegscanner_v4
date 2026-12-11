@@ -112,6 +112,15 @@ Prüfregeln (`receipt-core::checks`, Konzept 3.8): `sum`, `tax_per_rate`,
 genau einer passenden Ziffernverwechslung). „Grün“ heißt: Summenprüfung
 bestanden und keine Prüfung gescheitert.
 
+## 4. Export der App (`schemas/export.schema.json`)
+
+`belege.json` im ZIP-Export der App: Belege mit erkanntem Lauf (Ergebnis nach
+Abschnitt 3, OCR nach Abschnitt 1), korrigiertem Stand, Positionen (einzeln,
+mit Quellzeilen und Kategorie), Kategorien, Regeln und gelerntem Wissen.
+Einzelheiten in [APP.md](APP.md#export-import-und-feedback-m4b). Der
+Feedback-Export der App liefert einen Fallordner wie oben, mit
+`truth.entwurf.json` statt `truth.json`.
+
 ## Engine-Schnittstelle
 Lokale Engines implementieren `receipt_core::engine::Engine`
 (`recognize(&OcrDocument, &EngineContext) -> ReceiptResult`). Cloud- oder

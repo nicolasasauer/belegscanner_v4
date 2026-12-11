@@ -499,4 +499,61 @@ class TexteDe extends Texte {
 
   @override
   String get katalogDiagramm => 'Preisdiagramm';
+
+  @override
+  String get aktionExport => 'Exportieren (ZIP)';
+
+  @override
+  String get aktionImport => 'Importieren';
+
+  @override
+  String get exportLaeuft => 'Export wird erstellt …';
+
+  @override
+  String get exportFehler => 'Export fehlgeschlagen.';
+
+  @override
+  String importNeu(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Belege importiert',
+      one: '1 Beleg importiert',
+      zero: 'Keine neuen Belege',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importBekannt(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl waren schon vorhanden',
+      one: '1 war schon vorhanden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importFehler => 'Import fehlgeschlagen: keine gültige Exportdatei.';
+
+  @override
+  String get aktionMelden => 'Erkennung melden';
+
+  @override
+  String get meldenTitel => 'Erkennung melden?';
+
+  @override
+  String get meldenText =>
+      'Erstellt eine ZIP-Datei mit Bild, Texterkennung und deinem aktuellen Stand dieses Belegs, damit daraus ein Testfall werden kann. Sie enthält den echten Beleg: teile sie nur an einem vertrauenswürdigen Ort, etwa im privaten Testbons-Repo. Die App sendet nichts von selbst.';
+
+  @override
+  String get meldenOk => 'Datei erstellen';
+
+  @override
+  String get aktionAbbrechen => 'Abbrechen';
+
+  @override
+  String get meldenNichtMoeglich => 'Dieser Beleg ist noch nicht erkannt.';
 }

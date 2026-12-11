@@ -69,7 +69,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -584763103;
+  int get rustContentHash => 523096626;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -108,6 +108,12 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<String> crateApiPruefe({required String resultJson, String? heute});
+
+  Future<String> crateApiSollAusErgebnis({
+    required String resultJson,
+    String? ocrJson,
+    String? hinweis,
+  });
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -330,6 +336,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiPruefeConstMeta => const TaskConstMeta(
     debugName: "pruefe",
     argNames: ["resultJson", "heute"],
+  );
+
+  @override
+  Future<String> crateApiSollAusErgebnis({
+    required String resultJson,
+    String? ocrJson,
+    String? hinweis,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(resultJson, serializer);
+          sse_encode_opt_String(ocrJson, serializer);
+          sse_encode_opt_String(hinweis, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSollAusErgebnisConstMeta,
+        argValues: [resultJson, ocrJson, hinweis],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSollAusErgebnisConstMeta => const TaskConstMeta(
+    debugName: "soll_aus_ergebnis",
+    argNames: ["resultJson", "ocrJson", "hinweis"],
   );
 
   @protected

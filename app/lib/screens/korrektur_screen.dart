@@ -74,6 +74,7 @@ class KorrekturAnsicht extends StatefulWidget {
     this.lage = const BildLage(),
     this.onFertig,
     this.zusammenfassen = true,
+    this.onMelden,
   });
 
   final Bearbeitung bearbeitung;
@@ -83,6 +84,9 @@ class KorrekturAnsicht extends StatefulWidget {
 
   /// Gleiche Artikel zusammengefasst anzeigen (Konzept 12, Standard).
   final bool zusammenfassen;
+
+  /// „Erkennung melden“ (Feedback-Export) im Menü; ohne: kein Menü.
+  final VoidCallback? onMelden;
 
   @override
   State<KorrekturAnsicht> createState() => _KorrekturAnsichtState();
@@ -209,6 +213,12 @@ class _KorrekturAnsichtState extends State<KorrekturAnsicht> {
                   tooltip: _zusammenfassen ? t.aktionEinzeln : t.aktionZusammenfassen,
                   icon: Icon(_zusammenfassen ? Icons.unfold_more : Icons.unfold_less),
                 ),
+                if (widget.onMelden != null)
+                  PopupMenuButton<int>(
+                    tooltip: t.aktionMehr,
+                    onSelected: (_) => widget.onMelden!(),
+                    itemBuilder: (context) => [PopupMenuItem(value: 0, child: Text(t.aktionMelden))],
+                  ),
               ],
       ),
       body: LayoutBuilder(

@@ -943,6 +943,84 @@ abstract class Texte {
   /// In de, this message translates to:
   /// **'Preisdiagramm'**
   String get katalogDiagramm;
+
+  /// No description provided for @aktionExport.
+  ///
+  /// In de, this message translates to:
+  /// **'Exportieren (ZIP)'**
+  String get aktionExport;
+
+  /// No description provided for @aktionImport.
+  ///
+  /// In de, this message translates to:
+  /// **'Importieren'**
+  String get aktionImport;
+
+  /// No description provided for @exportLaeuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Export wird erstellt …'**
+  String get exportLaeuft;
+
+  /// No description provided for @exportFehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Export fehlgeschlagen.'**
+  String get exportFehler;
+
+  /// No description provided for @importNeu.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =0{Keine neuen Belege} =1{1 Beleg importiert} other{{anzahl} Belege importiert}}'**
+  String importNeu(int anzahl);
+
+  /// No description provided for @importBekannt.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{1 war schon vorhanden} other{{anzahl} waren schon vorhanden}}'**
+  String importBekannt(int anzahl);
+
+  /// No description provided for @importFehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Import fehlgeschlagen: keine gültige Exportdatei.'**
+  String get importFehler;
+
+  /// No description provided for @aktionMelden.
+  ///
+  /// In de, this message translates to:
+  /// **'Erkennung melden'**
+  String get aktionMelden;
+
+  /// No description provided for @meldenTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Erkennung melden?'**
+  String get meldenTitel;
+
+  /// No description provided for @meldenText.
+  ///
+  /// In de, this message translates to:
+  /// **'Erstellt eine ZIP-Datei mit Bild, Texterkennung und deinem aktuellen Stand dieses Belegs, damit daraus ein Testfall werden kann. Sie enthält den echten Beleg: teile sie nur an einem vertrauenswürdigen Ort, etwa im privaten Testbons-Repo. Die App sendet nichts von selbst.'**
+  String get meldenText;
+
+  /// No description provided for @meldenOk.
+  ///
+  /// In de, this message translates to:
+  /// **'Datei erstellen'**
+  String get meldenOk;
+
+  /// No description provided for @aktionAbbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get aktionAbbrechen;
+
+  /// No description provided for @meldenNichtMoeglich.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Beleg ist noch nicht erkannt.'**
+  String get meldenNichtMoeglich;
 }
 
 class _TexteDelegate extends LocalizationsDelegate<Texte> {
