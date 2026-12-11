@@ -396,10 +396,14 @@ pub(crate) fn parse_payment(lines: &[Line], total: Option<i64>) -> Option<Paymen
     static GIVEN: OnceLock<Regex> = OnceLock::new();
     static CHANGE: OnceLock<Regex> = OnceLock::new();
     static CARD: OnceLock<Regex> = OnceLock::new();
+    static TIP: OnceLock<Regex> = OnceLock::new();
     let mut p = Payment::default();
+    let mut karten: Vec<i64> = vec![];
     for l in lines {
         let Some(a) = &l.amount else { continue };
-        if re(&CHANGE, r"r[üu]ckgeld|zur[üu]ck").is_match(&l.lower) {
+        if re(&TIP, r"trinkgeld|\btip\b|\btipp\b|bedienungsgeld").is_match(&l.lower) {
+            p.tip_cents.get_or_insert(a.cents.abs());
+        } else if re(&CHANGE, r"r[üu]ckgeld|zur[üu]ck").is_match(&l.lower) {
             p.change_cents.get_or_insert(a.cents.abs());
         } else if re(&GIVEN, r"gegeben|\bbar\b").is_match(&l.lower) {
             p.given_cents.get_or_insert(a.cents);
@@ -409,12 +413,16 @@ pub(crate) fn parse_payment(lines: &[Line], total: Option<i64>) -> Option<Paymen
             r"girocard|ec-?karte|kreditkarte|kartenzahlung|\bkarte\b|visa|mastercard|maestro",
         )
         .is_match(&l.lower)
-            && p.card_cents.is_none()
-            && Some(a.cents) == total.or(Some(a.cents))
         {
-            p.card_cents = Some(a.cents);
-            p.method.get_or_insert("karte".into());
+            karten.push(a.cents);
         }
+    }
+    // Kartenbetrag: der zur Summe (plus Trinkgeld) passt, sonst der erste
+    // gelesene, damit eine Abweichung auffällt statt still zu verschwinden.
+    let soll = total.map(|t| t + p.tip_cents.unwrap_or(0));
+    if let Some(k) = karten.iter().find(|&&k| Some(k) == soll).or(karten.first()) {
+        p.card_cents = Some(*k);
+        p.method.get_or_insert("karte".into());
     }
     if p == Payment::default() {
         None

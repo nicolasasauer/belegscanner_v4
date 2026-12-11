@@ -32,7 +32,8 @@
         "given_cents": { "$ref": "#/$defs/cents" },
         "change_cents": { "$ref": "#/$defs/cents" },
         "card_cents": { "$ref": "#/$defs/cents" },
-        "voucher_cents": { "$ref": "#/$defs/cents" }
+        "voucher_cents": { "$ref": "#/$defs/cents" },
+        "tip_cents": { "$ref": "#/$defs/cents", "description": "Trinkgeld: bezahlt über der gedruckten Summe, keine Position" }
       }
     }
   }

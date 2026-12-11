@@ -126,6 +126,45 @@ pub fn quantity_detail(line: &str) -> Option<(f64, i64, bool)> {
     Some((q, price, kg))
 }
 
+/// Literzeile beim Tanken: „41,37 l * 1,759 EUR/l“ (auch mit „1“ statt „l“,
+/// wie die OCR es oft liest). Liefert (Liter, Preis je Liter in Euro) und
+/// den Text ohne die Literangabe. Der Literpreis hat drei Nachkommastellen,
+/// deshalb in Euro und nicht in ganzen Cent.
+pub fn liter_detail(line: &str) -> Option<(f64, f64, String)> {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    let r = re(
+        &RE,
+        r"(?i)(\d{1,3}[.,]\d{2,3})\s*(?:l|ltr|liter|1)\s*[x×\*]\s*(?:EUR\s?|€\s?)?(\d{1,2}[.,]\d{3})\s*(?:EUR|€)?\s*(?:/\s*(?:l|1|ltr|liter))?",
+    );
+    let c = r.captures(line)?;
+    let q: f64 = c.get(1)?.as_str().replace(',', ".").parse().ok()?;
+    let p: f64 = c.get(2)?.as_str().replace(',', ".").parse().ok()?;
+    let rest = r
+        .replace(line, "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    (q > 0.0 && p > 0.0).then_some((q, p, rest))
+}
+
+/// Laufende Positionsnummer am Zeilenanfang („3. BUTTER“, „12) MILCH“)
+/// entfernen. „0.5L“ oder „1,5L“ bleiben (kein Leerzeichen danach).
+pub fn ohne_positionsnummer(name: &str) -> String {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    let r = re(&RE, r"^\d{1,3}[.)]\s+");
+    r.replace(name.trim(), "").to_string()
+}
+
+/// Mengenpräfix wie in der Gastronomie: „2x BIER“, „1 x SCHNITZEL“.
+/// Liefert (Menge, Rest des Namens).
+pub fn mengen_praefix(name: &str) -> Option<(f64, String)> {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    let r = re(&RE, r"^(\d{1,2})\s?[xX×]\s+(\S.*)$");
+    let c = r.captures(name.trim())?;
+    let q: f64 = c.get(1)?.as_str().parse().ok()?;
+    (q >= 1.0).then(|| (q, c.get(2).unwrap().as_str().to_string()))
+}
+
 /// Datum `TT.MM.JJJJ` / `TT.MM.JJ` (auch mit Leerzeichen nach dem Punkt).
 /// Liefert `JJJJ-MM-TT`.
 pub fn find_date(line: &str) -> Option<String> {
@@ -211,6 +250,26 @@ fn levenshtein(a: &[char], b: &[char]) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn literzeile_positionsnummer_mengenpraefix() {
+        let (q, p, rest) = liter_detail("41,37 1 * 1,759 EUR/1").unwrap();
+        assert_eq!((q, p, rest.as_str()), (41.37, 1.759, ""));
+        assert_eq!(liter_detail("45,50 l x 1,629 EUR/l").unwrap().0, 45.5);
+        // Gegenprobe: Mengenzeilen mit Cent-Preis sind keine Literzeilen.
+        assert!(liter_detail("2 x 1,29").is_none());
+        assert!(liter_detail("1,076 kg x 1,19 EUR/kg").is_none());
+        assert_eq!(ohne_positionsnummer("3. BUTTER 250G"), "BUTTER 250G");
+        assert_eq!(ohne_positionsnummer("0.5L COLA"), "0.5L COLA");
+        assert_eq!(ohne_positionsnummer("1,5L WASSER"), "1,5L WASSER");
+        assert_eq!(
+            mengen_praefix("2x BIER VOM FASS"),
+            Some((2.0, "BIER VOM FASS".to_string()))
+        );
+        assert_eq!(mengen_praefix("1 x SCHNITZEL").unwrap().0, 1.0);
+        assert!(mengen_praefix("X-TRA BROT").is_none());
+        assert!(mengen_praefix("100X TEEBEUTEL").is_none());
+    }
 
     #[test]
     fn normalisierung() {

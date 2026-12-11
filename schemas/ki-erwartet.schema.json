@@ -45,6 +45,14 @@
           "description": "Gedruckte Bonsumme (bei widerspruch: wie gedruckt).",
           "type": "integer"
         },
+        "bezahlt_cents": {
+          "description": "Tatsächlich bezahlt (Karte bzw. gegeben − Rückgeld), wenn er von der Summe abweicht (z. B. Trinkgeld).",
+          "type": "integer"
+        },
+        "trinkgeld_cents": {
+          "description": "Trinkgeld (bezahlt − gedruckte Summe); keine Position.",
+          "type": "integer"
+        },
         "positionen_summe_cents": {
           "description": "Σ der gedruckten Positionen, wenn sie von der Summe abweicht (widerspruch).",
           "type": "integer"

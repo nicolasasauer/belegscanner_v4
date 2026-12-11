@@ -70,7 +70,7 @@ jobs:
         run: |
           cargo build --release --locked --manifest-path werkzeug/Cargo.toml -p bench
           werkzeug/target/release/bench ki --manifest ki-generiert/erwartet.json \
-            --faelle ki-faelle --engine pipeline --out ki-messung
+            --faelle ki-faelle --engine pipeline --out ki-messung --zeilen
           cat ki-messung/bericht.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

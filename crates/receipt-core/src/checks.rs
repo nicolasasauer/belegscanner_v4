@@ -248,7 +248,9 @@ pub fn check_payment(total_cents: Option<i64>, payment: Option<&Payment>) -> Che
     let (Some(total), Some(p)) = (total_cents, payment) else {
         return CheckResult::skipped("payment", "keine Zahlungsangaben");
     };
-    let due = total - p.voucher_cents.unwrap_or(0);
+    // Trinkgeld wird über der gedruckten Summe bezahlt (Karte = Summe +
+    // Trinkgeld); es ist keine Position.
+    let due = total - p.voucher_cents.unwrap_or(0) + p.tip_cents.unwrap_or(0);
     let mut parts = vec![];
     let mut ok = true;
     if let Some(given) = p.given_cents {
@@ -622,6 +624,19 @@ mod tests {
         };
         assert!(check_payment(Some(2347), Some(&karte)).passed());
         assert_eq!(check_payment(Some(1), None).outcome, Outcome::Skipped);
+        // Trinkgeld: Karte = Summe + Trinkgeld.
+        let mit_trinkgeld = Payment {
+            card_cents: Some(4680),
+            tip_cents: Some(400),
+            ..Default::default()
+        };
+        assert!(check_payment(Some(4280), Some(&mit_trinkgeld)).passed());
+        // Gegenprobe: ohne Trinkgeld passt die Karte nicht zur Summe.
+        let ohne = Payment {
+            card_cents: Some(4680),
+            ..Default::default()
+        };
+        assert!(check_payment(Some(4280), Some(&ohne)).failed());
     }
 
     #[test]
