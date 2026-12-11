@@ -70,6 +70,13 @@ Die Fallordner entstehen nur im Runner; der Bericht ist ein privates Artefakt.
 | Widerspruch erkannt | `widerspruch` und **nicht grün** (Braucht Blick) |
 | Zwei Bons erkannt | `zwei_bons` und **nicht grün** |
 | Bons konsistent über Aufnahmen | je Bon mit mehreren Aufnahmen: gleiche Summe und gleiche Positionsbeträge (Multimenge) |
-| **Falsch-grün** | grün, aber falsch, widersprüchlich oder zwei Bons. Muss 0 sein; `--pruefe-falsch-gruen` lässt den Lauf dann scheitern |
+| **Falsch-grün** | grün, aber eine **Zahl** falsch: Summe, MwSt, Positionsbeträge (Multimenge) oder Anzahl der Positionen. Dazu jeder grüne `widerspruch` oder `zwei_bons`. Muss 0 sein; `--pruefe-falsch-gruen` lässt den Lauf dann scheitern |
+| Grün, Text abweichend | grün, alle Zahlen richtig, aber Namen (Ähnlichkeit < 0,8), Händler oder Datum weichen ab. Dafür gibt es keine Prüfregel; das zeigt OCR-Fehler im Text oder eine andere Schreibweise im Manifest, ist aber nicht gefährlich |
+| Beträge (Spalte) | Soll-Positionen, deren Betrag sich im Ist findet (Multimenge), ohne Blick auf den Namen |
+
+Unter „Positionen ohne Zuordnung“ listet der Bericht je nicht korrekter
+Aufnahme die Soll-Positionen ohne Gegenstück und die Ist-Positionen ohne
+Gegenstück (Betrag und Name). Steht derselbe Betrag auf beiden Seiten, weicht
+nur der Name ab.
 
 Eine Aufnahme ohne `ocr.json` zählt als „nicht gelesen“ und nie als erkannt.
