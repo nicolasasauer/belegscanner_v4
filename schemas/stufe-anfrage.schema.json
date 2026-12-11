@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/stufe-anfrage.schema.json",
+  "title": "Anfrage an einen Zeilen-Beschrifter (stärkere Stufe, Konzept 3.10)",
+  "description": "Nummerierte Bonzeilen aus der lokalen Erkennung mit Bildstelle, dazu die Ausschnitte der Positionszone. Siehe docs/STUFE.md.",
+  "type": "object",
+  "required": ["schema_version", "receipt_id", "zeilen"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "receipt_id": {"$ref": "ocr.schema.json#/$defs/id"},
+    "zeilen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "seite", "text", "bbox", "ocr_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^Z[1-9][0-9]*$"},
+          "seite": {"type": "integer", "minimum": 0},
+          "text": {"type": "string"},
+          "zone": {"enum": ["positionen", "summe"], "description": "nur diese Zonen gehen hinaus (Datensparsamkeit)"},
+          "bbox": {"$ref": "common.schema.json#/$defs/bbox"},
+          "ocr_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "ausschnitte": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seite", "bbox"],
+        "additionalProperties": false,
+        "properties": {
+          "seite": {"type": "integer", "minimum": 0},
+          "bbox": {"$ref": "common.schema.json#/$defs/bbox"}
+        }
+      }
+    },
+    "summe_cents": {"$ref": "common.schema.json#/$defs/cents"}
+  }
+}

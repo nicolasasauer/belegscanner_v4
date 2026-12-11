@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/stufe-antwort.schema.json",
+  "title": "Antwort eines Zeilen-Beschrifters (stärkere Stufe, Konzept 3.10)",
+  "description": "Je Position Typ, Zeilen (Z-IDs der Anfrage), Name, Menge, Preise. Jede Zeile höchstens einmal, der Betrag muss in den Zeilen stehen; der Kern prüft das und verwirft sonst die ganze Antwort. Siehe docs/STUFE.md.",
+  "type": "object",
+  "required": ["schema_version", "modell", "positionen"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "modell": {"type": "string", "minLength": 1},
+    "kosten_mikro_eur": {"type": ["integer", "null"], "minimum": 0},
+    "positionen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "line_ids", "name", "amount_cents"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {"$ref": "common.schema.json#/$defs/item_type"},
+          "line_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^Z[1-9][0-9]*$"}},
+          "name": {"type": "string"},
+          "qty": {"type": ["number", "null"], "exclusiveMinimum": 0},
+          "unit": {"anyOf": [{"$ref": "common.schema.json#/$defs/unit"}, {"type": "null"}]},
+          "unit_price_cents": {"anyOf": [{"$ref": "common.schema.json#/$defs/cents"}, {"type": "null"}]},
+          "amount_cents": {"$ref": "common.schema.json#/$defs/cents"},
+          "tax_code": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

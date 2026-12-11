@@ -6,6 +6,7 @@ import '../domain/modelle.dart';
 import '../kern/erkenner.dart';
 import '../kern/kern_ergebnis.dart';
 import '../kern/texterkennung.dart';
+import '../stufe/stufe.dart';
 
 class VerarbeitungsBericht {
   const VerarbeitungsBericht({required this.verarbeitet, required this.fehlgeschlagen});
@@ -18,6 +19,7 @@ class Verarbeitung {
     required this.db,
     required this.erkenner,
     this.texterkennung,
+    this.stufe,
     String? engine,
     DateTime Function()? jetzt,
   }) : engine = engine ?? (texterkennung == null ? platzhalterEngine : pipelineEngine),
@@ -29,6 +31,9 @@ class Verarbeitung {
   /// Texterkennung auf dem Gerät. Ohne sie gibt es nur Seitengrößen und den
   /// Platzhalter-Lauf (für Tests ohne ML Kit).
   final TextErkennung? texterkennung;
+
+  /// Stärkere Stufe (M5); ohne sie bleibt es bei der lokalen Erkennung.
+  final StufenDienst? stufe;
 
   /// Engine des Kerns: mit Texterkennung die Pipeline, sonst der Platzhalter.
   final String engine;
@@ -69,9 +74,18 @@ class Verarbeitung {
       final te = texterkennung;
       final ocr = te == null ? platzhalterOcr('beleg-$id', seiten) : await te.erkenne('beleg-$id', seiten);
       // Mit Texterkennung: gelerntes Wissen (Wörterbuch, Vorlage) anwenden.
-      final json = te == null
+      final lokal = te == null
           ? await erkenner.erkenne(ocr, engine: engine, heute: _heute)
           : await erkenner.erkenneMitWissen(ocr, engine: engine, heute: _heute, wissen: await db.ladeWissen());
+      final st = stufe;
+      final json = st == null
+          ? lokal
+          : await st.verbessere(
+              ocrJson: ocr,
+              ergebnisJson: lokal,
+              bilder: [for (final s in seiten) ?s.bild],
+              heute: _heute,
+            );
       await db.speichereLauf(id, KernErgebnis.ausJson(json), ocrJson: ocr);
       return true;
     } catch (e) {

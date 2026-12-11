@@ -75,6 +75,32 @@ enum Cmd {
         /// Holdout.
         #[arg(long)]
         lernen: bool,
+        /// Antworten eines Zeilen-Beschrifters (stärkere Stufe, Konzept
+        /// 3.10): `<fall>.antwort.json` (und `<fall>.anfrage.json` aus
+        /// `bench anfragen`). Für Fälle, die lokal nicht grün sind, wird die
+        /// Antwort geprüft und das Ergebnis mit mehr bestandenen Prüfungen
+        /// genommen.
+        #[arg(long)]
+        antworten: Option<PathBuf>,
+    },
+    /// Anfragen an einen Zeilen-Beschrifter schreiben (`<fall>.anfrage.json`),
+    /// für alle Fälle, die lokal nicht grün sind.
+    Anfragen {
+        #[arg(long)]
+        set: PathBuf,
+        #[arg(long, default_value = "pipeline")]
+        engine: String,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long)]
+        heute: Option<String>,
+        /// Auch für grüne Fälle.
+        #[arg(long)]
+        alle: bool,
+        /// Dazu Antworten der Attrappe (`<fall>.antwort.json`, Selbsttest
+        /// des Protokolls ohne Modell).
+        #[arg(long)]
+        attrappe: bool,
     },
     /// KI-Set messen (ki-generiert/erwartet.json, getrennt vom echten Set;
     /// siehe docs/KI-SET.md).
@@ -182,6 +208,7 @@ fn real_main() -> Result<ExitCode, String> {
             vorher,
             pruefe_regression,
             lernen,
+            antworten,
         } => {
             let cases = load_set(&set)?;
             let res_dir = out.join("ergebnisse");
@@ -189,9 +216,12 @@ fn real_main() -> Result<ExitCode, String> {
                 fs::remove_dir_all(&res_dir).map_err(|e| e.to_string())?;
             }
             if lernen {
-                run_lernen(&cases, &engine, &res_dir, heute)?;
+                run_lernen(&cases, &engine, &res_dir, heute.clone())?;
             } else {
-                run(&cases, &engine, &res_dir, heute)?;
+                run(&cases, &engine, &res_dir, heute.clone())?;
+            }
+            if let Some(dir) = antworten {
+                wende_antworten(&cases, &res_dir, &dir, heute.as_deref())?;
             }
             score_and_report(
                 &cases,
@@ -213,6 +243,14 @@ fn real_main() -> Result<ExitCode, String> {
             pruefen,
         } => holdout(&set, anteil, schreiben, pruefen),
         Cmd::Draft { fall, engine, out } => draft(&fall, &engine, out),
+        Cmd::Anfragen {
+            set,
+            engine,
+            out,
+            heute,
+            alle,
+            attrappe,
+        } => anfragen(&set, &engine, &out, heute, alle, attrappe),
         Cmd::Ki {
             manifest,
             faelle,
@@ -229,6 +267,88 @@ fn real_main() -> Result<ExitCode, String> {
             pruefe_falsch_gruen,
         ),
     }
+}
+
+/// Anfragen (und auf Wunsch Antworten der Attrappe) je Fall schreiben.
+fn anfragen(
+    set: &Path,
+    engine: &str,
+    out: &Path,
+    today: Option<String>,
+    alle: bool,
+    mit_attrappe: bool,
+) -> Result<ExitCode, String> {
+    use receipt_core::stufe::{attrappe, baue_anfrage, braucht_stufe};
+    let e = engine_by_id(engine).ok_or_else(|| format!("Engine „{engine}“ unbekannt"))?;
+    let ctx = EngineContext {
+        today,
+        ..Default::default()
+    };
+    fs::create_dir_all(out).map_err(|e| e.to_string())?;
+    let mut n = 0;
+    for c in load_set(set)? {
+        let r = e.recognize(&c.ocr, &ctx);
+        if !alle && !braucht_stufe(&r) {
+            continue;
+        }
+        let a = baue_anfrage(&c.ocr, &r);
+        write_json(&out.join(format!("{}.anfrage.json", c.id)), &a)?;
+        if mit_attrappe {
+            write_json(
+                &out.join(format!("{}.antwort.json", c.id)),
+                &attrappe(&a, &r),
+            )?;
+        }
+        n += 1;
+    }
+    println!("{n} Anfragen in {}", out.display());
+    Ok(ExitCode::SUCCESS)
+}
+
+/// Wendet Antworten eines Zeilen-Beschrifters auf die Ergebnisse an.
+fn wende_antworten(
+    cases: &[Case],
+    res_dir: &Path,
+    dir: &Path,
+    today: Option<&str>,
+) -> Result<(), String> {
+    use receipt_core::stufe::{baue_anfrage, braucht_stufe, mit_antwort, Anfrage, Antwort, Wahl};
+    let (mut gefragt, mut genommen, mut verworfen) = (0, 0, 0);
+    for c in cases {
+        let pfad_antwort = dir.join(format!("{}.antwort.json", c.id));
+        if !pfad_antwort.exists() {
+            continue;
+        }
+        let pfad = res_dir.join(format!("{}.json", c.id));
+        let lokal: ReceiptResult = read_json(&pfad)?;
+        if !braucht_stufe(&lokal) {
+            continue;
+        }
+        let pfad_anfrage = dir.join(format!("{}.anfrage.json", c.id));
+        let anfrage: Anfrage = if pfad_anfrage.exists() {
+            read_json(&pfad_anfrage)?
+        } else {
+            baue_anfrage(&c.ocr, &lokal)
+        };
+        let antwort: Antwort = read_json(&pfad_antwort)?;
+        let (r, wahl) = mit_antwort(&c.ocr, &anfrage, &antwort, &lokal, today);
+        gefragt += 1;
+        match wahl {
+            Wahl::Stufe => genommen += 1,
+            Wahl::Lokal => {
+                let v = r
+                    .debug
+                    .as_ref()
+                    .and_then(|d| d["stufe"]["verstoesse"].as_array().map(|a| a.len()));
+                if v.unwrap_or(0) > 0 {
+                    verworfen += 1;
+                }
+            }
+        }
+        write_json(&pfad, &r)?;
+    }
+    println!("Stufe: {gefragt} gefragt, {genommen} übernommen, {verworfen} verworfen (Grounding).");
+    Ok(())
 }
 
 fn run(cases: &[Case], engine: &str, out: &Path, today: Option<String>) -> Result<(), String> {

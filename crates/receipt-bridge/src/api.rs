@@ -120,6 +120,61 @@ pub fn soll_aus_ergebnis(
     serde_json::to_string_pretty(&soll).map_err(|e| format!("Soll nicht serialisierbar: {e}"))
 }
 
+/// Stärkere Stufe (Konzept 3.10): Braucht dieses Ergebnis sie? Nur wenn es
+/// nicht grün ist.
+pub fn stufe_noetig(result_json: String) -> Result<bool, String> {
+    let r: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    Ok(receipt_core::stufe::braucht_stufe(&r))
+}
+
+/// Anfrage an einen Zeilen-Beschrifter (`schemas/stufe-anfrage.schema.json`)
+/// aus OCR und lokalem Ergebnis.
+pub fn stufe_anfrage(ocr_json: String, result_json: String) -> Result<String, String> {
+    let ocr: OcrDocument =
+        serde_json::from_str(&ocr_json).map_err(|e| format!("OCR-JSON ungültig: {e}"))?;
+    let r: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    serde_json::to_string(&receipt_core::stufe::baue_anfrage(&ocr, &r))
+        .map_err(|e| format!("Anfrage nicht serialisierbar: {e}"))
+}
+
+/// Prüft die Antwort eines Zeilen-Beschrifters (Grounding, alle
+/// Prüfregeln) und liefert das gewählte Ergebnis: das mit mehr bestandenen
+/// Prüfungen, bei Gleichstand oder Verstößen das lokale. Wahl und Verstöße
+/// stehen in `debug.stufe`. Nur kaputtes JSON ist ein Fehler.
+pub fn stufe_anwenden(
+    ocr_json: String,
+    anfrage_json: String,
+    antwort_json: String,
+    result_json: String,
+    heute: Option<String>,
+) -> Result<String, String> {
+    use receipt_core::stufe::{mit_antwort, Anfrage, Antwort};
+    let ocr: OcrDocument =
+        serde_json::from_str(&ocr_json).map_err(|e| format!("OCR-JSON ungültig: {e}"))?;
+    let anfrage: Anfrage =
+        serde_json::from_str(&anfrage_json).map_err(|e| format!("Anfrage ungültig: {e}"))?;
+    let antwort: Antwort =
+        serde_json::from_str(&antwort_json).map_err(|e| format!("Antwort ungültig: {e}"))?;
+    let lokal: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    let (r, _) = mit_antwort(&ocr, &anfrage, &antwort, &lokal, heute.as_deref());
+    serde_json::to_string(&r).map_err(|e| format!("Ergebnis nicht serialisierbar: {e}"))
+}
+
+/// Antwort der Attrappe (ohne Netz, ohne Modell): beschriftet so, wie das
+/// lokale Ergebnis die Zeilen verstanden hat.
+pub fn stufe_attrappe(anfrage_json: String, result_json: String) -> Result<String, String> {
+    use receipt_core::stufe::{attrappe, Anfrage};
+    let anfrage: Anfrage =
+        serde_json::from_str(&anfrage_json).map_err(|e| format!("Anfrage ungültig: {e}"))?;
+    let r: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    serde_json::to_string(&attrappe(&anfrage, &r))
+        .map_err(|e| format!("Antwort nicht serialisierbar: {e}"))
+}
+
 /// Platzhalter-Lauf (M1): erkennt nichts, lässt aber alle Prüfregeln
 /// laufen. Der Beleg landet damit ehrlich in „Braucht Blick“, bis die
 /// Pipeline (M2) da ist.
@@ -205,6 +260,42 @@ mod tests {
             serde_json::from_str(&soll_aus_ergebnis(ergebnis, None, None).unwrap()).unwrap();
         assert!(ohne.items.iter().all(|i| i.source.is_none()));
         assert!(soll_aus_ergebnis("{".into(), None, None).is_err());
+    }
+
+    #[test]
+    fn stufe_ueber_die_bruecke() {
+        let ocr = include_str!("../../../testbons/kuenstlich/K001-flach/ocr.json");
+        let gut = erkenne(ocr.into(), "pipeline".into(), None).unwrap();
+        assert!(!stufe_noetig(gut.clone()).unwrap());
+        // Lokal fehlt eine Position: die Stufe wird gebraucht.
+        let mut schwach: ReceiptResult = serde_json::from_str(&gut).unwrap();
+        schwach.items.remove(0);
+        let schwach = pruefe(serde_json::to_string(&schwach).unwrap(), None).unwrap();
+        assert!(stufe_noetig(schwach.clone()).unwrap());
+        // Antwort der Attrappe des vollständigen Ergebnisses: die Stufe gilt.
+        let anfrage = stufe_anfrage(ocr.into(), schwach.clone()).unwrap();
+        let antwort = stufe_attrappe(anfrage.clone(), gut).unwrap();
+        let r: ReceiptResult = serde_json::from_str(
+            &stufe_anwenden(ocr.into(), anfrage.clone(), antwort, schwach.clone(), None).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(r.status, Status::Ok);
+        assert_eq!(r.debug.unwrap()["stufe"]["wahl"], "stufe");
+        // Gegenprobe: kaputte Antwort ist ein Fehler, eine erfundene bleibt lokal.
+        assert!(stufe_anwenden(
+            ocr.into(),
+            anfrage.clone(),
+            "{".into(),
+            schwach.clone(),
+            None
+        )
+        .is_err());
+        let erfunden = r#"{"schema_version":1,"modell":"x","positionen":[{"type":"article","line_ids":["Z1"],"name":"X","amount_cents":4711}]}"#;
+        let r: ReceiptResult = serde_json::from_str(
+            &stufe_anwenden(ocr.into(), anfrage, erfunden.into(), schwach, None).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(r.debug.unwrap()["stufe"]["wahl"], "lokal");
     }
 
     #[test]

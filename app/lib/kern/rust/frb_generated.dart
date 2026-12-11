@@ -69,7 +69,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 523096626;
+  int get rustContentHash => 920371008;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -114,6 +114,26 @@ abstract class RustLibApi extends BaseApi {
     String? ocrJson,
     String? hinweis,
   });
+
+  Future<String> crateApiStufeAnfrage({
+    required String ocrJson,
+    required String resultJson,
+  });
+
+  Future<String> crateApiStufeAnwenden({
+    required String ocrJson,
+    required String anfrageJson,
+    required String antwortJson,
+    required String resultJson,
+    String? heute,
+  });
+
+  Future<String> crateApiStufeAttrappe({
+    required String anfrageJson,
+    required String resultJson,
+  });
+
+  Future<bool> crateApiStufeNoetig({required String resultJson});
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -374,10 +394,152 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     argNames: ["resultJson", "ocrJson", "hinweis"],
   );
 
+  @override
+  Future<String> crateApiStufeAnfrage({
+    required String ocrJson,
+    required String resultJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(ocrJson, serializer);
+          sse_encode_String(resultJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStufeAnfrageConstMeta,
+        argValues: [ocrJson, resultJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStufeAnfrageConstMeta => const TaskConstMeta(
+    debugName: "stufe_anfrage",
+    argNames: ["ocrJson", "resultJson"],
+  );
+
+  @override
+  Future<String> crateApiStufeAnwenden({
+    required String ocrJson,
+    required String anfrageJson,
+    required String antwortJson,
+    required String resultJson,
+    String? heute,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(ocrJson, serializer);
+          sse_encode_String(anfrageJson, serializer);
+          sse_encode_String(antwortJson, serializer);
+          sse_encode_String(resultJson, serializer);
+          sse_encode_opt_String(heute, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStufeAnwendenConstMeta,
+        argValues: [ocrJson, anfrageJson, antwortJson, resultJson, heute],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStufeAnwendenConstMeta => const TaskConstMeta(
+    debugName: "stufe_anwenden",
+    argNames: ["ocrJson", "anfrageJson", "antwortJson", "resultJson", "heute"],
+  );
+
+  @override
+  Future<String> crateApiStufeAttrappe({
+    required String anfrageJson,
+    required String resultJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(anfrageJson, serializer);
+          sse_encode_String(resultJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStufeAttrappeConstMeta,
+        argValues: [anfrageJson, resultJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStufeAttrappeConstMeta => const TaskConstMeta(
+    debugName: "stufe_attrappe",
+    argNames: ["anfrageJson", "resultJson"],
+  );
+
+  @override
+  Future<bool> crateApiStufeNoetig({required String resultJson}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(resultJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStufeNoetigConstMeta,
+        argValues: [resultJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStufeNoetigConstMeta =>
+      const TaskConstMeta(debugName: "stufe_noetig", argNames: ["resultJson"]);
+
   @protected
   String dco_decode_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as String;
+  }
+
+  @protected
+  bool dco_decode_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
   }
 
   @protected
@@ -415,6 +577,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_prim_u_8_strict(deserializer);
     return utf8.decoder.convert(inner);
+  }
+
+  @protected
+  bool sse_decode_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint8() != 0;
   }
 
   @protected
@@ -465,15 +633,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  bool sse_decode_bool(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getUint8() != 0;
-  }
-
-  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
+  }
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint8(self ? 1 : 0);
   }
 
   @protected
@@ -520,11 +688,5 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
-  }
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putUint8(self ? 1 : 0);
   }
 }

@@ -82,3 +82,46 @@ Future<String> sollAusErgebnis({
   ocrJson: ocrJson,
   hinweis: hinweis,
 );
+
+/// Stärkere Stufe (Konzept 3.10): Braucht dieses Ergebnis sie? Nur wenn es
+/// nicht grün ist.
+Future<bool> stufeNoetig({required String resultJson}) =>
+    RustLib.instance.api.crateApiStufeNoetig(resultJson: resultJson);
+
+/// Anfrage an einen Zeilen-Beschrifter (`schemas/stufe-anfrage.schema.json`)
+/// aus OCR und lokalem Ergebnis.
+Future<String> stufeAnfrage({
+  required String ocrJson,
+  required String resultJson,
+}) => RustLib.instance.api.crateApiStufeAnfrage(
+  ocrJson: ocrJson,
+  resultJson: resultJson,
+);
+
+/// Prüft die Antwort eines Zeilen-Beschrifters (Grounding, alle
+/// Prüfregeln) und liefert das gewählte Ergebnis: das mit mehr bestandenen
+/// Prüfungen, bei Gleichstand oder Verstößen das lokale. Wahl und Verstöße
+/// stehen in `debug.stufe`. Nur kaputtes JSON ist ein Fehler.
+Future<String> stufeAnwenden({
+  required String ocrJson,
+  required String anfrageJson,
+  required String antwortJson,
+  required String resultJson,
+  String? heute,
+}) => RustLib.instance.api.crateApiStufeAnwenden(
+  ocrJson: ocrJson,
+  anfrageJson: anfrageJson,
+  antwortJson: antwortJson,
+  resultJson: resultJson,
+  heute: heute,
+);
+
+/// Antwort der Attrappe (ohne Netz, ohne Modell): beschriftet so, wie das
+/// lokale Ergebnis die Zeilen verstanden hat.
+Future<String> stufeAttrappe({
+  required String anfrageJson,
+  required String resultJson,
+}) => RustLib.instance.api.crateApiStufeAttrappe(
+  anfrageJson: anfrageJson,
+  resultJson: resultJson,
+);

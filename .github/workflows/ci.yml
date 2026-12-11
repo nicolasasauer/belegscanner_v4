@@ -107,10 +107,18 @@ jobs:
         run: |
           ./target/release/bench measure --set testbons/kuenstlich --engine pipeline --lernen \
             --out messung-lernen --vorher berichte/referenz-lernen.json --pruefe-regression
+      - name: Stärkere Stufe mit Attrappe (Selbsttest des Protokolls, keine Verschlechterung)
+        if: always()
+        run: |
+          ./target/release/bench anfragen --set testbons/kuenstlich --engine pipeline --out stufe --attrappe
+          ./target/release/bench measure --set testbons/kuenstlich --engine pipeline --antworten stufe \
+            --out messung-stufe --vorher berichte/referenz-pipeline.json --pruefe-regression
       - name: Ergebnisse gegen Schema
         if: always()
         run: |
           python3 -m pip install --quiet jsonschema
+          python3 tools/schemas/pruefe.py --stufe stufe
+          python3 tools/schemas/pruefe.py --ergebnisse messung-stufe/ergebnisse
           python3 tools/schemas/pruefe.py --ergebnisse messung/ergebnisse
           python3 tools/schemas/pruefe.py --ergebnisse messung-pipeline/ergebnisse
           python3 tools/schemas/pruefe.py --ergebnisse messung-lernen/ergebnisse
