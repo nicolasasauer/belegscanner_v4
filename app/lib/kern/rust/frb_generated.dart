@@ -69,7 +69,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -896936146;
+  int get rustContentHash => -584763103;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -89,9 +89,25 @@ abstract class RustLibApi extends BaseApi {
     String? heute,
   });
 
+  Future<String> crateApiErkenneMitWissen({
+    required String ocrJson,
+    required String engine,
+    String? heute,
+    required String wissenJson,
+  });
+
   Future<void> crateApiInitApp();
 
   String crateApiKernVersion();
+
+  Future<String> crateApiLerne({
+    required String wissenJson,
+    required String markt,
+    required String erkanntJson,
+    required String bestaetigtJson,
+  });
+
+  Future<String> crateApiPruefe({required String resultJson, String? heute});
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -161,6 +177,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<String> crateApiErkenneMitWissen({
+    required String ocrJson,
+    required String engine,
+    String? heute,
+    required String wissenJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(ocrJson, serializer);
+          sse_encode_String(engine, serializer);
+          sse_encode_opt_String(heute, serializer);
+          sse_encode_String(wissenJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiErkenneMitWissenConstMeta,
+        argValues: [ocrJson, engine, heute, wissenJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiErkenneMitWissenConstMeta => const TaskConstMeta(
+    debugName: "erkenne_mit_wissen",
+    argNames: ["ocrJson", "engine", "heute", "wissenJson"],
+  );
+
+  @override
   Future<void> crateApiInitApp() {
     return handler.executeNormal(
       NormalTask(
@@ -169,7 +223,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 4,
             port: port_,
           );
         },
@@ -193,7 +247,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -208,6 +262,75 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiKernVersionConstMeta =>
       const TaskConstMeta(debugName: "kern_version", argNames: []);
+
+  @override
+  Future<String> crateApiLerne({
+    required String wissenJson,
+    required String markt,
+    required String erkanntJson,
+    required String bestaetigtJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(wissenJson, serializer);
+          sse_encode_String(markt, serializer);
+          sse_encode_String(erkanntJson, serializer);
+          sse_encode_String(bestaetigtJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiLerneConstMeta,
+        argValues: [wissenJson, markt, erkanntJson, bestaetigtJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLerneConstMeta => const TaskConstMeta(
+    debugName: "lerne",
+    argNames: ["wissenJson", "markt", "erkanntJson", "bestaetigtJson"],
+  );
+
+  @override
+  Future<String> crateApiPruefe({required String resultJson, String? heute}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(resultJson, serializer);
+          sse_encode_opt_String(heute, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiPruefeConstMeta,
+        argValues: [resultJson, heute],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPruefeConstMeta => const TaskConstMeta(
+    debugName: "pruefe",
+    argNames: ["resultJson", "heute"],
+  );
 
   @protected
   String dco_decode_String(dynamic raw) {

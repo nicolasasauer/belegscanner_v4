@@ -25,6 +25,8 @@ use crate::text;
 pub struct EngineContext {
     /// Heutiges Datum `JJJJ-MM-TT` (für die Plausibilitätsprüfung).
     pub today: Option<String>,
+    /// Händler-Vorlage der Kette (aus [`crate::lernen`]), wenn aktiv.
+    pub vorlage: Option<crate::lernen::Vorlage>,
 }
 
 /// Eine Erkennungs-Engine.

@@ -293,6 +293,18 @@ impl Engine for Pipeline {
                     Typ::Zwischensumme,
                     "Zwischensumme ist Marker, keine Position".to_string(),
                 )
+            } else if let Some(muster) = ctx.vorlage.as_ref().and_then(|v| {
+                let n = text::normalize_name(
+                    z.betrag
+                        .as_ref()
+                        .map_or(z.norm.as_str(), |a| &z.norm[..a.start]),
+                );
+                v.kein_artikel.iter().find(|m| **m == n)
+            }) {
+                (
+                    Typ::Rauschen,
+                    format!("Vorlage: „{muster}“ ist kein Artikel"),
+                )
             } else if let Some(a) = z.betrag.as_ref().filter(|_| !is_total(&z.lower)) {
                 let spalte = in_spalte(z);
                 let vor = z.norm[..a.start].trim().to_string();
@@ -367,7 +379,8 @@ impl Engine for Pipeline {
             let (q, p, _) = zs[i].detail?;
             (items[k].qty.is_none() && fits(q, p, items[k].amount_cents)).then_some(k)
         };
-        let mut oben_stimmen = 0i32;
+        // Ausgangswert aus der Vorlage (Mengenzeile über oder unter dem Artikel).
+        let mut oben_stimmen = ctx.vorlage.as_ref().map_or(0, |v| v.menge_oben.signum());
         for &i in &details {
             match (
                 passt(i, nachbar(i, true), &items),

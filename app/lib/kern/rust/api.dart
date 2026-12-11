@@ -33,3 +33,39 @@ Future<String> erkenne({
   engine: engine,
   heute: heute,
 );
+
+/// Erkennt einen Beleg mit gelerntem Wissen (Wörterbuch, Händler-Vorlage),
+/// siehe `receipt_core::lernen`. `wissen_json` ist das gespeicherte Wissen
+/// der App (leer: `{}`).
+Future<String> erkenneMitWissen({
+  required String ocrJson,
+  required String engine,
+  String? heute,
+  required String wissenJson,
+}) => RustLib.instance.api.crateApiErkenneMitWissen(
+  ocrJson: ocrJson,
+  engine: engine,
+  heute: heute,
+  wissenJson: wissenJson,
+);
+
+/// Prüft ein vom Nutzer korrigiertes Ergebnis neu (alle Prüfregeln, Status).
+/// So rechnen Abgleich und Markierungen nach jeder Änderung mit denselben
+/// Regeln wie die Erkennung.
+Future<String> pruefe({required String resultJson, String? heute}) =>
+    RustLib.instance.api.crateApiPruefe(resultJson: resultJson, heute: heute);
+
+/// Lernt aus einem bestätigten Beleg und liefert das neue Wissen.
+/// `erkannt_json` und `bestaetigt_json` sind Listen von Positionen (Format
+/// wie `items` im Ergebnis).
+Future<String> lerne({
+  required String wissenJson,
+  required String markt,
+  required String erkanntJson,
+  required String bestaetigtJson,
+}) => RustLib.instance.api.crateApiLerne(
+  wissenJson: wissenJson,
+  markt: markt,
+  erkanntJson: erkanntJson,
+  bestaetigtJson: bestaetigtJson,
+);

@@ -52,3 +52,48 @@ Der Job **Messung** misst beide Engines. Die Pipeline wird gegen
 geprüft, `baseline-akt` weiter gegen `berichte/referenz.json`. Wird die
 Pipeline besser, im selben PR `berichte/referenz-pipeline.json` aus
 `messung-pipeline/bericht.json` erneuern und die Kennzahlen im PR nennen.
+
+## Lernen aus Korrekturen (M3, Konzept 3.9)
+
+`crates/receipt-core/src/lernen.rs` beschreibt das Wissen der App als reine
+Datenstruktur (`Wissen`, als JSON gespeichert):
+
+- **Artikel-Wörterbuch** je Kette (Schlüssel: die ersten zwei Wörter des
+  Marktnamens). Es bildet den OCR-Rohnamen auf den bestätigten Namen ab.
+  Unbekannte Namen werden nur umbenannt, wenn **genau ein** bekannter Name
+  passt:
+  - gleich nach Normalisierung,
+  - eine einzelne typische Verwechslung (E↔F, I↔l, O↔0 …),
+  - oder Ähnlichkeit ≥ 0,85 mit Abstand zum nächsten Kandidaten.
+
+  **Zahlen im Namen werden nie unscharf geändert**: „MILCH 1,5 %“ ist ein
+  anderes Produkt als „MILCH 3,5 %“. Umbenannte Positionen sind mindestens
+  „prüfen“. War eine Position nur wegen eines unsicheren Namens unsicher, wird
+  sie durch einen eindeutigen Treffer „prüfen“.
+- **Händler-Vorlage** je Kette. Sie zählt bestätigte Bons, merkt sich Zeilen,
+  die der Nutzer als „kein Artikel“ markiert hat, und die Richtung der
+  Mengenzeilen. Wirksam ist sie erst ab 3 bestätigten Bons, und auch dann nur
+  als Ausgangswert.
+- `erkenne_mit_wissen`: Die erste Erkennung findet die Kette. Ist ihre
+  Vorlage aktiv, folgt eine zweite Erkennung mit Vorlage, danach greift das
+  Wörterbuch (Diagnose in `debug.woerterbuch`). `pruefe_neu` rechnet nach
+  einer Korrektur alle Prüfungen und den Status neu. `Wissen::lerne` lernt aus
+  „erkannt“ und „bestätigt“; Paare entstehen über die Quellzeilen.
+- Die Brücke bietet dafür `erkenne_mit_wissen`, `pruefe` und `lerne` an
+  (JSON rein, JSON raus).
+
+**Messung:** `bench measure --lernen` simuliert die Nutzung. Jeder Fall wird
+mit dem Wissen erkannt, das aus den Soll-Daten **früherer Trainingsgruppen**
+gelernt wurde, so als hätte der Nutzer diese Bons korrigiert und bestätigt.
+Gelernt wird nie aus derselben Gruppe, also nicht vom gleichen Bon in anderer
+Aufnahme, und nie aus dem Holdout.
+
+| Kennzahl (Training) | pipeline | pipeline mit Lernen |
+|---|---|---|
+| Bon ohne Korrektur korrekt | 97,5 % | **100 %** |
+| Positions-F1 | 0,997 | **1,000** |
+| Phantom-Positionen | 1 | **0** |
+| Falsch-grün | 0 % | 0 % |
+
+Der eine Rest aus M2 („FIS“ statt „EIS“) wird über das Wörterbuch behoben.
+Die CI prüft den Lernlauf gegen `berichte/referenz-lernen.json`.

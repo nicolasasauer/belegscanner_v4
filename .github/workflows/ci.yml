@@ -98,17 +98,24 @@ jobs:
         run: |
           ./target/release/bench measure --set testbons/kuenstlich --engine pipeline \
             --out messung-pipeline --vorher berichte/referenz-pipeline.json --pruefe-regression
+      - name: Lernlauf pipeline (Wörterbuch und Vorlage aus früheren Gruppen)
+        if: always()
+        run: |
+          ./target/release/bench measure --set testbons/kuenstlich --engine pipeline --lernen \
+            --out messung-lernen --vorher berichte/referenz-lernen.json --pruefe-regression
       - name: Ergebnisse gegen Schema
         if: always()
         run: |
           python3 -m pip install --quiet jsonschema
           python3 tools/schemas/pruefe.py --ergebnisse messung/ergebnisse
           python3 tools/schemas/pruefe.py --ergebnisse messung-pipeline/ergebnisse
+          python3 tools/schemas/pruefe.py --ergebnisse messung-lernen/ergebnisse
       - name: Zusammenfassung
         if: always()
         run: |
           cat messung/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
           cat messung-pipeline/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
+          cat messung-lernen/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -122,6 +129,9 @@ jobs:
             messung-pipeline/bericht.json
             messung-pipeline/bericht.md
             messung-pipeline/ergebnisse/
+            messung-lernen/bericht.html
+            messung-lernen/bericht.json
+            messung-lernen/bericht.md
             testbons/kuenstlich/**/seite-*.*
           retention-days: 30
 
