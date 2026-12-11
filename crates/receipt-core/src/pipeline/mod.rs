@@ -180,6 +180,21 @@ fn betragsspalte(zs: &[Z], ocr: &OcrDocument) -> Vec<(u32, f64, f64)> {
     out
 }
 
+/// Text vor dem Betrag. Hat die Betragserkennung ein „EUR“/„€“ vor dem
+/// Betrag mitgenommen, das zu einer Zahl im Namen gehört („PFAND 0,25 EUR
+/// 0,25“), bleibt es im Namen; als Währungspräfix („MILCH EUR 1,19“) nicht.
+fn name_vor_betrag(norm: &str, start: usize) -> String {
+    let vor = norm[..start].trim_end();
+    let rest = norm[start..].trim_start();
+    let waehrung = ["EUR", "€"].into_iter().find(|w| rest.starts_with(w));
+    match waehrung {
+        Some(w) if vor.ends_with(|c: char| c.is_ascii_digit()) => {
+            format!("{vor} {w}").trim().to_string()
+        }
+        _ => vor.trim().to_string(),
+    }
+}
+
 /// Buchstaben in einem Text (für „hat einen Namen“).
 fn buchstaben(s: &str) -> usize {
     s.chars().filter(|c| c.is_alphabetic()).count()
@@ -352,7 +367,7 @@ impl Engine for Pipeline {
                 )
             } else if let Some(a) = z.betrag.as_ref().filter(|_| !is_total(&z.lower)) {
                 let spalte = in_spalte(z);
-                let vor = z.norm[..a.start].trim().to_string();
+                let vor = name_vor_betrag(&z.norm, a.start);
                 let inline = text::quantity_detail(&vor).filter(|&(q, p, _)| fits(q, p, a.cents));
                 // Literzeile beim Tanken (Preis je Liter mit drei Stellen).
                 let liter = if inline.is_none() {
@@ -1021,6 +1036,23 @@ mod tests {
         assert_eq!(r.items[0].unit, Some(Unit::Kg));
         assert_eq!(r.items[0].source_line_ids, vec!["L1", "L2", "R2"]);
         assert_eq!(r.status, Status::Ok);
+    }
+
+    #[test]
+    fn eur_nach_zahl_im_namen_bleibt() {
+        // KI-Set K13/K17: „PFAND 0,25 EUR“ steht so auf der Artikelzeile.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("PFAND 0,25 EUR", "0,25 A"),
+            ("MILCH EUR", "1,19 A"),
+            ("SUMME", "1,44"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        // Gegenprobe: Nach Buchstaben ist „EUR“ das Präfix des Betrags.
+        assert_eq!(namen(&r), vec!["PFAND 0,25 EUR", "MILCH"]);
+        let d = bon(&[("MARKT", ""), ("MILCH", "EUR 1,19 A"), ("SUMME", "1,19")]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["MILCH"]);
     }
 
     #[test]
