@@ -254,4 +254,84 @@ class TexteDe extends Texte {
 
   @override
   String get katalogFehler => 'Fehlerzustand';
+
+  @override
+  String get korrekturName => 'Name';
+
+  @override
+  String get korrekturMenge => 'Menge';
+
+  @override
+  String get korrekturEinzelpreis => 'Einzelpreis';
+
+  @override
+  String get korrekturBetrag => 'Betrag';
+
+  @override
+  String get korrekturTyp => 'Typ';
+
+  @override
+  String get mengeWeniger => 'Menge verringern';
+
+  @override
+  String get mengeMehr => 'Menge erhöhen';
+
+  @override
+  String get aktionTeilen => 'Teilen';
+
+  @override
+  String get aktionZusammenfuehren => 'Zusammenführen';
+
+  @override
+  String get aktionKeinArtikel => 'Kein Artikel';
+
+  @override
+  String get aktionVorzeichen => 'Vorzeichen';
+
+  @override
+  String get aktionFertig => 'Fertig';
+
+  @override
+  String get aktionRueckgaengig => 'Rückgängig';
+
+  @override
+  String get aktionWiederholen => 'Wiederholen';
+
+  @override
+  String get aktionSchliessen => 'Schließen';
+
+  @override
+  String get aktionEinzeln => 'Einzeln anzeigen';
+
+  @override
+  String get aktionZusammenfassen => 'Gleiche zusammenfassen';
+
+  @override
+  String get aktionAuswahlBeenden => 'Auswahl beenden';
+
+  @override
+  String get keinArtikelEntfernt => 'Als „kein Artikel“ entfernt';
+
+  @override
+  String get fehltZeile => 'Betrag ohne Position';
+
+  @override
+  String get fehltUebernehmen => 'Als Position übernehmen';
+
+  @override
+  String auswahlAnzahl(int anzahl) {
+    return '$anzahl ausgewählt';
+  }
+
+  @override
+  String get alleGeprueft => 'Alle Belege sind geprüft';
+
+  @override
+  String get betragUngueltig => 'Betrag nicht lesbar';
+
+  @override
+  String get bildZeileGewaehlt => 'Gewählte Zeile im Bild';
+
+  @override
+  String get katalogEditor => 'Bearbeitungszeile';
 }

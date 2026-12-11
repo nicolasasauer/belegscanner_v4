@@ -15,6 +15,15 @@ const String pipelineEngine = 'pipeline';
 abstract interface class Erkenner {
   /// OCR-JSON rein, Ergebnis-JSON mit Prüfungen raus.
   Future<String> erkenne(String ocrJson, {required String engine, String? heute});
+
+  /// Wie [erkenne], mit gelerntem Wissen (Wörterbuch, Händler-Vorlage).
+  Future<String> erkenneMitWissen(String ocrJson, {required String engine, required String wissen, String? heute});
+
+  /// Prüft ein korrigiertes Ergebnis neu (alle Prüfregeln, Status).
+  Future<String> pruefe(String ergebnisJson, {String? heute});
+
+  /// Lernt aus einem bestätigten Beleg; liefert das neue Wissen.
+  Future<String> lerne(String wissen, {required String markt, required String erkannt, required String bestaetigt});
 }
 
 /// Erkennung über den Rust-Kern.
@@ -36,4 +45,15 @@ class RustErkenner implements Erkenner {
   @override
   Future<String> erkenne(String ocrJson, {required String engine, String? heute}) =>
       rust.erkenne(ocrJson: ocrJson, engine: engine, heute: heute);
+
+  @override
+  Future<String> erkenneMitWissen(String ocrJson, {required String engine, required String wissen, String? heute}) =>
+      rust.erkenneMitWissen(ocrJson: ocrJson, engine: engine, heute: heute, wissenJson: wissen);
+
+  @override
+  Future<String> pruefe(String ergebnisJson, {String? heute}) => rust.pruefe(resultJson: ergebnisJson, heute: heute);
+
+  @override
+  Future<String> lerne(String wissen, {required String markt, required String erkannt, required String bestaetigt}) =>
+      rust.lerne(wissenJson: wissen, markt: markt, erkanntJson: erkannt, bestaetigtJson: bestaetigt);
 }

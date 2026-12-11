@@ -55,6 +55,21 @@ class _Kern implements Erkenner {
       ],
     );
   }
+
+  @override
+  Future<String> erkenneMitWissen(String ocrJson, {required String engine, required String wissen, String? heute}) =>
+      erkenne(ocrJson, engine: engine, heute: heute);
+
+  @override
+  Future<String> pruefe(String ergebnisJson, {String? heute}) async => ergebnisJson;
+
+  @override
+  Future<String> lerne(
+    String wissen, {
+    required String markt,
+    required String erkannt,
+    required String bestaetigt,
+  }) async => wissen;
 }
 
 void main() {
@@ -247,4 +262,19 @@ class _KernMitDebug implements Erkenner {
     };
     return jsonEncode(e);
   }
+
+  @override
+  Future<String> erkenneMitWissen(String ocrJson, {required String engine, required String wissen, String? heute}) =>
+      erkenne(ocrJson, engine: engine, heute: heute);
+
+  @override
+  Future<String> pruefe(String ergebnisJson, {String? heute}) async => ergebnisJson;
+
+  @override
+  Future<String> lerne(
+    String wissen, {
+    required String markt,
+    required String erkannt,
+    required String bestaetigt,
+  }) async => wissen;
 }

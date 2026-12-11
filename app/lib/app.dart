@@ -10,6 +10,7 @@ import 'design/theme.dart';
 import 'design/tokens.dart';
 import 'erfassung/erfassung.dart';
 import 'erfassung/quellen.dart';
+import 'kern/erkenner.dart';
 import 'l10n/generiert/texte.dart';
 import 'screens/detail_screen.dart';
 import 'screens/katalog_screen.dart';
@@ -66,8 +67,12 @@ class BelegApp extends StatefulWidget {
     required this.erfassung,
     required this.scanner,
     required this.galerie,
+    this.erkenner = const RustErkenner(),
     this.teilen,
   });
+
+  /// Rust-Kern für Neuprüfung und Lernen in der Korrektur.
+  final Erkenner erkenner;
 
   final BelegDatenbank db;
   final ErfassungsDienst erfassung;
@@ -130,6 +135,21 @@ class _BelegAppState extends State<BelegApp> {
       ..showSnackBar(SnackBar(content: Text(text(Texte.of(ctx)))));
   }
 
+  Route<void> _belegSeite(int id) => MaterialPageRoute<void>(
+    builder: (_) => DetailScreen(db: widget.db, belegId: id, erkenner: widget.erkenner, onFertig: _naechster),
+  );
+
+  /// Nach „Fertig“: nächster Beleg in „Braucht Blick“, sonst zurück zur Liste.
+  Future<void> _naechster(int fertig) async {
+    final naechster = await widget.db.naechsterBrauchtBlick(nach: fertig);
+    if (naechster != null) {
+      await _nav.currentState!.pushReplacement(_belegSeite(naechster));
+    } else {
+      _nav.currentState!.pop();
+      _melde((t) => t.alleGeprueft);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BelegRahmen(
@@ -139,11 +159,7 @@ class _BelegAppState extends State<BelegApp> {
         db: widget.db,
         onScannen: () => _hole(widget.scanner),
         onGalerie: () => _hole(widget.galerie),
-        onBeleg: (id) => _nav.currentState!.push(
-          MaterialPageRoute<void>(
-            builder: (_) => DetailScreen(db: widget.db, belegId: id),
-          ),
-        ),
+        onBeleg: (id) => _nav.currentState!.push(_belegSeite(id)),
         onKatalog: () => _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const KatalogScreen())),
       ),
     );

@@ -13,6 +13,7 @@ import '../komponenten/abgleich_leiste.dart';
 import '../komponenten/beleg_karte.dart';
 import '../komponenten/betrag.dart';
 import '../komponenten/bild_betrachter.dart';
+import '../komponenten/positions_editor.dart';
 import '../komponenten/positions_zeile.dart';
 import '../komponenten/status_chip.dart';
 import '../komponenten/zustaende.dart';
@@ -65,6 +66,16 @@ final List<KatalogEintrag> katalog = [
     final gruppen = gruppiere(beispielPositionen);
     return Column(
       children: [for (final g in gruppen.take(6)) PositionsZeile(gruppe: g, onTap: () {})],
+    );
+  }),
+  KatalogEintrag('positionseditor', (t) => t.katalogEditor, (context, _) {
+    return PositionsEditor(
+      position: beispielPositionen[2],
+      onAendern: (_) {},
+      onTeilen: () {},
+      onVorzeichen: () {},
+      onKeinArtikel: () {},
+      onSchliessen: () {},
     );
   }),
   KatalogEintrag('belegkarte', (t) => t.katalogKarte, (context, _) {

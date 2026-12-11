@@ -1,0 +1,519 @@
+{
+ "schema_version": 1,
+ "receipt_id": "K001-foto",
+ "engine": "pipeline",
+ "engine_version": "0.1.0",
+ "store": {
+  "name": "FRISCHMARKT LINDENHOF"
+ },
+ "date": "2026-11-03",
+ "time": "14:12",
+ "currency": "EUR",
+ "total_cents": 995,
+ "tax": [
+  {
+   "code": "A",
+   "rate_permille": 190,
+   "net_cents": 292,
+   "tax_cents": 56,
+   "gross_cents": 348
+  },
+  {
+   "code": "B",
+   "rate_permille": 70,
+   "net_cents": 605,
+   "tax_cents": 42,
+   "gross_cents": 647
+  }
+ ],
+ "payment": {
+  "method": "bar",
+  "given_cents": 2000,
+  "change_cents": 1005
+ },
+ "items": [
+  {
+   "type": "article",
+   "name": "MILCH 3,5% 1L",
+   "amount_cents": 119,
+   "tax_code": "B",
+   "source_line_ids": [
+    "p0b3l0",
+    "p0b4l0"
+   ],
+   "confidence": "sicher"
+  },
+  {
+   "type": "article",
+   "name": "MILCH 3,5% 1L",
+   "amount_cents": 119,
+   "tax_code": "B",
+   "source_line_ids": [
+    "p0b3l1",
+    "p0b4l1"
+   ],
+   "confidence": "sicher"
+  },
+  {
+   "type": "article",
+   "name": "BROETCHEN",
+   "qty": 6.0,
+   "unit": "stk",
+   "unit_price_cents": 35,
+   "amount_cents": 210,
+   "tax_code": "B",
+   "source_line_ids": [
+    "p0b3l2",
+    "p0b4l2",
+    "p0b3l3"
+   ],
+   "confidence": "sicher"
+  },
+  {
+   "type": "article",
+   "name": "BUTTER",
+   "amount_cents": 199,
+   "tax_code": "B",
+   "source_line_ids": [
+    "p0b3l4",
+    "p0b5l0"
+   ],
+   "confidence": "sicher"
+  },
+  {
+   "type": "article",
+   "name": "APFFLSAFT 1L",
+   "amount_cents": 149,
+   "tax_code": "A",
+   "source_line_ids": [
+    "p0b3l5",
+    "p0b5l1"
+   ],
+   "confidence": "unsicher"
+  },
+  {
+   "type": "article",
+   "name": "APFELSAFT 1L",
+   "amount_cents": 149,
+   "tax_code": "A",
+   "source_line_ids": [
+    "p0b3l7",
+    "p0b5l3"
+   ],
+   "confidence": "sicher"
+  },
+  {
+   "type": "deposit",
+   "name": "Pfand",
+   "amount_cents": 25,
+   "tax_code": "A",
+   "source_line_ids": [
+    "p0b3l8",
+    "p0b5l4"
+   ],
+   "confidence": "sicher"
+  }
+ ],
+ "checks": [
+  {
+   "name": "sum",
+   "outcome": "passed",
+   "expected_cents": 995,
+   "actual_cents": 995
+  },
+  {
+   "name": "tax_per_rate",
+   "outcome": "passed",
+   "expected_cents": 348,
+   "actual_cents": 348,
+   "message": "A (19 %)",
+   "items": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "tax_per_rate",
+   "outcome": "passed",
+   "expected_cents": 647,
+   "actual_cents": 647,
+   "message": "B (7 %)",
+   "items": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "tax_total",
+   "outcome": "passed",
+   "expected_cents": 995,
+   "actual_cents": 995
+  },
+  {
+   "name": "tax_arithmetic",
+   "outcome": "passed"
+  },
+  {
+   "name": "line_math",
+   "outcome": "passed"
+  },
+  {
+   "name": "payment",
+   "outcome": "passed",
+   "expected_cents": 995
+  },
+  {
+   "name": "amount_column",
+   "outcome": "passed"
+  },
+  {
+   "name": "item_count",
+   "outcome": "skipped",
+   "message": "keine Artikelanzahl gedruckt"
+  },
+  {
+   "name": "plausibility",
+   "outcome": "passed"
+  }
+ ],
+ "status": "needs_review",
+ "cost_micro_eur": 0,
+ "debug": {
+  "reparatur": null,
+  "spalten": [
+   {
+    "page": 0,
+    "toleranz": 29.28,
+    "x": 649.9538461538463
+   }
+  ],
+  "ueberlappung": [],
+  "zeilen": [
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b0l0"
+    ],
+    "page": 0,
+    "text": "FRISCHMARKT LINDENHOF",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b0l1"
+    ],
+    "page": 0,
+    "text": "Lindenallee 12",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b0l2"
+    ],
+    "page": 0,
+    "text": "12345 Musterstadt",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b0l3"
+    ],
+    "page": 0,
+    "text": "Tel. 01234/567890",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b0l4",
+     "p0b1l0"
+    ],
+    "page": 0,
+    "text": "03.11.2026 14:12 Bon 2217",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b2l0"
+    ],
+    "page": 0,
+    "text": "EUR",
+    "typ": "KOPF",
+    "zone": "kopf"
+   },
+   {
+    "betrag": 119,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l0",
+     "p0b4l0"
+    ],
+    "page": 0,
+    "text": "MILCH 3,5% 1L 1,19 B",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 119,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l1",
+     "p0b4l1"
+    ],
+    "page": 0,
+    "text": "MILCH 3,5% 1L 1,19 B",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 210,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l2",
+     "p0b4l2"
+    ],
+    "page": 0,
+    "text": "BROETCHEN 2,10 B",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "grund": "Menge × Einzelpreis; ergänzt Position 2",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b3l3"
+    ],
+    "page": 0,
+    "text": "6 Stk x 0,35",
+    "typ": "MENGE_DETAIL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 199,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l4",
+     "p0b5l0"
+    ],
+    "page": 0,
+    "text": "BUTTER 1,99 B",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 149,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l5",
+     "p0b5l1"
+    ],
+    "page": 0,
+    "text": "APFFLSAFT 1L 1,49 A",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 25,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l6",
+     "p0b5l2"
+    ],
+    "page": 0,
+    "text": "Pfand 0,25 A",
+    "typ": "PFAND",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 149,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l7",
+     "p0b5l3"
+    ],
+    "page": 0,
+    "text": "APFELSAFT 1L 1,49 A",
+    "typ": "ARTIKEL",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 25,
+    "grund": "Betrag in der Betragsspalte",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b3l8",
+     "p0b5l4"
+    ],
+    "page": 0,
+    "text": "Pfand 0,25 A",
+    "typ": "PFAND",
+    "zone": "positionen"
+   },
+   {
+    "grund": "Trennlinie",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b6l0"
+    ],
+    "page": 0,
+    "text": "------------------------------------------",
+    "typ": "RAUSCHEN",
+    "zone": "positionen"
+   },
+   {
+    "betrag": 995,
+    "grund": "",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b6l1",
+     "p0b7l0"
+    ],
+    "page": 0,
+    "text": "SUMME EUR 9,95",
+    "typ": "SUMME",
+    "zone": "summe"
+   },
+   {
+    "betrag": 2000,
+    "grund": "",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b8l0",
+     "p0b9l0"
+    ],
+    "page": 0,
+    "text": "Gegeben BAR 20,00",
+    "typ": "ZAHLUNG",
+    "zone": "nachher"
+   },
+   {
+    "betrag": 1005,
+    "grund": "",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b8l1",
+     "p0b9l1"
+    ],
+    "page": 0,
+    "text": "Rückgeld 10,05",
+    "typ": "ZAHLUNG",
+    "zone": "nachher"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b10l0",
+     "p0b11l0",
+     "p0b12l0",
+     "p0b13l0"
+    ],
+    "page": 0,
+    "text": "MwSt Netto MwSt Brutto",
+    "typ": "MWST",
+    "zone": "nachher"
+   },
+   {
+    "betrag": 348,
+    "grund": "",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b11l1",
+     "p0b14l0",
+     "p0b13l1",
+     "p0b15l0"
+    ],
+    "page": 0,
+    "text": "A 19,00% 2,92 0,56 3,48",
+    "typ": "MWST",
+    "zone": "nachher"
+   },
+   {
+    "betrag": 647,
+    "grund": "",
+    "in_spalte": true,
+    "line_ids": [
+     "p0b14l1",
+     "p0b16l0",
+     "p0b15l1",
+     "p0b17l0"
+    ],
+    "page": 0,
+    "text": "B 7,00% 6,05 0,42 6,47",
+    "typ": "MWST",
+    "zone": "nachher"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b18l0"
+    ],
+    "page": 0,
+    "text": "TSE-Start: 2026-11-03T14:12:03",
+    "typ": "FUSS",
+    "zone": "nachher"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b18l1"
+    ],
+    "page": 0,
+    "text": "TSE-Ende: 2026-11-03T14:12:41",
+    "typ": "FUSS",
+    "zone": "nachher"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b18l2"
+    ],
+    "page": 0,
+    "text": "TSE-Seriennr.: 3a9f0c7d21be44",
+    "typ": "FUSS",
+    "zone": "nachher"
+   },
+   {
+    "grund": "",
+    "in_spalte": false,
+    "line_ids": [
+     "p0b18l3"
+    ],
+    "page": 0,
+    "text": "Vielen Dank für Ihren Einkauf!",
+    "typ": "FUSS",
+    "zone": "nachher"
+   }
+  ],
+  "zeilen_reparaturen": []
+ }
+}

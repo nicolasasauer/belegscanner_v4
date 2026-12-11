@@ -493,6 +493,162 @@ abstract class Texte {
   /// In de, this message translates to:
   /// **'Fehlerzustand'**
   String get katalogFehler;
+
+  /// No description provided for @korrekturName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name'**
+  String get korrekturName;
+
+  /// No description provided for @korrekturMenge.
+  ///
+  /// In de, this message translates to:
+  /// **'Menge'**
+  String get korrekturMenge;
+
+  /// No description provided for @korrekturEinzelpreis.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelpreis'**
+  String get korrekturEinzelpreis;
+
+  /// No description provided for @korrekturBetrag.
+  ///
+  /// In de, this message translates to:
+  /// **'Betrag'**
+  String get korrekturBetrag;
+
+  /// No description provided for @korrekturTyp.
+  ///
+  /// In de, this message translates to:
+  /// **'Typ'**
+  String get korrekturTyp;
+
+  /// No description provided for @mengeWeniger.
+  ///
+  /// In de, this message translates to:
+  /// **'Menge verringern'**
+  String get mengeWeniger;
+
+  /// No description provided for @mengeMehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Menge erhöhen'**
+  String get mengeMehr;
+
+  /// No description provided for @aktionTeilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilen'**
+  String get aktionTeilen;
+
+  /// No description provided for @aktionZusammenfuehren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammenführen'**
+  String get aktionZusammenfuehren;
+
+  /// No description provided for @aktionKeinArtikel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Artikel'**
+  String get aktionKeinArtikel;
+
+  /// No description provided for @aktionVorzeichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorzeichen'**
+  String get aktionVorzeichen;
+
+  /// No description provided for @aktionFertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get aktionFertig;
+
+  /// No description provided for @aktionRueckgaengig.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückgängig'**
+  String get aktionRueckgaengig;
+
+  /// No description provided for @aktionWiederholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholen'**
+  String get aktionWiederholen;
+
+  /// No description provided for @aktionSchliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get aktionSchliessen;
+
+  /// No description provided for @aktionEinzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzeln anzeigen'**
+  String get aktionEinzeln;
+
+  /// No description provided for @aktionZusammenfassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleiche zusammenfassen'**
+  String get aktionZusammenfassen;
+
+  /// No description provided for @aktionAuswahlBeenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswahl beenden'**
+  String get aktionAuswahlBeenden;
+
+  /// No description provided for @keinArtikelEntfernt.
+  ///
+  /// In de, this message translates to:
+  /// **'Als „kein Artikel“ entfernt'**
+  String get keinArtikelEntfernt;
+
+  /// No description provided for @fehltZeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Betrag ohne Position'**
+  String get fehltZeile;
+
+  /// No description provided for @fehltUebernehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Position übernehmen'**
+  String get fehltUebernehmen;
+
+  /// No description provided for @auswahlAnzahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl} ausgewählt'**
+  String auswahlAnzahl(int anzahl);
+
+  /// No description provided for @alleGeprueft.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Belege sind geprüft'**
+  String get alleGeprueft;
+
+  /// No description provided for @betragUngueltig.
+  ///
+  /// In de, this message translates to:
+  /// **'Betrag nicht lesbar'**
+  String get betragUngueltig;
+
+  /// No description provided for @bildZeileGewaehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewählte Zeile im Bild'**
+  String get bildZeileGewaehlt;
+
+  /// No description provided for @katalogEditor.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeitungszeile'**
+  String get katalogEditor;
 }
 
 class _TexteDelegate extends LocalizationsDelegate<Texte> {

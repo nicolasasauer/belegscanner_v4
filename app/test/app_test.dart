@@ -46,6 +46,21 @@ class _Kern implements Erkenner {
       {'name': 'amount_column', 'outcome': 'failed'},
     ],
   );
+
+  @override
+  Future<String> erkenneMitWissen(String ocrJson, {required String engine, required String wissen, String? heute}) =>
+      erkenne(ocrJson, engine: engine, heute: heute);
+
+  @override
+  Future<String> pruefe(String ergebnisJson, {String? heute}) async => ergebnisJson;
+
+  @override
+  Future<String> lerne(
+    String wissen, {
+    required String markt,
+    required String erkannt,
+    required String bestaetigt,
+  }) async => wissen;
 }
 
 /// Drift arbeitet mit echter Zeit; kurz warten und neu zeichnen.
@@ -110,6 +125,7 @@ void main() {
           [bild],
         ]),
         galerie: _Quelle(const []),
+        erkenner: _Kern(),
       ),
     );
     await _warte(tester);

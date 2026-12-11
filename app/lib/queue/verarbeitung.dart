@@ -68,7 +68,10 @@ class Verarbeitung {
       final seiten = await db.ocrSeiten(id);
       final te = texterkennung;
       final ocr = te == null ? platzhalterOcr('beleg-$id', seiten) : await te.erkenne('beleg-$id', seiten);
-      final json = await erkenner.erkenne(ocr, engine: engine, heute: _heute);
+      // Mit Texterkennung: gelerntes Wissen (Wörterbuch, Vorlage) anwenden.
+      final json = te == null
+          ? await erkenner.erkenne(ocr, engine: engine, heute: _heute)
+          : await erkenner.erkenneMitWissen(ocr, engine: engine, heute: _heute, wissen: await db.ladeWissen());
       await db.speichereLauf(id, KernErgebnis.ausJson(json), ocrJson: ocr);
       return true;
     } catch (e) {

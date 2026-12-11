@@ -25,6 +25,11 @@ objektiv gemessen wird, bevor die App entsteht.
   ohne Korrektur“ von 65 % (baseline-akt) auf 97,5 %, falsch-grün bleibt
   0 %. Die App liest Belege mit ML Kit und ruft die Pipeline auf. Mehr in
   [docs/PIPELINE.md](docs/PIPELINE.md).
+- **M3 – Korrektur und Lernen:** Korrektur direkt am Bild, mit
+  Bearbeitungszeile, Teilen und Zusammenführen, „kein Artikel“, „fehlt“,
+  Verlauf mit Rückgängig. „Fertig“ lernt Artikel-Wörterbuch und
+  Händler-Vorlage. Mit Lernen erreicht die Pipeline im Training 100 % „Bon
+  ohne Korrektur“.
 
 | Liste | Beleg |
 |---|---|
