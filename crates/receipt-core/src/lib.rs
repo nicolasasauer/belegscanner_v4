@@ -13,6 +13,7 @@
 pub mod checks;
 pub mod engine;
 pub mod engines;
+pub mod ketten;
 pub mod lernen;
 pub mod ocr;
 pub mod pipeline;
