@@ -17,6 +17,7 @@ android/**/src/androidTest/assets/
 # Messläufe und Berichte (nur die Referenz unter berichte/ wird eingecheckt)
 /messung/
 /messung-pipeline/
+/messung-lernen/
 /out/
 
 # Entwürfe beim Erfassen gehören nie in dieses Repo

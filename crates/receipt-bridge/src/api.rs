@@ -3,8 +3,9 @@
 use flutter_rust_bridge::frb;
 use receipt_core::checks::{self, CheckInput};
 use receipt_core::engine::{engine_by_id, EngineContext};
+use receipt_core::lernen::{erkenne_mit_wissen as erkenne_mit_wissen_kern, pruefe_neu, Wissen};
 use receipt_core::ocr::OcrDocument;
-use receipt_core::receipt::{ReceiptResult, Status, Store, RESULT_SCHEMA_VERSION};
+use receipt_core::receipt::{Item, ReceiptResult, Status, Store, RESULT_SCHEMA_VERSION};
 
 /// Kurzname des Platzhalter-Laufs aus M1 (keine Erkennung, nur Prüfungen).
 pub const PLATZHALTER: &str = "platzhalter";
@@ -38,7 +39,10 @@ pub fn engines() -> Vec<String> {
 pub fn erkenne(ocr_json: String, engine: String, heute: Option<String>) -> Result<String, String> {
     let ocr: OcrDocument =
         serde_json::from_str(&ocr_json).map_err(|e| format!("OCR-JSON ungültig: {e}"))?;
-    let ctx = EngineContext { today: heute };
+    let ctx = EngineContext {
+        today: heute,
+        ..Default::default()
+    };
     let ergebnis = if engine == PLATZHALTER {
         platzhalter(&ocr, &ctx)
     } else {
@@ -46,6 +50,57 @@ pub fn erkenne(ocr_json: String, engine: String, heute: Option<String>) -> Resul
         e.recognize(&ocr, &ctx)
     };
     serde_json::to_string(&ergebnis).map_err(|e| format!("Ergebnis nicht serialisierbar: {e}"))
+}
+
+/// Erkennt einen Beleg mit gelerntem Wissen (Wörterbuch, Händler-Vorlage),
+/// siehe `receipt_core::lernen`. `wissen_json` ist das gespeicherte Wissen
+/// der App (leer: `{}`).
+pub fn erkenne_mit_wissen(
+    ocr_json: String,
+    engine: String,
+    heute: Option<String>,
+    wissen_json: String,
+) -> Result<String, String> {
+    let ocr: OcrDocument =
+        serde_json::from_str(&ocr_json).map_err(|e| format!("OCR-JSON ungültig: {e}"))?;
+    let wissen: Wissen =
+        serde_json::from_str(&wissen_json).map_err(|e| format!("Wissen-JSON ungültig: {e}"))?;
+    let e = engine_by_id(&engine).ok_or_else(|| format!("unbekannte Engine: {engine}"))?;
+    let ctx = EngineContext {
+        today: heute,
+        ..Default::default()
+    };
+    let r = erkenne_mit_wissen_kern(e.as_ref(), &ocr, &ctx, &wissen);
+    serde_json::to_string(&r).map_err(|e| format!("Ergebnis nicht serialisierbar: {e}"))
+}
+
+/// Prüft ein vom Nutzer korrigiertes Ergebnis neu (alle Prüfregeln, Status).
+/// So rechnen Abgleich und Markierungen nach jeder Änderung mit denselben
+/// Regeln wie die Erkennung.
+pub fn pruefe(result_json: String, heute: Option<String>) -> Result<String, String> {
+    let mut r: ReceiptResult =
+        serde_json::from_str(&result_json).map_err(|e| format!("Ergebnis-JSON ungültig: {e}"))?;
+    pruefe_neu(&mut r, heute.as_deref());
+    serde_json::to_string(&r).map_err(|e| format!("Ergebnis nicht serialisierbar: {e}"))
+}
+
+/// Lernt aus einem bestätigten Beleg und liefert das neue Wissen.
+/// `erkannt_json` und `bestaetigt_json` sind Listen von Positionen (Format
+/// wie `items` im Ergebnis).
+pub fn lerne(
+    wissen_json: String,
+    markt: String,
+    erkannt_json: String,
+    bestaetigt_json: String,
+) -> Result<String, String> {
+    let mut wissen: Wissen =
+        serde_json::from_str(&wissen_json).map_err(|e| format!("Wissen-JSON ungültig: {e}"))?;
+    let erkannt: Vec<Item> =
+        serde_json::from_str(&erkannt_json).map_err(|e| format!("Positionen ungültig: {e}"))?;
+    let bestaetigt: Vec<Item> =
+        serde_json::from_str(&bestaetigt_json).map_err(|e| format!("Positionen ungültig: {e}"))?;
+    wissen.lerne(&markt, &erkannt, &bestaetigt);
+    serde_json::to_string(&wissen).map_err(|e| format!("Wissen nicht serialisierbar: {e}"))
 }
 
 /// Platzhalter-Lauf (M1): erkennt nichts, lässt aber alle Prüfregeln
@@ -111,6 +166,38 @@ mod tests {
     }
 
     #[test]
+    fn lernen_und_neu_pruefen_ueber_die_bruecke() {
+        let ocr = include_str!("../../../testbons/kuenstlich/K001-flach/ocr.json");
+        let r: ReceiptResult = serde_json::from_str(
+            &erkenne_mit_wissen(ocr.into(), "pipeline".into(), None, "{}".into()).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(r.status, Status::Ok);
+        // Nutzer löscht eine Position: die Summe geht nicht mehr auf.
+        let mut geaendert = r.clone();
+        let weg = geaendert.items.remove(0);
+        let neu: ReceiptResult = serde_json::from_str(
+            &pruefe(serde_json::to_string(&geaendert).unwrap(), None).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(neu.status, Status::NeedsReview);
+        assert!(neu.checks.iter().any(|c| c.name == "sum" && c.failed()));
+        // Gelernt: die gelöschte Zeile ist bei diesem Markt kein Artikel.
+        let w = lerne(
+            "{}".into(),
+            r.store.name.clone().unwrap(),
+            serde_json::to_string(&r.items).unwrap(),
+            serde_json::to_string(&geaendert.items).unwrap(),
+        )
+        .unwrap();
+        let w: Wissen = serde_json::from_str(&w).unwrap();
+        assert_eq!(
+            w.vorlagen[0].kein_artikel,
+            vec![receipt_core::text::normalize_name(&weg.name)]
+        );
+    }
+
+    #[test]
     fn fehler_kommen_als_text() {
         assert!(erkenne("kein json".into(), PLATZHALTER.into(), None)
             .unwrap_err()
@@ -119,5 +206,13 @@ mod tests {
             .unwrap_err()
             .contains("unbekannte Engine"));
         assert!(engines().contains(&"baseline-akt".to_string()));
+        assert!(pruefe("{".into(), None)
+            .unwrap_err()
+            .contains("Ergebnis-JSON"));
+        assert!(
+            erkenne_mit_wissen(LEER.into(), "pipeline".into(), None, "x".into())
+                .unwrap_err()
+                .contains("Wissen-JSON")
+        );
     }
 }

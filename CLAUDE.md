@@ -14,7 +14,7 @@ M0 (bench) und M1 (App-Gerüst, `docs/APP.md`) sind fertig.
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
-| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`) |
+| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`), Lernen (`src/lernen.rs`: Wörterbuch, Vorlage) |
 | `crates/receipt-bridge/` | schmale Brücke App ↔ Kern (flutter_rust_bridge): OCR-JSON rein, Ergebnis-JSON raus |
 | `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern` |
 | `crates/bench/` | Befehlszeilenwerkzeug `bench` (Messlatte), Selbsttest in `tests/messlatte.rs` |
@@ -26,7 +26,7 @@ M0 (bench) und M1 (App-Gerüst, `docs/APP.md`) sind fertig.
 | `tools/erfassung/` | Erfassung echter Bons: Vorbereiten, OCR im Emulator, Schwärzen, truth-Editor |
 | `android/ocr-erfassung/` | Android-App (nur Test) für ML-Kit-OCR im Emulator |
 | `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows) |
-| `berichte/referenz.json`, `berichte/referenz-pipeline.json` | Referenzmessungen (baseline-akt, pipeline) für den Vergleich in der CI |
+| `berichte/referenz.json`, `referenz-pipeline.json`, `referenz-lernen.json` | Referenzmessungen (baseline-akt, pipeline, pipeline mit Lernen) für den Vergleich in der CI |
 | `docs/` | Konzept, Formate, Bench, Erfassung, App; `docs/bilder/ui/` Screenshots (Goldens) |
 
 ## Befehle
@@ -69,6 +69,7 @@ flutter_rust_bridge_codegen generate               # nach Änderungen an receipt
   ansehen; die CI prüft nur den Trainingsteil auf Verschlechterung.
 - Wird eine Engine besser: ihre Referenz im selben PR erneuern
   (`berichte/referenz-pipeline.json` aus `messung-pipeline/bericht.json`,
+  `berichte/referenz-lernen.json` aus `messung-lernen/bericht.json`,
   `berichte/referenz.json` aus `messung/bericht.json`) und die Kennzahlen im
   PR nennen.
 - UI-Texte nur über ARB-Dateien (`app/lib/l10n`, de/en), nie fest im Code

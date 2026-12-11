@@ -69,6 +69,12 @@ enum Cmd {
         /// Mit Fehler beenden, wenn der Trainingsteil schlechter ist als `--vorher`.
         #[arg(long)]
         pruefe_regression: bool,
+        /// Lernen simulieren: jeder Fall wird mit dem Wissen erkannt, das aus
+        /// den Soll-Daten früherer Trainingsgruppen gelernt wurde (wie aus
+        /// bestätigten Korrekturen). Nie aus derselben Gruppe, nie aus dem
+        /// Holdout.
+        #[arg(long)]
+        lernen: bool,
     },
     /// Holdout (Standard 20 %) je Gruppe fest vergeben, anzeigen oder prüfen.
     Holdout {
@@ -155,13 +161,18 @@ fn real_main() -> Result<ExitCode, String> {
             heute,
             vorher,
             pruefe_regression,
+            lernen,
         } => {
             let cases = load_set(&set)?;
             let res_dir = out.join("ergebnisse");
             if res_dir.exists() {
                 fs::remove_dir_all(&res_dir).map_err(|e| e.to_string())?;
             }
-            run(&cases, &engine, &res_dir, heute)?;
+            if lernen {
+                run_lernen(&cases, &engine, &res_dir, heute)?;
+            } else {
+                run(&cases, &engine, &res_dir, heute)?;
+            }
             score_and_report(
                 &cases,
                 &set,
@@ -188,10 +199,83 @@ fn real_main() -> Result<ExitCode, String> {
 fn run(cases: &[Case], engine: &str, out: &Path, today: Option<String>) -> Result<(), String> {
     let e = engine_by_id(engine)
         .ok_or_else(|| format!("Engine „{engine}“ unbekannt (bench engines)"))?;
-    let ctx = EngineContext { today };
+    let ctx = EngineContext {
+        today,
+        ..Default::default()
+    };
     for c in cases {
         let r = e.recognize(&c.ocr, &ctx);
         write_json(&out.join(format!("{}.json", c.id)), &r)?;
+    }
+    Ok(())
+}
+
+/// Wie [`run`], aber mit simuliertem Lernen (siehe `--lernen`).
+fn run_lernen(
+    cases: &[Case],
+    engine: &str,
+    out: &Path,
+    today: Option<String>,
+) -> Result<(), String> {
+    use receipt_core::lernen::{erkenne_mit_wissen, Wissen};
+    use receipt_core::receipt::Item;
+    let e = engine_by_id(engine)
+        .ok_or_else(|| format!("Engine „{engine}“ unbekannt (bench engines)"))?;
+    let ctx = EngineContext {
+        today,
+        ..Default::default()
+    };
+    let gruppe = |c: &Case| {
+        c.truth
+            .as_ref()
+            .and_then(|t| t.group.clone())
+            .unwrap_or_else(|| c.id.clone())
+    };
+    let mut reihenfolge: Vec<&Case> = cases.iter().collect();
+    reihenfolge.sort_by(|a, b| gruppe(a).cmp(&gruppe(b)).then(a.id.cmp(&b.id)));
+    let mut wissen = Wissen::default();
+    let mut i = 0;
+    while i < reihenfolge.len() {
+        let g = gruppe(reihenfolge[i]);
+        let mut j = i;
+        let mut gelernt = vec![];
+        while j < reihenfolge.len() && gruppe(reihenfolge[j]) == g {
+            let c = reihenfolge[j];
+            let r = erkenne_mit_wissen(e.as_ref(), &c.ocr, &ctx, &wissen);
+            write_json(&out.join(format!("{}.json", c.id)), &r)?;
+            gelernt.push((c, r));
+            j += 1;
+        }
+        // Erst nach der ganzen Gruppe lernen: nie vom gleichen Bon.
+        for (c, r) in gelernt {
+            let Some(t) = c.truth.as_ref().filter(|t| !t.holdout) else {
+                continue;
+            };
+            let Some(markt) = t.store.name.as_deref().or(r.store.name.as_deref()) else {
+                continue;
+            };
+            let s = bench::score::score_case(t, Some(&r), &c.ocr);
+            let mut bestaetigt: Vec<Item> = vec![];
+            for p in &s.pairs {
+                let mut it = r.items[p.result].clone();
+                it.name = t.items[p.truth].name.clone();
+                bestaetigt.push(it);
+            }
+            // Ohne Paar, aber mit ähnlichem Soll-Namen: der Nutzer hätte den
+            // Betrag korrigiert, nicht „kein Artikel“ gewählt.
+            for &ri in &s.unmatched_result {
+                let it = &r.items[ri];
+                if let Some(&ti) = s.unmatched_truth.iter().find(|&&ti| {
+                    receipt_core::text::name_similarity(&t.items[ti].name, &it.name) >= 0.8
+                }) {
+                    let mut neu = it.clone();
+                    neu.name = t.items[ti].name.clone();
+                    bestaetigt.push(neu);
+                }
+            }
+            wissen.lerne(markt, &r.items, &bestaetigt);
+        }
+        i = j;
     }
     Ok(())
 }

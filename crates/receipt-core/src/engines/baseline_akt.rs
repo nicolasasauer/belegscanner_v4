@@ -481,6 +481,7 @@ mod tests {
             &d,
             &EngineContext {
                 today: Some("2026-12-10".into()),
+                ..Default::default()
             },
         );
         assert_eq!(r.total_cents, Some(471));

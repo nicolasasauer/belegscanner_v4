@@ -10,7 +10,7 @@ bench engines                                   # eingebaute Engines
 bench run     --set S --engine E --out DIR      # Engine auf alle Fälle → DIR/<fall>.json
 bench score   --set S --results DIR [--json B.json] [--html B.html] [--markdown B.md]
               [--vorher ALT.json] [--pruefe-regression]
-bench measure --set S --engine E --out DIR [--vorher ALT.json] [--pruefe-regression]
+bench measure --set S --engine E --out DIR [--vorher ALT.json] [--pruefe-regression] [--lernen]
               # run + score → DIR/ergebnisse/, DIR/bericht.{json,html,md}
 bench holdout --set S [--anteil 0.2] [--schreiben | --pruefen]
 bench draft   --fall FALLORDNER [--engine E]    # truth.entwurf.json aus der OCR vorbelegen
@@ -64,8 +64,10 @@ Merkmal (`tags`).
 - `--pruefe-regression` vergleicht den **Trainingsteil** mit `--vorher` und
   bricht ab, wenn eine dieser Kennzahlen schlechter wird: Bon ohne Korrektur,
   F1, verschluckte Duplikate, Phantome, Summen-Treffer, falsch-grün.
-- Die CI misst `baseline-akt` (Referenz `berichte/referenz.json`) und
-  `pipeline` (Referenz `berichte/referenz-pipeline.json`). Wird eine Engine
+- Die CI misst `baseline-akt` (Referenz `berichte/referenz.json`),
+  `pipeline` (Referenz `berichte/referenz-pipeline.json`) und den Lernlauf
+  `pipeline --lernen` (Referenz `berichte/referenz-lernen.json`; siehe
+  `docs/PIPELINE.md`, Abschnitt „Lernen“). Wird eine Engine
   besser, im selben PR ihre Referenz aus dem neuen `bericht.json` erneuern.
 
 ## HTML-Bericht
