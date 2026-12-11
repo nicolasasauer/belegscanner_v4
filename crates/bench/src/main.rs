@@ -76,6 +76,26 @@ enum Cmd {
         #[arg(long)]
         lernen: bool,
     },
+    /// KI-Set messen (ki-generiert/erwartet.json, getrennt vom echten Set;
+    /// siehe docs/KI-SET.md).
+    Ki {
+        /// Manifest `ki-generiert/erwartet.json`.
+        #[arg(long)]
+        manifest: PathBuf,
+        /// Ordner mit einem Unterordner je Aufnahme (`<id>/ocr.json`).
+        #[arg(long)]
+        faelle: PathBuf,
+        #[arg(long, default_value = "pipeline")]
+        engine: String,
+        /// Zielordner: `ergebnisse/`, `bericht.json`, `bericht.md`.
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long)]
+        heute: Option<String>,
+        /// Mit Fehler beenden, wenn eine Aufnahme falsch-grün ist.
+        #[arg(long)]
+        pruefe_falsch_gruen: bool,
+    },
     /// Holdout (Standard 20 %) je Gruppe fest vergeben, anzeigen oder prüfen.
     Holdout {
         #[arg(long)]
@@ -193,6 +213,21 @@ fn real_main() -> Result<ExitCode, String> {
             pruefen,
         } => holdout(&set, anteil, schreiben, pruefen),
         Cmd::Draft { fall, engine, out } => draft(&fall, &engine, out),
+        Cmd::Ki {
+            manifest,
+            faelle,
+            engine,
+            out,
+            heute,
+            pruefe_falsch_gruen,
+        } => ki(
+            &manifest,
+            &faelle,
+            &engine,
+            &out,
+            heute,
+            pruefe_falsch_gruen,
+        ),
     }
 }
 
@@ -278,6 +313,49 @@ fn run_lernen(
         i = j;
     }
     Ok(())
+}
+
+fn ki(
+    manifest: &Path,
+    faelle: &Path,
+    engine: &str,
+    out: &Path,
+    heute: Option<String>,
+    pruefe_falsch_gruen: bool,
+) -> Result<ExitCode, String> {
+    use bench::ki;
+    let m = ki::lade_manifest(manifest)?;
+    let e = engine_by_id(engine)
+        .ok_or_else(|| format!("Engine „{engine}“ unbekannt (bench engines)"))?;
+    let ctx = EngineContext {
+        today: heute,
+        ..Default::default()
+    };
+    let mut ergebnisse = BTreeMap::new();
+    for a in &m.aufnahmen {
+        let pfad = faelle.join(&a.id).join("ocr.json");
+        if !pfad.exists() {
+            eprintln!("Hinweis: {} ohne ocr.json, zählt als nicht gelesen", a.id);
+            continue;
+        }
+        let ocr: receipt_core::ocr::OcrDocument = read_json(&pfad)?;
+        let r = e.recognize(&ocr, &ctx);
+        write_json(&out.join("ergebnisse").join(format!("{}.json", a.id)), &r)?;
+        ergebnisse.insert(a.id.clone(), r);
+    }
+    let b = ki::bericht(&m, &ergebnisse, e.id(), e.version());
+    write_json(&out.join("bericht.json"), &b)?;
+    let md = ki::markdown(&b);
+    fs::write(out.join("bericht.md"), &md).map_err(|e| e.to_string())?;
+    println!("{md}");
+    if pruefe_falsch_gruen && b.zusammenfassung.falsch_gruen > 0 {
+        eprintln!(
+            "{} Aufnahme(n) falsch-grün.",
+            b.zusammenfassung.falsch_gruen
+        );
+        return Ok(ExitCode::from(1));
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 fn score_and_report(

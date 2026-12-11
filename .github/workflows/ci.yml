@@ -69,9 +69,13 @@ jobs:
       - name: Generator erzeugt genau die eingecheckten Dateien
         run: python3 tools/testbons/erzeuge.py --pruefen
       - name: Schemas
-        run: python3 tools/schemas/pruefe.py testbons/kuenstlich
+        run: |
+          python3 tools/schemas/pruefe.py testbons/kuenstlich
+          python3 tools/schemas/pruefe.py --ki docs/beispiel-ki-erwartet.json
       - name: Tests der Erfassungswerkzeuge
-        run: python3 -m unittest discover -s tools/erfassung
+        run: |
+          python3 -m unittest discover -s tools/erfassung
+          python3 -m unittest discover -s tools/ki_set
 
   messung:
     name: Messung (bench)

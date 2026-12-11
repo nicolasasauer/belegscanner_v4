@@ -25,7 +25,8 @@ Prüfregeln und Messlatte. Stand: **M3 – Korrektur-UI und Lernen**
 | `tools/schutz/` | CI-Schutz gegen echte Belege |
 | `tools/erfassung/` | Erfassung echter Bons: Vorbereiten, OCR im Emulator, Schwärzen, truth-Editor |
 | `android/ocr-erfassung/` | Android-App (nur Test) für ML-Kit-OCR im Emulator |
-| `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows) |
+| `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows, `ki-messen.yml`) |
+| `tools/ki_set/` | KI-Set (nur im privaten Repo): Fallordner aus `ki-generiert/erwartet.json`, Messlauf `bench ki` (`docs/KI-SET.md`) |
 | `berichte/referenz.json`, `referenz-pipeline.json`, `referenz-lernen.json` | Referenzmessungen (baseline-akt, pipeline, pipeline mit Lernen) für den Vergleich in der CI |
 | `docs/` | Konzept, Formate, Bench, Erfassung, App; `docs/bilder/ui/` Screenshots (Goldens) |
 

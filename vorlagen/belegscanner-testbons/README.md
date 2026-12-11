@@ -11,7 +11,7 @@ Repo `nicolasasauer/belegscanner_v4`; hier liegen nur Daten.
 | `eingang/` | hier Fotos hochladen; wird nach dem Erfassen geleert |
 | `faelle/R001/` | ein Bon: `seite-1.jpg` (geschwärzt), `ocr.json` (ML Kit, geschwärzt), `truth.entwurf.json` → `truth.json`, `schwaerzung.json` |
 | `berichte/referenz.json` | letzte angenommene Messung (zum Vergleich) |
-| `.github/workflows/` | `erfassen.yml` (Fotos → Fälle), `messen.yml` (bench auf dem Set) |
+| `.github/workflows/` | `erfassen.yml` (Fotos → Fälle), `messen.yml` (bench auf dem Set), `ki-messen.yml` (KI-Set, getrennt; siehe `docs/KI-SET.md` in belegscanner_v4) |
 
 ## So geht’s (Besitzer)
 1. **Fotografieren** (Tipps unten) und die Fotos in `eingang/` hochladen:

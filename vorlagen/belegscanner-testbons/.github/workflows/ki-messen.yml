@@ -1,0 +1,83 @@
+name: KI-Set messen
+
+# Misst die Pipeline auf den KI-generierten Bildern in ki-generiert/ gegen
+# ki-generiert/erwartet.json. Das KI-Set ist NICHT Teil des echten Sets: eigener
+# Lauf, eigener Bericht, nie mit faelle/ verrechnet. OCR läuft mit echtem
+# ML Kit im Emulator (wie beim Erfassen); die Fallordner entstehen nur im
+# Runner (ki-faelle/), eingecheckt wird nichts.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ki-generiert/**"
+      - ".github/workflows/ki-messen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ki-messen:
+    name: bench ki auf dem KI-Set
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Werkzeug holen (öffentlich, nur lesen)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: nicolasasauer/belegscanner_v4
+          ref: main
+          path: werkzeug
+          persist-credentials: false
+
+      - name: Manifest prüfen (Schema)
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 werkzeug/tools/schemas/pruefe.py --ki ki-generiert/erwartet.json
+
+      - name: Fallordner je Aufnahme bauen
+        run: |
+          python3 werkzeug/tools/ki_set/faelle.py --manifest ki-generiert/erwartet.json \
+            --bilder ki-generiert --ziel ki-faelle
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: KVM für den Emulator freigeben
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Erfassungs-App bauen
+        working-directory: werkzeug/android/ocr-erfassung
+        run: ./gradlew --no-daemon -q assembleDebug assembleDebugAndroidTest
+
+      - name: Emulator starten
+        timeout-minutes: 15
+        run: bash werkzeug/tools/erfassung/emulator_starten.sh 34
+
+      - name: OCR mit ML Kit
+        timeout-minutes: 45
+        run: bash werkzeug/tools/erfassung/ocr_im_emulator.sh ki-faelle --alle
+
+      - name: Messen (pipeline)
+        run: |
+          cargo build --release --locked --manifest-path werkzeug/Cargo.toml -p bench
+          werkzeug/target/release/bench ki --manifest ki-generiert/erwartet.json \
+            --faelle ki-faelle --engine pipeline --out ki-messung
+          cat ki-messung/bericht.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: ki-messbericht
+          path: |
+            ki-messung/
+            ki-faelle/**/ocr.json
+          retention-days: 30

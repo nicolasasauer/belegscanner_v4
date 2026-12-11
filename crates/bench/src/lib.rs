@@ -1,6 +1,7 @@
 //! `bench` als Bibliothek: Laden der Sets, Matching, Kennzahlen, Berichte.
 //! Das Befehlszeilenwerkzeug steht in `main.rs`, die Doku in `docs/BENCH.md`.
 
+pub mod ki;
 pub mod matching;
 pub mod report;
 pub mod score;
