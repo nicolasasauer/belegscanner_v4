@@ -340,22 +340,25 @@ pub(crate) fn item_count(l: &str) -> Option<u32> {
 pub(crate) fn parse_tax(lines: &[Line]) -> Vec<TaxLine> {
     static RATE: OnceLock<Regex> = OnceLock::new();
     static CODE: OnceLock<Regex> = OnceLock::new();
+    static SATZ_LUECKE: OnceLock<Regex> = OnceLock::new();
     let rate_re = re(&RATE, r"(\d{1,2})(?:[.,](\d{1,2}))?\s?%");
     let code_re = re(&CODE, r"^\s*([A-D]|[1-3])\b");
+    // „19, 0%“ (Leerzeichen nach dem Komma im Satz) → „19,0%“.
+    let luecke = re(&SATZ_LUECKE, r"(\d{1,2})\s?[,.]\s(\d)\s?%");
+    let positiv = |t: &str| -> Vec<i64> {
+        text::all_amounts(t)
+            .into_iter()
+            .filter(|a| *a > 0)
+            .collect()
+    };
     let mut out = vec![];
-    for l in lines {
-        let Some(m) = rate_re.captures(&l.norm) else {
+    for (i, l) in lines.iter().enumerate() {
+        let norm = luecke.replace_all(&l.norm, "$1,$2%").into_owned();
+        let Some(m) = rate_re.captures(&norm) else {
             continue;
         };
         let whole = m.get(0).unwrap();
-        let rest = format!("{} {}", &l.norm[..whole.start()], &l.norm[whole.end()..]);
-        let amounts: Vec<i64> = text::all_amounts(&rest)
-            .into_iter()
-            .filter(|a| *a > 0)
-            .collect();
-        if amounts.len() < 2 {
-            continue;
-        }
+        let rest = format!("{} {}", &norm[..whole.start()], &norm[whole.end()..]);
         let int: i64 = m[1].parse().unwrap_or(0);
         let frac: i64 = m
             .get(2)
@@ -365,8 +368,35 @@ pub(crate) fn parse_tax(lines: &[Line]) -> Vec<TaxLine> {
             })
             .unwrap_or(0);
         let rate_permille = int * 10 + frac;
+        let mut amounts = positiv(&rest);
+        if amounts.len() < 2 {
+            // Umgebrochene Zeile (K42: „B 7%“, die Werte in der nächsten
+            // Zeile): nur übernehmen, wenn Netto + Steuer = Brutto und die
+            // Steuer zum Satz passt.
+            let naechste = lines
+                .get(i + 1)
+                .filter(|n| {
+                    rate_re
+                        .captures(&luecke.replace_all(&n.norm, "$1,$2%"))
+                        .is_none()
+                })
+                .map(|n| positiv(&n.norm))
+                .filter(|a| {
+                    a.len() == 3 && {
+                        let mut v = a.clone();
+                        v.sort();
+                        let (tax, net, gross) = (v[0], v[1], v[2]);
+                        net + tax == gross
+                            && ((net * rate_permille) as f64 / 1000.0 - tax as f64).abs() <= 1.0
+                    }
+                });
+            match naechste {
+                Some(a) => amounts = a,
+                None => continue,
+            }
+        }
         let code = code_re
-            .captures(&l.norm[..whole.start()])
+            .captures(&norm[..whole.start()])
             .map(|c| c[1].to_string());
         let gross = *amounts.iter().max().unwrap();
         let (net, tax) = if amounts.len() >= 3 {

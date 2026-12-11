@@ -595,9 +595,13 @@ pub fn markdown(b: &KiBericht) -> String {
 pub fn zeilen_diagnose(b: &KiBericht, ergebnisse: &BTreeMap<String, ReceiptResult>) -> String {
     let mut s = String::from("\n### Zeilendiagnose\n");
     for a in &b.aufnahmen {
+        // Auch erkannte Widerspruchsfälle, wenn Positionen ohne Zuordnung
+        // bleiben (K37–K40: Pfand ohne Namen).
         let auffaellig = a.falsch_gruen
             || (a.erwartet == Erwartet::Ok && !a.korrekt)
-            || a.erkannt == Some(false);
+            || a.erkannt == Some(false)
+            || !a.soll_ohne_ist.is_empty()
+            || !a.ist_ohne_soll.is_empty();
         let Some(zeilen) = ergebnisse
             .get(&a.id)
             .and_then(|r| r.debug.as_ref())

@@ -1347,6 +1347,56 @@ mod tests {
     }
 
     #[test]
+    fn mwst_mit_leerzeichen_im_satz_und_umgebrochener_zeile() {
+        // KI-Set K18: „A = 7,0%“, „B= 19, 0%“.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BROT", "8,43 A"),
+            ("COLA", "1,24 B"),
+            ("SUMME", "9,67"),
+            ("MwSt.-Satz Netto MwSt Brutto", ""),
+            ("A = 7,0% 7,88 0,55", "8,43"),
+            ("B= 19, 0% 1,04 0,20", "1,24"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        let saetze: Vec<(i64, i64)> = r
+            .tax
+            .iter()
+            .map(|t| (t.rate_permille, t.gross_cents))
+            .collect();
+        assert_eq!(saetze, vec![(70, 843), (190, 124)]);
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+        // KI-Set K42: „B 7%“ ohne Werte, die Werte in der nächsten Zeile.
+        let d = bon(&[
+            ("TANKSTELLE", ""),
+            ("Super E10", "72,77 A"),
+            ("Kaffee", "1,49 B"),
+            ("SUMME", "74,26"),
+            ("A 19% 61,15 11,62", "72,77"),
+            ("B 7%", ""),
+            ("Gesamt 1,39 0,10", "1,49"),
+            ("62,54 11,72", "74,26"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        let saetze: Vec<(i64, i64)> = r
+            .tax
+            .iter()
+            .map(|t| (t.rate_permille, t.gross_cents))
+            .collect();
+        assert_eq!(saetze, vec![(190, 7277), (70, 149)]);
+        // Gegenprobe: Passt die nächste Zeile nicht zum Satz, wird nichts geraten.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("Kaffee", "1,49 B"),
+            ("SUMME", "1,49"),
+            ("B 7%", ""),
+            ("Gesamt 1,00 0,49", "1,49"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert!(r.tax.is_empty());
+    }
+
+    #[test]
     fn eur_nach_zahl_im_namen_bleibt() {
         // KI-Set K13/K17: „PFAND 0,25 EUR“ steht so auf der Artikelzeile.
         let d = bon(&[
