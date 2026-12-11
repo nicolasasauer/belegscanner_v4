@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "set": "ki-generiert",
+  "aufnahmen": [
+    {
+      "id": "K21",
+      "dateien": ["K21-netto-a.jpg"],
+      "bon": "netto-1",
+      "erwartet": "ok",
+      "haendler": "Netto",
+      "datum": "2026-11-03",
+      "summe_cents": 2347,
+      "mwst": [
+        { "satz_permille": 70, "brutto_cents": 1838 },
+        { "satz_permille": 190, "brutto_cents": 509 }
+      ],
+      "positionen": [
+        { "name": "MILCH 3,5% 1L", "betrag_cents": 119 },
+        { "name": "MILCH 3,5% 1L", "betrag_cents": 119 }
+      ],
+      "flags": ["schraeg"]
+    },
+    {
+      "id": "K22",
+      "dateien": ["K22-netto-b.jpg"],
+      "bon": "netto-1",
+      "erwartet": "ok",
+      "haendler": "Netto",
+      "summe_cents": 2347
+    },
+    {
+      "id": "K37-K38",
+      "dateien": ["K37-lang-1.jpg", "K38-lang-2.jpg"],
+      "bon": "lang-1",
+      "erwartet": "widerspruch",
+      "summe_cents": 6094,
+      "positionen_summe_cents": 6034,
+      "flags": ["mehrteilig"],
+      "notiz": "zwei Teile mit 3 Zeilen Überlappung; SUMME ≠ Σ Positionen"
+    },
+    {
+      "id": "K44",
+      "dateien": ["K44-zwei-bons.jpg"],
+      "bon": "k44",
+      "erwartet": "zwei_bons",
+      "bons": [
+        { "haendler": "Bäckerei", "summe_cents": 435 },
+        { "haendler": "Drogerie", "summe_cents": 1189 }
+      ]
+    },
+    {
+      "id": "K48",
+      "dateien": ["K48-restaurant.jpg"],
+      "bon": "k48",
+      "erwartet": "ok",
+      "summe_cents": 4280,
+      "flags": ["trinkgeld", "handschrift", "kartenbeleg"],
+      "notiz": "Restaurant 42,80; handschriftlich Trinkgeld 4,00; Kartenbeleg 46,80. Bonsumme ist 42,80."
+    }
+  ]
+}

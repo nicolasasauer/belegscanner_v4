@@ -3,6 +3,7 @@
 
     python3 tools/schemas/pruefe.py testbons/kuenstlich            # ocr.json, truth.json je Fall
     python3 tools/schemas/pruefe.py --ergebnisse ordner/ergebnisse # Engine-Ergebnisse
+    python3 tools/schemas/pruefe.py --ki ki-generiert/erwartet.json # Manifest des KI-Sets
 
 Braucht das Paket jsonschema (pip install jsonschema).
 """
@@ -39,6 +40,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("set", nargs="?", help="Set-Ordner mit Fällen")
     ap.add_argument("--ergebnisse", help="Ordner mit Engine-Ergebnissen")
+    ap.add_argument("--ki", help="Manifest des KI-Sets (ki-generiert/erwartet.json)")
     a = ap.parse_args()
     reg, schemas = lade_registry()
     v_ocr = validator("ocr.schema.json", reg, schemas)
@@ -63,6 +65,8 @@ def main():
             for name, v in (("ocr.json", v_ocr), ("truth.json", v_truth)):
                 if os.path.exists(os.path.join(d, name)):
                     pruefe(v, os.path.join(d, name))
+    if a.ki:
+        pruefe(validator("ki-erwartet.schema.json", reg, schemas), a.ki)
     if a.ergebnisse:
         for name in sorted(os.listdir(a.ergebnisse)):
             if name.endswith(".json"):
