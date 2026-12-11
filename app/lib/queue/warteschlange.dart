@@ -8,6 +8,7 @@ import 'package:workmanager/workmanager.dart';
 
 import '../daten/datenbank.dart';
 import '../kern/erkenner.dart';
+import '../kern/texterkennung.dart';
 import 'verarbeitung.dart';
 
 const String aufgabeVerarbeiten = 'belege-verarbeiten';
@@ -26,7 +27,11 @@ void hintergrundEinstieg() {
     await RustErkenner.init();
     final db = BelegDatenbank.oeffnen();
     try {
-      await Verarbeitung(db: db, erkenner: const RustErkenner()).verarbeiteWartende();
+      await Verarbeitung(
+        db: db,
+        erkenner: const RustErkenner(),
+        texterkennung: const MlKitTextErkennung(),
+      ).verarbeiteWartende();
     } finally {
       await db.close();
     }

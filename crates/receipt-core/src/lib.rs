@@ -13,6 +13,7 @@ pub mod checks;
 pub mod engine;
 pub mod engines;
 pub mod ocr;
+pub mod pipeline;
 pub mod receipt;
 pub mod rows;
 pub mod text;

@@ -137,7 +137,7 @@ class TexteEn extends Texte {
   String get positionenLeerTitel => 'No items yet';
 
   @override
-  String get positionenLeerText => 'Item recognition is not built in yet. The image is saved.';
+  String get positionenLeerText => 'No items were found in this image.';
 
   @override
   String positionMenge(String menge) {

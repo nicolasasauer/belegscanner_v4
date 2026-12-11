@@ -11,7 +11,8 @@ import 'package:belegscanner/kern/kern_ergebnis.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-String _bibliothek() {
+/// Pfad der Rust-Bibliothek aus `target/` (vorher `cargo build -p receipt-bridge`).
+String bibliothek() {
   final name = Platform.isMacOS ? 'libreceipt_bridge.dylib' : 'libreceipt_bridge.so';
   for (final profil in ['debug', 'release']) {
     final pfad = '../target/$profil/$name';
@@ -22,7 +23,7 @@ String _bibliothek() {
 
 void main() {
   setUpAll(() async {
-    await RustErkenner.init(bibliothek: ExternalLibrary.open(_bibliothek()));
+    await RustErkenner.init(bibliothek: ExternalLibrary.open(bibliothek()));
   });
 
   test('Kernversion kommt aus Rust', () {

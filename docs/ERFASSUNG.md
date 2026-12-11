@@ -15,7 +15,7 @@ faelle/R###/seite-1.jpg
    ▼
 faelle/R###/ocr.json
    │ tools/erfassung/schwaerzen.py --auto Nummern und Namen in Bild und OCR
-   │ bench draft                          truth.entwurf.json aus baseline-akt
+   │ bench draft                          truth.entwurf.json aus der Pipeline
    ▼
 faelle/R###/truth.entwurf.json
    │ tools/erfassung/truth-editor.html    Besitzer prüft und speichert truth.json
@@ -67,7 +67,7 @@ Länge ersetzt; Beträge bleiben stehen. Protokoll ohne Text:
 
 ## Soll erfassen
 `bench draft --fall faelle/R###` belegt `truth.entwurf.json` mit dem
-Ergebnis von baseline-akt vor (Positionen mit Stelle im Bild, Summe,
+Ergebnis der Engine `pipeline` vor (Positionen mit Stelle im Bild, Summe,
 MwSt-Tabelle, Zahlung). `tools/erfassung/truth-editor.html` ist eine
 einzelne HTML-Datei ohne Abhängigkeiten, die lokal im Browser läuft:
 - Bild mit OCR-Zeilen; Zeilen antippen → „Neue Position aus Auswahl“

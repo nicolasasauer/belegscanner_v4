@@ -7,15 +7,14 @@ Code-Kommentaren, Doku, Commits und PRs: **Deutsch**.
 Neuer Belegscanner mit Fokus auf **genaue Positionen** (Konzept:
 `docs/KONZEPT.md`, Abschnitt 12 „Entscheidungen des Besitzers“ hat Vorrang).
 Flutter-App mit **Rust-Kern** `receipt-core` für Positions-Pipeline,
-Prüfregeln und Messlatte. Stand: **M1 – App-Gerüst** (Designsystem mit
-Golden-Tests, Erfassung, offene Ablage, Queue, Drift, Brücke zum Kern mit
-Platzhalter-Lauf; Details in `docs/APP.md`). M0 (bench, Formate, künstliche
-Testbons) ist fertig.
+Prüfregeln und Messlatte. Stand: **M2 – Positions-Pipeline** (Engine
+`pipeline`, `docs/PIPELINE.md`; App liest mit ML-Kit-OCR und ruft sie auf).
+M0 (bench) und M1 (App-Gerüst, `docs/APP.md`) sind fertig.
 
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
-| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`) |
+| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`) |
 | `crates/receipt-bridge/` | schmale Brücke App ↔ Kern (flutter_rust_bridge): OCR-JSON rein, Ergebnis-JSON raus |
 | `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern` |
 | `crates/bench/` | Befehlszeilenwerkzeug `bench` (Messlatte), Selbsttest in `tests/messlatte.rs` |
@@ -27,7 +26,7 @@ Testbons) ist fertig.
 | `tools/erfassung/` | Erfassung echter Bons: Vorbereiten, OCR im Emulator, Schwärzen, truth-Editor |
 | `android/ocr-erfassung/` | Android-App (nur Test) für ML-Kit-OCR im Emulator |
 | `vorlagen/belegscanner-testbons/` | Vorlage für das private Repo (README, Workflows) |
-| `berichte/referenz.json` | Referenzmessung für den Vergleich in der CI |
+| `berichte/referenz.json`, `berichte/referenz-pipeline.json` | Referenzmessungen (baseline-akt, pipeline) für den Vergleich in der CI |
 | `docs/` | Konzept, Formate, Bench, Erfassung, App; `docs/bilder/ui/` Screenshots (Goldens) |
 
 ## Befehle
@@ -68,8 +67,10 @@ flutter_rust_bridge_codegen generate               # nach Änderungen an receipt
   nach Name/Preis entdoppeln oder gruppieren.
 - Holdout (20 %, `holdout: true` in truth.json) nie zum Optimieren von Regeln
   ansehen; die CI prüft nur den Trainingsteil auf Verschlechterung.
-- Wird eine Engine besser: `berichte/referenz.json` im selben PR aus
-  `messung/bericht.json` erneuern und die Kennzahlen im PR nennen.
+- Wird eine Engine besser: ihre Referenz im selben PR erneuern
+  (`berichte/referenz-pipeline.json` aus `messung-pipeline/bericht.json`,
+  `berichte/referenz.json` aus `messung/bericht.json`) und die Kennzahlen im
+  PR nennen.
 - UI-Texte nur über ARB-Dateien (`app/lib/l10n`, de/en), nie fest im Code
   (`test/texte_test.dart` prüft das).
 - UI nur mit Tokens aus `app/lib/design/`; feste Höhen, Tippflächen ≥ 48 dp.

@@ -89,7 +89,7 @@ enum Cmd {
         /// Fallordner mit `ocr.json`.
         #[arg(long)]
         fall: PathBuf,
-        #[arg(long, default_value = "baseline-akt")]
+        #[arg(long, default_value = "pipeline")]
         engine: String,
         /// Zieldatei, Standard `<fall>/truth.entwurf.json`.
         #[arg(long)]

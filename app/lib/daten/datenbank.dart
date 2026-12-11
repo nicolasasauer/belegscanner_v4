@@ -233,6 +233,9 @@ class BelegDatenbank extends _$BelegDatenbank {
           engineVersion: e.engineVersion,
           createdAt: t,
           ocrJson: Value(ocrJson),
+          linesJson: Value(e.zeilenJson),
+          columnsJson: Value(e.spaltenJson),
+          fieldConfidenceJson: Value(e.feldKonfidenzJson),
           checksJson: Value(e.pruefungenJson),
           resultJson: Value(e.json),
           costMicroEur: Value(e.kostenMikroEur),
@@ -259,6 +262,12 @@ class BelegDatenbank extends _$BelegDatenbank {
             taxCode: Value(p.steuerKennzeichen),
             confidence: Value(p.konfidenz?.dbWert),
           ),
+        );
+      }
+      // Überlappung mehrseitiger Bons an den Seiten vermerken (3.1).
+      for (final (i, n) in e.ueberlappung.indexed) {
+        await (update(receiptFiles)..where((f) => f.receiptId.equals(belegId) & f.pageNo.equals(i + 2))).write(
+          ReceiptFilesCompanion(overlapPrevLines: Value(n)),
         );
       }
       await (delete(taxLines)..where((x) => x.receiptId.equals(belegId))).go();

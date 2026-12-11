@@ -137,7 +137,7 @@ class TexteDe extends Texte {
   String get positionenLeerTitel => 'Noch keine Positionen';
 
   @override
-  String get positionenLeerText => 'Die Positionserkennung ist noch nicht eingebaut. Das Bild ist gespeichert.';
+  String get positionenLeerText => 'Auf diesem Bild wurden keine Positionen gefunden.';
 
   @override
   String positionMenge(String menge) {

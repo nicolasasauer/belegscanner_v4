@@ -17,8 +17,14 @@ objektiv gemessen wird, bevor die App entsteht.
   WorkManager; Datenbank mit Drift; Liste mit Filter „Braucht Blick“ und
   Belegansicht mit Zoom. Lokalisiert (de, en). Mehr in [docs/APP.md](docs/APP.md).
 - **`receipt-bridge`** (Rust): schmale Brücke der App zum Kern
-  (flutter_rust_bridge). Die Positionserkennung selbst folgt in M2; bis dahin
-  läuft ein Platzhalter, der nur die Prüfregeln ausführt.
+  (flutter_rust_bridge).
+- **M2 – Positions-Pipeline** (Engine `pipeline`): Zeilen über die
+  Grundlinie mit Schräglage, Seitenüberlappung, Betragsspalte, Zonen,
+  Zeilentyp, Mengenzeilen nach Rechnung, eindeutige Ziffernreparatur und
+  Konfidenz je Position. Auf den künstlichen Testbons (Training) steigt „Bon
+  ohne Korrektur“ von 65 % (baseline-akt) auf 97,5 %, falsch-grün bleibt
+  0 %. Die App liest Belege mit ML Kit und ruft die Pipeline auf. Mehr in
+  [docs/PIPELINE.md](docs/PIPELINE.md).
 
 | Liste | Beleg |
 |---|---|

@@ -93,14 +93,22 @@ jobs:
         run: |
           ./target/release/bench measure --set testbons/kuenstlich --engine baseline-akt \
             --out messung --vorher berichte/referenz.json --pruefe-regression
+      - name: Messung pipeline (Engine der App)
+        if: always()
+        run: |
+          ./target/release/bench measure --set testbons/kuenstlich --engine pipeline \
+            --out messung-pipeline --vorher berichte/referenz-pipeline.json --pruefe-regression
       - name: Ergebnisse gegen Schema
         if: always()
         run: |
           python3 -m pip install --quiet jsonschema
           python3 tools/schemas/pruefe.py --ergebnisse messung/ergebnisse
+          python3 tools/schemas/pruefe.py --ergebnisse messung-pipeline/ergebnisse
       - name: Zusammenfassung
         if: always()
-        run: cat messung/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          cat messung/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
+          cat messung-pipeline/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -110,6 +118,10 @@ jobs:
             messung/bericht.json
             messung/bericht.md
             messung/ergebnisse/
+            messung-pipeline/bericht.html
+            messung-pipeline/bericht.json
+            messung-pipeline/bericht.md
+            messung-pipeline/ergebnisse/
             testbons/kuenstlich/**/seite-*.*
           retention-days: 30
 
