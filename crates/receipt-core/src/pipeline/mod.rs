@@ -760,20 +760,49 @@ impl Engine for Pipeline {
             if verschoben[k] || buchstaben(&items[k].name) >= 2 || zi == 0 {
                 continue;
             }
-            // Über Mengen- und Gewichtszeilen dieser Position hinweg (K15:
-            // Name, „1 x 1,79“, „1,79“).
-            let mut n = zi - 1;
-            while n > von && matches!(info[n].typ, Typ::MengeDetail | Typ::GewichtDetail) {
+            // Name mit eigener Mengenangabe direkt darüber, die keiner
+            // Position zugeordnet wurde (K37–K40: „PFAND MEHRWEG 6X0,25“ über
+            // „6 x 0,25 1,50“): Name ist der Text ohne die Mengenangabe.
+            let p = zi - 1;
+            let mit_menge = p >= von
+                && matches!(info[p].typ, Typ::MengeDetail | Typ::GewichtDetail)
+                && info[p]
+                    .grund
+                    .contains("keine Position, deren Rechnung aufgeht")
+                && buchstaben(&strip_detail(&zs[p].norm)) >= 2;
+            // Sonst über Mengen- und Gewichtszeilen dieser Position hinweg
+            // (K15: Name, „1 x 1,79“, „1,79“).
+            let mut n = p;
+            if !mit_menge {
+                while n > von && matches!(info[n].typ, Typ::MengeDetail | Typ::GewichtDetail) {
+                    n -= 1;
+                }
+            }
+            // Erste Position mit Mengenzeile darüber: Name steht im Kopf.
+            if !mit_menge
+                && n == von
+                && n > 0
+                && matches!(info[n].typ, Typ::MengeDetail | Typ::GewichtDetail)
+            {
                 n -= 1;
             }
-            let frei = if zi > von {
-                info[n].typ == Typ::Rauschen && !zs[n].ist_trenner()
-            } else {
-                namenszeile(n)
-            };
+            let frei = mit_menge
+                || if n >= von {
+                    info[n].typ == Typ::Rauschen && !zs[n].ist_trenner()
+                } else {
+                    namenszeile(n)
+                };
             if frei {
+                let name = if mit_menge {
+                    strip_detail(&zs[n].norm)
+                } else {
+                    zs[n].norm.trim().to_string()
+                };
                 info[n].zone = Zone::Positionen;
-                items[k].name = zs[n].norm.trim().to_string();
+                if items[k].item_type == ItemType::Article {
+                    items[k].item_type = classify(&name.to_lowercase(), items[k].amount_cents);
+                }
+                items[k].name = name;
                 let mut ids = zs[n].zeile.line_ids();
                 ids.append(&mut items[k].source_line_ids);
                 items[k].source_line_ids = ids;
@@ -1394,6 +1423,36 @@ mod tests {
         ]);
         let r = Pipeline.recognize(&d, &EngineContext::default());
         assert!(r.tax.is_empty());
+    }
+
+    #[test]
+    fn pfandname_mit_mengenangabe_ueber_der_betragszeile() {
+        // KI-Set K37–K40: Die Namenszeile enthält selbst „6X0,25“, der Betrag
+        // steht in der Zeile darunter mit derselben Mengenangabe.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("MINERALWASSER 6X1,5L", ""),
+            ("6 x 0,25", "1,50 A"),
+            ("PFAND MEHRWEG 6X0,25", ""),
+            ("6 x 0,25", "1,50 B"),
+            ("SUMME", "3,00"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["MINERALWASSER 6X1,5L", "PFAND MEHRWEG"]);
+        assert_eq!(r.items[1].item_type, ItemType::Deposit);
+        assert_eq!(r.items[1].qty, Some(6.0));
+        assert_eq!(r.items[1].source_line_ids, vec!["L3", "L4", "R4"]);
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+        // Gegenprobe: Eine Mengenzeile ohne Text bleibt Detail und wird nie Name.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("COLA", ""),
+            ("6 x 0,25", ""),
+            ("", "1,50 B"),
+            ("SUMME", "1,50"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["COLA"]);
     }
 
     #[test]
