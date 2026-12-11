@@ -83,6 +83,25 @@ class KernErgebnis {
     this.waehrung,
     this.summeCents,
     this.kostenMikroEur = 0,
+    this.debug,
+  });
+
+  /// Zwischendaten der Engine (bei der Pipeline: Zeilen mit Zone, Typ und
+  /// Begründung, Spalten, Überlappung).
+  final Map<String, dynamic>? debug;
+
+  /// Zeilen mit Zone, Typ und Begründung (für `extraction.lines_json`).
+  String? get zeilenJson => debug?['zeilen'] == null ? null : jsonEncode(debug!['zeilen']);
+
+  /// Betragsspalte je Seite (für `extraction.columns_json`).
+  String? get spaltenJson => debug?['spalten'] == null ? null : jsonEncode(debug!['spalten']);
+
+  /// Je Seite ab der zweiten: Zahl der Zeilen, die die Vorseite überlappen.
+  List<int> get ueberlappung => [for (final n in (debug?['ueberlappung'] as List? ?? const [])) (n as num).toInt()];
+
+  /// Konfidenz je Position (für `extraction.field_confidence_json`).
+  String get feldKonfidenzJson => jsonEncode({
+    'positionen': [for (final p in positionen) p.konfidenz?.dbWert],
   });
 
   /// Das unveränderte Ergebnis-JSON (wird so gespeichert).
@@ -153,6 +172,7 @@ class KernErgebnis {
       waehrung: j['currency'] as String?,
       summeCents: (j['total_cents'] as num?)?.toInt(),
       kostenMikroEur: (j['cost_micro_eur'] as num?)?.toInt() ?? 0,
+      debug: j['debug'] is Map<String, dynamic> ? j['debug'] as Map<String, dynamic> : null,
     );
   }
 }

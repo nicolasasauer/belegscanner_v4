@@ -6,8 +6,11 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'rust/api.dart' as rust;
 import 'rust/frb_generated.dart';
 
-/// Engine des Platzhalter-Laufs in M1 (siehe crates/receipt-bridge).
+/// Engine des Platzhalter-Laufs aus M1 (siehe crates/receipt-bridge).
 const String platzhalterEngine = 'platzhalter';
+
+/// Positions-Pipeline aus Konzept 3 (Rust, `receipt_core::pipeline`).
+const String pipelineEngine = 'pipeline';
 
 abstract interface class Erkenner {
   /// OCR-JSON rein, Ergebnis-JSON mit Prüfungen raus.

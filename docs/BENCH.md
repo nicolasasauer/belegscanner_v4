@@ -64,8 +64,9 @@ Merkmal (`tags`).
 - `--pruefe-regression` vergleicht den **Trainingsteil** mit `--vorher` und
   bricht ab, wenn eine dieser Kennzahlen schlechter wird: Bon ohne Korrektur,
   F1, verschluckte Duplikate, Phantome, Summen-Treffer, falsch-grün.
-- Wird eine Engine besser, im selben PR `berichte/referenz.json` aus
-  `messung/bericht.json` erneuern.
+- Die CI misst `baseline-akt` (Referenz `berichte/referenz.json`) und
+  `pipeline` (Referenz `berichte/referenz-pipeline.json`). Wird eine Engine
+  besser, im selben PR ihre Referenz aus dem neuen `bericht.json` erneuern.
 
 ## HTML-Bericht
 Kennzahlen mit Δ zur Vorversion, Phantome je Zone, Kennzahlen je Merkmal,

@@ -51,7 +51,7 @@
   "abgleichStimmt": "Summe stimmt",
   "abgleichNaechstesProblem": "Nächstes Problem",
   "positionenLeerTitel": "Noch keine Positionen",
-  "positionenLeerText": "Die Positionserkennung ist noch nicht eingebaut. Das Bild ist gespeichert.",
+  "positionenLeerText": "Auf diesem Bild wurden keine Positionen gefunden.",
   "positionMenge": "{menge} ×",
   "@positionMenge": {"placeholders": {"menge": {"type": "String"}}},
   "positionEinzelpreis": "je {betrag}",

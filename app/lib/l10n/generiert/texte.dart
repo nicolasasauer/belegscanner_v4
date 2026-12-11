@@ -323,7 +323,7 @@ abstract class Texte {
   /// No description provided for @positionenLeerText.
   ///
   /// In de, this message translates to:
-  /// **'Die Positionserkennung ist noch nicht eingebaut. Das Bild ist gespeichert.'**
+  /// **'Auf diesem Bild wurden keine Positionen gefunden.'**
   String get positionenLeerText;
 
   /// No description provided for @positionMenge.

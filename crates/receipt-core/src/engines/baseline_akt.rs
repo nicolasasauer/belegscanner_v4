@@ -34,12 +34,12 @@ fn re(cell: &'static OnceLock<Regex>, p: &str) -> &'static Regex {
     cell.get_or_init(|| Regex::new(p).unwrap())
 }
 
-fn is_subtotal(l: &str) -> bool {
+pub(crate) fn is_subtotal(l: &str) -> bool {
     static R: OnceLock<Regex> = OnceLock::new();
     re(&R, r"zwischensumme|zw\.?-?\s?summe|subtotal|zwi-summe").is_match(l)
 }
 
-fn is_total(l: &str) -> bool {
+pub(crate) fn is_total(l: &str) -> bool {
     static R: OnceLock<Regex> = OnceLock::new();
     !is_subtotal(l)
         && re(
@@ -49,7 +49,7 @@ fn is_total(l: &str) -> bool {
         .is_match(l)
 }
 
-fn is_payment(l: &str) -> bool {
+pub(crate) fn is_payment(l: &str) -> bool {
     static R: OnceLock<Regex> = OnceLock::new();
     re(
         &R,
@@ -58,12 +58,12 @@ fn is_payment(l: &str) -> bool {
     .is_match(l)
 }
 
-fn is_vat(l: &str) -> bool {
+pub(crate) fn is_vat(l: &str) -> bool {
     static R: OnceLock<Regex> = OnceLock::new();
     re(&R, r"mwst|\bust\b|ust\.|steuer|netto|brutto").is_match(l)
 }
 
-fn classify(l: &str, cents: i64) -> ItemType {
+pub(crate) fn classify(l: &str, cents: i64) -> ItemType {
     static STORNO: OnceLock<Regex> = OnceLock::new();
     static LEER: OnceLock<Regex> = OnceLock::new();
     static PFAND: OnceLock<Regex> = OnceLock::new();
@@ -92,11 +92,11 @@ fn classify(l: &str, cents: i64) -> ItemType {
     }
 }
 
-struct Line {
-    row: Row,
-    norm: String,
-    lower: String,
-    amount: Option<text::TrailingAmount>,
+pub(crate) struct Line {
+    pub(crate) row: Row,
+    pub(crate) norm: String,
+    pub(crate) lower: String,
+    pub(crate) amount: Option<text::TrailingAmount>,
 }
 
 impl Engine for BaselineAkt {
@@ -305,17 +305,17 @@ impl Engine for BaselineAkt {
 }
 
 /// Menge × Preis ≈ Betrag (wie im Auto Tracker: kleine Rundungstoleranz).
-fn fits(q: f64, p: i64, amount: i64) -> bool {
+pub(crate) fn fits(q: f64, p: i64, amount: i64) -> bool {
     ((q * p as f64).round() as i64 - amount.abs()).abs() <= checks::line_math_tolerance_cents(q)
 }
 
-fn set_qty(it: &mut Item, q: f64, p: i64, kg: bool) {
+pub(crate) fn set_qty(it: &mut Item, q: f64, p: i64, kg: bool) {
     it.qty = Some(q);
     it.unit_price_cents = Some(p);
     it.unit = Some(if kg { Unit::Kg } else { Unit::Stk });
 }
 
-fn strip_detail(s: &str) -> String {
+pub(crate) fn strip_detail(s: &str) -> String {
     static R: OnceLock<Regex> = OnceLock::new();
     let r = re(
         &R,
@@ -327,7 +327,7 @@ fn strip_detail(s: &str) -> String {
         .join(" ")
 }
 
-fn item_count(l: &str) -> Option<u32> {
+pub(crate) fn item_count(l: &str) -> Option<u32> {
     static R: OnceLock<Regex> = OnceLock::new();
     let c = re(
         &R,
@@ -337,7 +337,7 @@ fn item_count(l: &str) -> Option<u32> {
     c[1].parse().ok()
 }
 
-fn parse_tax(lines: &[Line]) -> Vec<TaxLine> {
+pub(crate) fn parse_tax(lines: &[Line]) -> Vec<TaxLine> {
     static RATE: OnceLock<Regex> = OnceLock::new();
     static CODE: OnceLock<Regex> = OnceLock::new();
     let rate_re = re(&RATE, r"(\d{1,2})(?:[.,](\d{1,2}))?\s?%");
@@ -392,7 +392,7 @@ fn parse_tax(lines: &[Line]) -> Vec<TaxLine> {
     out
 }
 
-fn parse_payment(lines: &[Line], total: Option<i64>) -> Option<Payment> {
+pub(crate) fn parse_payment(lines: &[Line], total: Option<i64>) -> Option<Payment> {
     static GIVEN: OnceLock<Regex> = OnceLock::new();
     static CHANGE: OnceLock<Regex> = OnceLock::new();
     static CARD: OnceLock<Regex> = OnceLock::new();

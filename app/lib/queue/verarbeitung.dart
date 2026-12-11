@@ -5,6 +5,7 @@ import '../daten/datenbank.dart';
 import '../domain/modelle.dart';
 import '../kern/erkenner.dart';
 import '../kern/kern_ergebnis.dart';
+import '../kern/texterkennung.dart';
 
 class VerarbeitungsBericht {
   const VerarbeitungsBericht({required this.verarbeitet, required this.fehlgeschlagen});
@@ -13,13 +14,23 @@ class VerarbeitungsBericht {
 }
 
 class Verarbeitung {
-  Verarbeitung({required this.db, required this.erkenner, this.engine = platzhalterEngine, DateTime Function()? jetzt})
-    : jetzt = jetzt ?? DateTime.now;
+  Verarbeitung({
+    required this.db,
+    required this.erkenner,
+    this.texterkennung,
+    String? engine,
+    DateTime Function()? jetzt,
+  }) : engine = engine ?? (texterkennung == null ? platzhalterEngine : pipelineEngine),
+       jetzt = jetzt ?? DateTime.now;
 
   final BelegDatenbank db;
   final Erkenner erkenner;
 
-  /// Engine des Kerns; in M1 der Platzhalter-Lauf.
+  /// Texterkennung auf dem Gerät. Ohne sie gibt es nur Seitengrößen und den
+  /// Platzhalter-Lauf (für Tests ohne ML Kit).
+  final TextErkennung? texterkennung;
+
+  /// Engine des Kerns: mit Texterkennung die Pipeline, sonst der Platzhalter.
   final String engine;
   final DateTime Function() jetzt;
 
@@ -55,7 +66,8 @@ class Verarbeitung {
     await db.setzeStatus(id, BelegStatus.processing);
     try {
       final seiten = await db.ocrSeiten(id);
-      final ocr = platzhalterOcr('beleg-$id', seiten);
+      final te = texterkennung;
+      final ocr = te == null ? platzhalterOcr('beleg-$id', seiten) : await te.erkenne('beleg-$id', seiten);
       final json = await erkenner.erkenne(ocr, engine: engine, heute: _heute);
       await db.speichereLauf(id, KernErgebnis.ausJson(json), ocrJson: ocr);
       return true;

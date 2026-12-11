@@ -2,6 +2,7 @@
 // WorkManager: Duplikate, unveränderte Originale, Verarbeitung ohne
 // Blockade.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:belegscanner/daten/datenbank.dart';
@@ -9,6 +10,8 @@ import 'package:belegscanner/domain/modelle.dart';
 import 'package:belegscanner/erfassung/ablage.dart';
 import 'package:belegscanner/erfassung/erfassung.dart';
 import 'package:belegscanner/kern/erkenner.dart';
+import 'package:belegscanner/kern/kern_ergebnis.dart';
+import 'package:belegscanner/kern/texterkennung.dart';
 import 'package:belegscanner/queue/verarbeitung.dart';
 import 'package:belegscanner/queue/warteschlange.dart';
 import 'package:drift/native.dart';
@@ -173,7 +176,75 @@ void main() {
     expect(nochmal.verarbeitet + nochmal.fehlgeschlagen, 0);
   });
 
-  test('Platzhalter-Lauf ist die Standard-Engine in M1', () {
+  test('Ohne Texterkennung Platzhalter, mit Texterkennung die Pipeline', () {
     expect(Verarbeitung(db: db, erkenner: _Kern()).engine, platzhalterEngine);
+    expect(Verarbeitung(db: db, erkenner: _Kern(), texterkennung: _Ocr()).engine, pipelineEngine);
   });
+
+  test('Mit Texterkennung: OCR je Seite, Zwischendaten und Überlappung gespeichert', () async {
+    final id = (await dienst.uebernimm([
+      [
+        await bild('s1.jpg', [1, 1]),
+        await bild('s2.jpg', [2, 2]),
+      ],
+    ])).neueBelege.single;
+    final ocr = _Ocr();
+    final kern = _KernMitDebug();
+    await Verarbeitung(db: db, erkenner: kern, texterkennung: ocr).verarbeiteWartende();
+    expect(ocr.seiten, 2);
+    expect(kern.engine, pipelineEngine);
+    final lauf = await db.select(db.extractions).getSingle();
+    expect(lauf.ocrJson, contains(mlKitEngine));
+    expect(lauf.linesJson, contains('ARTIKEL'));
+    expect(lauf.columnsJson, contains('"x"'));
+    expect(lauf.fieldConfidenceJson, contains('sicher'));
+    final dateien = await (db.select(db.receiptFiles)..where((f) => f.receiptId.equals(id))).get();
+    final seite2 = dateien.where((f) => f.pageNo == 2);
+    expect(seite2.every((f) => f.overlapPrevLines == 3), isTrue);
+    expect(dateien.where((f) => f.pageNo == 1).every((f) => f.overlapPrevLines == null), isTrue);
+  });
+}
+
+class _Ocr implements TextErkennung {
+  int seiten = 0;
+  @override
+  Future<String> erkenne(String belegId, List<OcrSeite> s) async {
+    seiten += s.length;
+    return '{"schema_version":1,"receipt_id":"$belegId","source":{"engine":"$mlKitEngine"},"pages":[]}';
+  }
+}
+
+class _KernMitDebug implements Erkenner {
+  String? engine;
+  @override
+  Future<String> erkenne(String ocrJson, {required String engine, String? heute}) async {
+    this.engine = engine;
+    final e = jsonDecode(ergebnisJson()) as Map<String, dynamic>;
+    e['items'] = [
+      {
+        'type': 'article',
+        'name': 'MILCH',
+        'amount_cents': 119,
+        'source_line_ids': ['L1'],
+        'confidence': 'sicher',
+      },
+      {
+        'type': 'article',
+        'name': 'MILCH',
+        'amount_cents': 119,
+        'source_line_ids': ['L2'],
+        'confidence': 'sicher',
+      },
+    ];
+    e['debug'] = {
+      'zeilen': [
+        {'typ': 'ARTIKEL', 'zone': 'positionen'},
+      ],
+      'spalten': [
+        {'page': 0, 'x': 580.0, 'toleranz': 24.0},
+      ],
+      'ueberlappung': [3],
+    };
+    return jsonEncode(e);
+  }
 }

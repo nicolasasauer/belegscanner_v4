@@ -37,7 +37,10 @@ pub trait Engine: Send + Sync {
 
 /// Alle eingebauten Engines.
 pub fn builtin_engines() -> Vec<Box<dyn Engine>> {
-    vec![Box::new(crate::engines::baseline_akt::BaselineAkt)]
+    vec![
+        Box::new(crate::engines::baseline_akt::BaselineAkt),
+        Box::new(crate::pipeline::Pipeline),
+    ]
 }
 
 /// Engine über ihren Kurznamen.

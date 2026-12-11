@@ -82,11 +82,13 @@ migriert jede ältere Version und prüft, dass das Schema dem Abzug entspricht.
 - **Brücke zum Rust-Kern** (`crates/receipt-bridge`, flutter_rust_bridge
   2.13): schmal, nur JSON in den Formaten aus `schemas/`:
   `erkenne(ocr_json, engine, heute) → result_json` (mit Prüfungen).
-- **Platzhalter-Lauf (M1):** Die App hat noch keine Texterkennung. Die
-  Verarbeitung schickt ein OCR-Dokument mit den Seitengrößen und ohne Text an
-  die Engine `platzhalter`; sie erkennt nichts, lässt aber alle Prüfregeln
-  laufen. Der Beleg landet so ehrlich in „Braucht Blick“. In M2 kommen ML-Kit-
-  OCR und die Pipeline an diese Stelle.
+- **Erkennung (M2):** Die Verarbeitung liest jede Seite mit ML Kit Text
+  Recognition v2 (`lib/kern/texterkennung.dart`, Wortebene mit Box,
+  Konfidenz und Winkel). Format und IDs sind dieselben wie beim
+  Erfassungswerkzeug. Damit ruft sie die Engine `pipeline` auf (siehe
+  [PIPELINE.md](PIPELINE.md)). OCR, Zeilen mit Zone und Typ, Spalten,
+  Konfidenzen und Prüfungen landen in `extraction`. Ohne Texterkennung, also
+  in Tests, bleibt der Platzhalter-Lauf `platzhalter`.
 
 ## Befehle
 

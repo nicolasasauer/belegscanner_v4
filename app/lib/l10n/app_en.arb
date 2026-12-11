@@ -38,7 +38,7 @@
   "abgleichStimmt": "Total matches",
   "abgleichNaechstesProblem": "Next issue",
   "positionenLeerTitel": "No items yet",
-  "positionenLeerText": "Item recognition is not built in yet. The image is saved.",
+  "positionenLeerText": "No items were found in this image.",
   "positionMenge": "{menge} ×",
   "positionEinzelpreis": "{betrag} each",
   "positionStellen": "{anzahl, plural, =1{1 spot in the image} other{{anzahl} spots in the image}}",
