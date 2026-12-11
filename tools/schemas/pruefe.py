@@ -5,6 +5,7 @@
     python3 tools/schemas/pruefe.py --ergebnisse ordner/ergebnisse # Engine-Ergebnisse
     python3 tools/schemas/pruefe.py --ki ki-generiert/erwartet.json # Manifest des KI-Sets
     python3 tools/schemas/pruefe.py --export belege.json           # Export der App
+    python3 tools/schemas/pruefe.py --stufe ordner                 # *.anfrage.json, *.antwort.json
 
 In einem Set-Ordner wird neben truth.json auch truth.entwurf.json geprüft
 (Entwurf aus bench draft oder dem Feedback-Export der App).
@@ -46,6 +47,7 @@ def main():
     ap.add_argument("--ergebnisse", help="Ordner mit Engine-Ergebnissen")
     ap.add_argument("--ki", help="Manifest des KI-Sets (ki-generiert/erwartet.json)")
     ap.add_argument("--export", help="belege.json aus dem Export der App")
+    ap.add_argument("--stufe", help="Ordner mit Anfragen und Antworten der stärkeren Stufe (bench anfragen)")
     a = ap.parse_args()
     reg, schemas = lade_registry()
     v_ocr = validator("ocr.schema.json", reg, schemas)
@@ -70,6 +72,14 @@ def main():
             for name, v in (("ocr.json", v_ocr), ("truth.json", v_truth), ("truth.entwurf.json", v_truth)):
                 if os.path.exists(os.path.join(d, name)):
                     pruefe(v, os.path.join(d, name))
+    if a.stufe:
+        v_anf = validator("stufe-anfrage.schema.json", reg, schemas)
+        v_ant = validator("stufe-antwort.schema.json", reg, schemas)
+        for name in sorted(os.listdir(a.stufe)):
+            if name.endswith(".anfrage.json"):
+                pruefe(v_anf, os.path.join(a.stufe, name))
+            elif name.endswith(".antwort.json"):
+                pruefe(v_ant, os.path.join(a.stufe, name))
     if a.export:
         pruefe(validator("export.schema.json", reg, schemas), a.export)
     if a.ki:

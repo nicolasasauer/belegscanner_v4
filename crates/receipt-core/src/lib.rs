@@ -5,6 +5,7 @@
 //! - [`checks`]: Prüfregeln aus Konzept 3.8 als reine Funktionen
 //! - [`engine`]: Engine-Schnittstelle, Grounding für Zeilen-Beschrifter
 //! - [`engines`]: eingebaute Engines (Grundmessung `baseline-akt`)
+//! - [`stufe`]: stärkere Stufe (KI als Zeilen-Beschrifter): Protokoll, Prüfung, Wahl
 //! - [`rows`], [`text`]: Bonzeilen aus Koordinaten, Zahlen-Normalisierung
 //!
 //! Lizenz: MIT OR Apache-2.0.
@@ -17,4 +18,5 @@ pub mod ocr;
 pub mod pipeline;
 pub mod receipt;
 pub mod rows;
+pub mod stufe;
 pub mod text;

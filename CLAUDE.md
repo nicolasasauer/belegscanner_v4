@@ -10,17 +10,19 @@ Flutter-App mit **Rust-Kern** `receipt-core` für Positions-Pipeline,
 Prüfregeln und Messlatte. Stand: **M4 – Suche, Kategorien, Export**
 (M4a: Suche FTS5, Kategorien mit Regeln und Lernen, Artikel, Preisverlauf,
 Ausgaben; M4b: Export/Import als ZIP, Feedback-Export „Erkennung melden“;
-`docs/APP.md`). M0 (bench), M1 (App-Gerüst), M2 (Pipeline) und
+`docs/APP.md`). M5a: stärkere Stufe nur als Schnittstelle und Attrappe
+(`docs/STUFE.md`, Entscheidung offen: `docs/ENTSCHEIDUNG-STUFE.md`; keine
+Konten, keine Schlüssel). M0 (bench), M1 (App-Gerüst), M2 (Pipeline) und
 M3 (Korrektur-UI, Lernen) sind fertig.
 
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
-| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`), Lernen (`src/lernen.rs`: Wörterbuch, Vorlage) |
+| `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`), Lernen (`src/lernen.rs`: Wörterbuch, Vorlage), stärkere Stufe (`src/stufe.rs`: Protokoll, Grounding, Wahl, Attrappe) |
 | `crates/receipt-bridge/` | schmale Brücke App ↔ Kern (flutter_rust_bridge): OCR-JSON rein, Ergebnis-JSON raus |
-| `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern`, `lib/korrektur` (Bearbeitung, Speicher), `lib/kategorien` (Regeln, Lernen), `lib/export` (Export/Import ZIP, Feedback-Export) |
+| `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern`, `lib/korrektur` (Bearbeitung, Speicher), `lib/kategorien` (Regeln, Lernen), `lib/export` (Export/Import ZIP, Feedback-Export), `lib/stufe` (Beschrifter-Schnittstelle, Attrappe) |
 | `crates/bench/` | Befehlszeilenwerkzeug `bench` (Messlatte), Selbsttest in `tests/messlatte.rs` |
-| `schemas/` | JSON-Schemas: `ocr`, `truth`, `result` (+ `common`), `ki-erwartet` (KI-Set), `export` (ZIP-Export der App) |
+| `schemas/` | JSON-Schemas: `ocr`, `truth`, `result` (+ `common`), `ki-erwartet` (KI-Set), `export` (ZIP-Export der App), `stufe-anfrage`/`stufe-antwort` (stärkere Stufe) |
 | `testbons/kuenstlich/` | **einziger** Ort für Bonbilder, `ocr.json`, `truth.json` (nur künstlich, vom Generator) |
 | `tools/testbons/` | Generator der künstlichen Testbons |
 | `tools/schemas/` | Schema-Prüfung |
