@@ -93,12 +93,26 @@ pub struct Bewertung {
     pub mwst_ok: Option<bool>,
     pub haendler_ok: Option<bool>,
     pub datum_ok: Option<bool>,
-    /// Gefundene Soll-Positionen / Soll, nur wenn Positionen angegeben sind.
+    /// Gefundene Soll-Positionen / Soll (Betrag exakt und Name ähnlich), nur
+    /// wenn Positionen angegeben sind.
     pub positionen_ok: Option<(usize, usize)>,
+    /// Wie `positionen_ok`, nur nach Betrag (Multimenge), ohne Namen.
+    pub betraege_ok: Option<(usize, usize)>,
     pub positionen_ist: usize,
     /// Alles, was angegeben ist, stimmt (nur bei `ok`).
     pub korrekt: bool,
+    /// Grün, aber eine **Zahl** ist falsch: Summe, MwSt, Positionsbeträge
+    /// oder Anzahl der Positionen. Das ist der gefährliche Fall.
     pub falsch_gruen: bool,
+    /// Grün, Zahlen richtig, aber Namen, Händler oder Datum weichen ab
+    /// (dafür gibt es keine Prüfregel; zur Analyse, nicht gefährlich).
+    pub gruen_text_abweichend: bool,
+    /// Nicht zugeordnete Positionen (Soll ohne Ist, Ist ohne Soll), nach
+    /// Betrag und Name, zur Analyse.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub soll_ohne_ist: Vec<PositionSoll>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ist_ohne_soll: Vec<PositionSoll>,
     /// Bei widerspruch/zwei_bons: nicht grün gemeldet.
     pub erkannt: Option<bool>,
 }
@@ -127,6 +141,7 @@ pub struct Zusammenfassung {
     pub zwei_bons_faelle: usize,
     pub zwei_bons_erkannt: usize,
     pub falsch_gruen: usize,
+    pub gruen_text_abweichend: usize,
     pub paare: usize,
     pub paare_konsistent: usize,
 }
@@ -148,26 +163,39 @@ fn haendler_passt(soll: &str, ist: Option<&str>) -> bool {
     i.contains(&s) || s.contains(&i) || name_similarity(&s, &i) >= 0.8
 }
 
-/// Soll-Positionen ↔ Ist: Betrag exakt, Name ähnlich ≥ 0,8 (als Multimenge,
-/// gierig nach Ähnlichkeit).
-fn positionen_treffer(soll: &[PositionSoll], r: &ReceiptResult) -> usize {
+/// Soll-Positionen ↔ Ist: Betrag exakt und, wenn `mit_namen`, Name ähnlich
+/// ≥ 0,8 (als Multimenge, gierig nach Ähnlichkeit). Liefert die Treffer und
+/// je Seite, was übrig bleibt.
+fn zuordnung(
+    soll: &[PositionSoll],
+    r: &ReceiptResult,
+    mit_namen: bool,
+) -> (usize, Vec<usize>, Vec<usize>) {
     let mut frei: Vec<bool> = vec![true; r.items.len()];
     let mut treffer = 0;
-    for s in soll {
+    let mut soll_rest = vec![];
+    for (k, s) in soll.iter().enumerate() {
         let beste = r
             .items
             .iter()
             .enumerate()
             .filter(|(i, it)| frei[*i] && it.amount_cents == s.betrag_cents)
             .map(|(i, it)| (i, name_similarity(&s.name, &it.name)))
-            .filter(|(_, sim)| *sim >= 0.8)
+            .filter(|(_, sim)| !mit_namen || *sim >= 0.8)
             .max_by(|a, b| a.1.total_cmp(&b.1));
         if let Some((i, _)) = beste {
             frei[i] = false;
             treffer += 1;
+        } else {
+            soll_rest.push(k);
         }
     }
-    treffer
+    let ist_rest = (0..r.items.len()).filter(|i| frei[*i]).collect();
+    (treffer, soll_rest, ist_rest)
+}
+
+fn positionen_treffer(soll: &[PositionSoll], r: &ReceiptResult) -> usize {
+    zuordnung(soll, r, true).0
 }
 
 /// Bewertet eine Aufnahme. `r = None`: keine OCR, nichts gelesen.
@@ -202,16 +230,41 @@ pub fn bewerte(a: &Aufnahme, r: Option<&ReceiptResult>) -> Bewertung {
         .as_ref()
         .map(|p| (r.map_or(0, |r| positionen_treffer(p, r)), p.len()));
     let positionen_ist = r.map_or(0, |r| r.items.len());
+    let betraege_ok = a
+        .positionen
+        .as_ref()
+        .map(|p| (r.map_or(0, |r| zuordnung(p, r, false).0), p.len()));
     let alle_pos = positionen_ok.is_none_or(|(t, n)| t == n && positionen_ist == n);
+    let alle_betraege = betraege_ok.is_none_or(|(t, n)| t == n && positionen_ist == n);
     let korrekt = a.erwartet == Erwartet::Ok
         && r.is_some()
         && [summe_ok, mwst_ok, haendler_ok, datum_ok]
             .iter()
             .all(|x| x.unwrap_or(true))
         && alle_pos;
+    let zahlen_korrekt =
+        r.is_some() && [summe_ok, mwst_ok].iter().all(|x| x.unwrap_or(true)) && alle_betraege;
     let (erkannt, falsch_gruen) = match a.erwartet {
-        Erwartet::Ok => (None, gruen && !korrekt),
+        Erwartet::Ok => (None, gruen && !zahlen_korrekt),
         Erwartet::Widerspruch | Erwartet::ZweiBons => (Some(r.is_some() && !gruen), gruen),
+    };
+    let gruen_text_abweichend = a.erwartet == Erwartet::Ok && gruen && zahlen_korrekt && !korrekt;
+    let (soll_ohne_ist, ist_ohne_soll) = match (a.positionen.as_ref(), r) {
+        (Some(p), Some(r)) if !korrekt => {
+            let (_, s, i) = zuordnung(p, r, true);
+            (
+                s.into_iter().map(|k| p[k].clone()).collect(),
+                i.into_iter()
+                    .map(|k| PositionSoll {
+                        name: r.items[k].name.clone(),
+                        betrag_cents: r.items[k].amount_cents,
+                        menge: r.items[k].qty,
+                        typ: Some(r.items[k].item_type.as_str().to_string()),
+                    })
+                    .collect(),
+            )
+        }
+        _ => (vec![], vec![]),
     };
     Bewertung {
         id: a.id.clone(),
@@ -226,9 +279,13 @@ pub fn bewerte(a: &Aufnahme, r: Option<&ReceiptResult>) -> Bewertung {
         haendler_ok,
         datum_ok,
         positionen_ok,
+        betraege_ok,
         positionen_ist,
         korrekt,
         falsch_gruen,
+        gruen_text_abweichend,
+        soll_ohne_ist,
+        ist_ohne_soll,
         erkannt,
     }
 }
@@ -285,6 +342,7 @@ pub fn bericht(
     for b in &aufnahmen {
         z.gelesen += usize::from(b.gelesen);
         z.falsch_gruen += usize::from(b.falsch_gruen);
+        z.gruen_text_abweichend += usize::from(b.gruen_text_abweichend);
         match b.erwartet {
             Erwartet::Ok => {
                 z.ok_faelle += 1;
@@ -367,16 +425,25 @@ pub fn markdown(b: &KiBericht) -> String {
             "Bons konsistent über Aufnahmen",
             quote(z.paare_konsistent, z.paare),
         ),
-        ("**Falsch-grün** (muss 0 sein)", z.falsch_gruen.to_string()),
+        (
+            "**Falsch-grün** (grün, aber eine Zahl falsch; muss 0 sein)",
+            z.falsch_gruen.to_string(),
+        ),
+        (
+            "Grün, Zahlen richtig, Text abweichend (Namen/Händler/Datum)",
+            z.gruen_text_abweichend.to_string(),
+        ),
     ] {
         s.push_str(&format!("| {k} | {v} |\n"));
     }
-    s.push_str("\n| Aufnahme | Bon | erwartet | grün | Summe | Summe ✓ | MwSt | Händler | Datum | Positionen | Urteil |\n|---|---|---|---|---|---|---|---|---|---|---|\n");
+    s.push_str("\n| Aufnahme | Bon | erwartet | grün | Summe | Summe ✓ | MwSt | Händler | Datum | Positionen | Beträge | Urteil |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n");
     for a in &b.aufnahmen {
         let urteil = if !a.gelesen {
             "nicht gelesen"
         } else if a.falsch_gruen {
             "**falsch-grün**"
+        } else if a.gruen_text_abweichend {
+            "grün, Text abweichend"
         } else if a.erwartet == Erwartet::Ok {
             if a.korrekt {
                 "korrekt"
@@ -389,7 +456,7 @@ pub fn markdown(b: &KiBericht) -> String {
             "nicht erkannt"
         };
         s.push_str(&format!(
-            "| {} | {} | {:?} | {} | {} | {} | {} | {} | {} | {} | {} |\n",
+            "| {} | {} | {:?} | {} | {} | {} | {} | {} | {} | {} | {} | {} |\n",
             a.id,
             a.bon,
             a.erwartet,
@@ -402,6 +469,9 @@ pub fn markdown(b: &KiBericht) -> String {
             a.positionen_ok
                 .map(|(t, n)| format!("{t}/{n} (Ist {})", a.positionen_ist))
                 .unwrap_or_else(|| a.positionen_ist.to_string()),
+            a.betraege_ok
+                .map(|(t, n)| format!("{t}/{n}"))
+                .unwrap_or_else(|| "–".into()),
             urteil
         ));
     }
@@ -416,6 +486,60 @@ pub fn markdown(b: &KiBericht) -> String {
                 k.aufnahmen.join(", "),
                 if k.gleiche_summe { "✓" } else { "✗" },
                 if k.gleiche_positionen { "✓" } else { "✗" }
+            ));
+        }
+    }
+    let mit_abweichung: Vec<&Bewertung> = b
+        .aufnahmen
+        .iter()
+        .filter(|a| !a.soll_ohne_ist.is_empty() || !a.ist_ohne_soll.is_empty())
+        .collect();
+    if !mit_abweichung.is_empty() {
+        s.push_str(
+            "\n### Positionen ohne Zuordnung\n\nZuordnung: Betrag exakt und Name ähnlich ≥ 0,8. \
+             Steht derselbe Betrag links und rechts, weicht nur der Name ab.\n",
+        );
+        let zeile = |p: &PositionSoll| {
+            format!(
+                "{} `{}`{}",
+                fmt_cents(p.betrag_cents),
+                p.name.replace('`', "'"),
+                p.typ
+                    .as_deref()
+                    .filter(|t| *t != "article")
+                    .map(|t| format!(" ({t})"))
+                    .unwrap_or_default()
+            )
+        };
+        for a in mit_abweichung {
+            s.push_str(&format!(
+                "\n**{}**{}\n- Soll ohne Ist: {}\n- Ist ohne Soll: {}\n",
+                a.id,
+                if a.falsch_gruen {
+                    " (falsch-grün)"
+                } else if a.gruen_text_abweichend {
+                    " (grün, Text abweichend)"
+                } else {
+                    ""
+                },
+                if a.soll_ohne_ist.is_empty() {
+                    "–".into()
+                } else {
+                    a.soll_ohne_ist
+                        .iter()
+                        .map(zeile)
+                        .collect::<Vec<_>>()
+                        .join(" · ")
+                },
+                if a.ist_ohne_soll.is_empty() {
+                    "–".into()
+                } else {
+                    a.ist_ohne_soll
+                        .iter()
+                        .map(zeile)
+                        .collect::<Vec<_>>()
+                        .join(" · ")
+                },
             ));
         }
     }
@@ -544,6 +668,57 @@ mod tests {
         );
         assert!(!b.korrekt);
         assert!(b.falsch_gruen);
+    }
+
+    #[test]
+    fn gruen_mit_anderen_namen_ist_kein_falsch_gruen() {
+        // Beträge stimmen, die Namen sind anders geschrieben (Abkürzung,
+        // OCR-Fehler im Namen): keine Prüfregel kann das sehen. Es zählt als
+        // „Text abweichend“, nicht als gefährliches Falsch-grün.
+        let mut erg = r(238, &[119, 119], Status::Ok);
+        for it in &mut erg.items {
+            it.name = "H-VOLLM. 3,5% 1L".into();
+        }
+        let b = bewerte(&a("K08", "n", Erwartet::Ok), Some(&erg));
+        assert_eq!(b.positionen_ok, Some((0, 2)));
+        assert_eq!(b.betraege_ok, Some((2, 2)));
+        assert!(!b.korrekt && !b.falsch_gruen && b.gruen_text_abweichend);
+        assert_eq!(b.soll_ohne_ist.len(), 2);
+        assert_eq!(b.ist_ohne_soll[0].name, "H-VOLLM. 3,5% 1L");
+        let m = Manifest {
+            schema_version: 1,
+            set: "ki-generiert".into(),
+            aufnahmen: vec![a("K08", "n", Erwartet::Ok)],
+        };
+        let mut e = BTreeMap::new();
+        e.insert("K08".to_string(), erg);
+        let md = markdown(&bericht(&m, &e, "pipeline", "0.1.0"));
+        assert!(md.contains("grün, Text abweichend"));
+        assert!(md.contains("Positionen ohne Zuordnung"));
+        assert!(md.contains("`H-VOLLM. 3,5% 1L`"));
+    }
+
+    #[test]
+    fn gegenprobe_falscher_betrag_bei_gleicher_summe_bleibt_falsch_gruen() {
+        // Zwei Beträge vertauscht verteilt (1,00 + 1,38 statt 1,19 + 1,19):
+        // Summe stimmt, Beträge nicht – gefährlich.
+        let b = bewerte(
+            &a("K13", "n", Erwartet::Ok),
+            Some(&r(238, &[100, 138], Status::Ok)),
+        );
+        assert_eq!(b.betraege_ok, Some((0, 2)));
+        assert!(b.falsch_gruen && !b.gruen_text_abweichend);
+        // Zusätzliche Position (Ist 3 statt 2) ist ebenfalls falsch-grün.
+        let b = bewerte(
+            &a("K13", "n", Erwartet::Ok),
+            Some(&r(238, &[119, 119, 0], Status::Ok)),
+        );
+        assert!(b.falsch_gruen);
+        // Falscher Händler bei richtigen Zahlen: nur Text.
+        let mut erg = r(238, &[119, 119], Status::Ok);
+        erg.store.name = Some("Ganz anders".into());
+        let b = bewerte(&a("K03", "n", Erwartet::Ok), Some(&erg));
+        assert!(!b.falsch_gruen && b.gruen_text_abweichend);
     }
 
     #[test]
