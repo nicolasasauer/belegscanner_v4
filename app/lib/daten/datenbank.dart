@@ -310,7 +310,7 @@ class BelegDatenbank extends _$BelegDatenbank {
           lastError: const Value(null),
         ),
       );
-      await _aktualisiereSuche(belegId);
+      await aktualisiereSuche(belegId);
       return eid;
     });
   }
@@ -400,7 +400,7 @@ class BelegDatenbank extends _$BelegDatenbank {
           checksSummary: Value(e.pruefungenKurz),
         ),
       );
-      await _aktualisiereSuche(belegId);
+      await aktualisiereSuche(belegId);
     });
   }
 
@@ -508,7 +508,7 @@ class BelegDatenbank extends _$BelegDatenbank {
 
   /// Schreibt den Suchindex eines Belegs neu (Markt, Positionen des aktiven
   /// Laufs, Kommentar).
-  Future<void> _aktualisiereSuche(int belegId) async {
+  Future<void> aktualisiereSuche(int belegId) async {
     await customStatement('DELETE FROM receipt_fts WHERE rowid = ?', [belegId]);
     final b = await (select(receipts)..where((r) => r.id.equals(belegId))).getSingleOrNull();
     if (b == null) return;
@@ -535,7 +535,7 @@ class BelegDatenbank extends _$BelegDatenbank {
   Future<void> baueSucheNeu() => transaction(() async {
     await customStatement('DELETE FROM receipt_fts');
     for (final r in await select(receipts).get()) {
-      await _aktualisiereSuche(r.id);
+      await aktualisiereSuche(r.id);
     }
   });
 

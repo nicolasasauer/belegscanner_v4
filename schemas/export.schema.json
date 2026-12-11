@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicolasasauer/belegscanner_v4/schemas/export.schema.json",
+  "title": "Export der App (belege.json im ZIP)",
+  "description": "Alle Belege mit erkanntem Lauf, korrigiertem Stand, Positionen, Kategorien, Regeln und gelerntem Wissen. Geld in Cent, Zeiten ohne Zeitzone (JJJJ-MM-TTTHH:MM:SS). Bilder liegen im ZIP unter bilder/<id>/, dazu belege.csv und positionen.csv. Siehe docs/APP.md.",
+  "type": "object",
+  "required": ["schema_version", "format", "erstellt", "kategorien", "regeln", "wissen", "belege"],
+  "additionalProperties": false,
+  "$defs": {
+    "zeit": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"},
+    "zeit_oder_null": {"anyOf": [{"$ref": "#/$defs/zeit"}, {"type": "null"}]},
+    "id": {"type": "integer", "minimum": 1},
+    "id_oder_null": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "cents_oder_null": {"anyOf": [{"$ref": "common.schema.json#/$defs/cents"}, {"type": "null"}]},
+    "text_oder_null": {"type": ["string", "null"]}
+  },
+  "properties": {
+    "schema_version": {"const": 1},
+    "format": {"const": "belegscanner-export"},
+    "erstellt": {"$ref": "#/$defs/zeit"},
+    "app_version": {"type": "string"},
+    "kategorien": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "standard_key", "parent_id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "name": {"type": "string", "minLength": 1},
+          "standard_key": {"$ref": "#/$defs/text_oder_null", "description": "mitgelieferte Kategorie (Name aus den ARB-Dateien)"},
+          "parent_id": {"$ref": "#/$defs/id_oder_null"}
+        }
+      }
+    },
+    "regeln": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "source", "category_id"],
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {"type": "string", "minLength": 1, "description": "normierter Artikelname (gelernt) oder Teil davon (nutzer)"},
+          "source": {"enum": ["gelernt", "nutzer"]},
+          "category_id": {"$ref": "#/$defs/id"},
+          "created_at": {"$ref": "#/$defs/zeit"}
+        }
+      }
+    },
+    "wissen": {
+      "type": "object",
+      "description": "Gelerntes Wissen (receipt_core::lernen::Wissen): Wörterbuch und Händler-Vorlagen",
+      "required": ["woerterbuch", "vorlagen"],
+      "properties": {
+        "woerterbuch": {"type": "array"},
+        "vorlagen": {"type": "array"}
+      }
+    },
+    "belege": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "source", "created_at", "seiten", "erkannt", "stand", "positionen"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "status": {"enum": ["queued", "processing", "needs_review", "ok_auto", "ok_verified", "failed"]},
+          "source": {"enum": ["photo", "pdf", "ebon"]},
+          "created_at": {"$ref": "#/$defs/zeit"},
+          "purchased_at": {"$ref": "#/$defs/zeit_oder_null"},
+          "store": {"$ref": "#/$defs/text_oder_null"},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "total_cents": {"$ref": "#/$defs/cents_oder_null"},
+          "comment": {"$ref": "#/$defs/text_oder_null"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "warranty_until": {"$ref": "#/$defs/zeit_oder_null"},
+          "verified_at": {"$ref": "#/$defs/zeit_oder_null"},
+          "seiten": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["datei", "sha256"],
+              "additionalProperties": false,
+              "properties": {
+                "datei": {"anyOf": [{"type": "string", "pattern": "^bilder/\\d+/seite-\\d+\\.[a-z0-9]+$"}, {"type": "null"}], "description": "Pfad im ZIP; null, wenn das Bild fehlte"},
+                "sha256": {"type": "string", "pattern": "^[A-Za-z0-9]+$", "description": "SHA-256 des Originals (Duplikatprüfung beim Import)"},
+                "w": {"type": ["integer", "null"]},
+                "h": {"type": ["integer", "null"]},
+                "overlap_prev_lines": {"type": ["integer", "null"]}
+              }
+            }
+          },
+          "erkannt": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "required": ["engine", "engine_version", "created_at", "ergebnis"],
+                "additionalProperties": false,
+                "properties": {
+                  "engine": {"type": "string"},
+                  "engine_version": {"type": "string"},
+                  "created_at": {"$ref": "#/$defs/zeit"},
+                  "ergebnis": {"$ref": "result.schema.json"},
+                  "ocr": {"anyOf": [{"type": "null"}, {"$ref": "ocr.schema.json"}]}
+                }
+              }
+            ]
+          },
+          "stand": {
+            "description": "neuester korrigierter Stand (Verlauf); null: es gilt das Erkannte",
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "required": ["created_at", "bestaetigt", "ergebnis"],
+                "additionalProperties": false,
+                "properties": {
+                  "created_at": {"$ref": "#/$defs/zeit"},
+                  "bestaetigt": {"type": "boolean"},
+                  "ergebnis": {"$ref": "result.schema.json"}
+                }
+              }
+            ]
+          },
+          "positionen": {
+            "type": "array",
+            "description": "Positionen des aktuellen Stands, jede einzeln mit ihren Quellzeilen",
+            "items": {
+              "type": "object",
+              "required": ["position", "type", "name", "source_line_ids", "amount_cents"],
+              "additionalProperties": false,
+              "properties": {
+                "position": {"type": "integer", "minimum": 0},
+                "type": {"$ref": "common.schema.json#/$defs/item_type"},
+                "name": {"type": "string"},
+                "source_line_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                "qty": {"type": ["number", "null"]},
+                "unit": {"anyOf": [{"$ref": "common.schema.json#/$defs/unit"}, {"type": "null"}]},
+                "unit_price_cents": {"$ref": "#/$defs/cents_oder_null"},
+                "amount_cents": {"$ref": "common.schema.json#/$defs/cents"},
+                "tax_code": {"$ref": "#/$defs/text_oder_null"},
+                "category_id": {"$ref": "#/$defs/id_oder_null"},
+                "category_source": {"anyOf": [{"enum": ["gelernt", "nutzer", "standard", "bezug"]}, {"type": "null"}]},
+                "confidence": {"anyOf": [{"enum": ["sicher", "pruefen", "unsicher"]}, {"type": "null"}]},
+                "user_edited": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

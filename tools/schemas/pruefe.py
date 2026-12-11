@@ -4,6 +4,10 @@
     python3 tools/schemas/pruefe.py testbons/kuenstlich            # ocr.json, truth.json je Fall
     python3 tools/schemas/pruefe.py --ergebnisse ordner/ergebnisse # Engine-Ergebnisse
     python3 tools/schemas/pruefe.py --ki ki-generiert/erwartet.json # Manifest des KI-Sets
+    python3 tools/schemas/pruefe.py --export belege.json           # Export der App
+
+In einem Set-Ordner wird neben truth.json auch truth.entwurf.json geprüft
+(Entwurf aus bench draft oder dem Feedback-Export der App).
 
 Braucht das Paket jsonschema (pip install jsonschema).
 """
@@ -41,6 +45,7 @@ def main():
     ap.add_argument("set", nargs="?", help="Set-Ordner mit Fällen")
     ap.add_argument("--ergebnisse", help="Ordner mit Engine-Ergebnissen")
     ap.add_argument("--ki", help="Manifest des KI-Sets (ki-generiert/erwartet.json)")
+    ap.add_argument("--export", help="belege.json aus dem Export der App")
     a = ap.parse_args()
     reg, schemas = lade_registry()
     v_ocr = validator("ocr.schema.json", reg, schemas)
@@ -62,9 +67,11 @@ def main():
             d = os.path.join(a.set, fall)
             if not os.path.isdir(d):
                 continue
-            for name, v in (("ocr.json", v_ocr), ("truth.json", v_truth)):
+            for name, v in (("ocr.json", v_ocr), ("truth.json", v_truth), ("truth.entwurf.json", v_truth)):
                 if os.path.exists(os.path.join(d, name)):
                     pruefe(v, os.path.join(d, name))
+    if a.export:
+        pruefe(validator("export.schema.json", reg, schemas), a.export)
     if a.ki:
         pruefe(validator("ki-erwartet.schema.json", reg, schemas), a.ki)
     if a.ergebnisse:

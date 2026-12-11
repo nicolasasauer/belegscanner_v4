@@ -216,6 +216,57 @@ impl Truth {
     pub fn group_id(&self) -> &str {
         self.group.as_deref().unwrap_or(&self.receipt_id)
     }
+
+    /// Soll aus einem Ergebnis: Positionen einzeln, wie sie sind, mit der
+    /// Bildstelle ihrer Quellzeilen (Vereinigung der Boxen, Seite der
+    /// ersten Zeile), wenn die OCR dabei ist. Für `bench draft` (Entwurf aus
+    /// einer Engine) und den Feedback-Export der App (vom Nutzer
+    /// korrigierter Stand). Die Fall-ID kommt aus der OCR, sonst aus dem
+    /// Ergebnis.
+    pub fn aus_ergebnis(
+        r: &ReceiptResult,
+        ocr: Option<&crate::ocr::OcrDocument>,
+        note: Option<String>,
+    ) -> Truth {
+        let items = r
+            .items
+            .iter()
+            .map(|it| TruthItem {
+                item_type: it.item_type,
+                name: it.name.clone(),
+                qty: it.qty,
+                unit: it.unit,
+                unit_price_cents: it.unit_price_cents,
+                amount_cents: it.amount_cents,
+                tax_code: it.tax_code.clone(),
+                source: ocr.and_then(|o| {
+                    it.source_line_ids
+                        .iter()
+                        .filter_map(|id| o.bbox_of(id))
+                        .reduce(|(p, a), (_, b)| (p, a.union(&b)))
+                        .map(|(page, bbox)| SourceRegion { page, bbox })
+                }),
+            })
+            .collect();
+        Truth {
+            schema_version: TRUTH_SCHEMA_VERSION,
+            receipt_id: ocr.map_or_else(|| r.receipt_id.clone(), |o| o.receipt_id.clone()),
+            group: None,
+            holdout: false,
+            tags: vec![],
+            store: r.store.clone(),
+            date: r.date.clone(),
+            time: r.time.clone(),
+            currency: r.currency.clone(),
+            total_cents: r.total_cents.unwrap_or(0),
+            tax: r.tax.clone(),
+            payment: r.payment.clone(),
+            items,
+            zones: vec![],
+            printed_item_count: None,
+            note,
+        }
+    }
 }
 
 impl Zone {

@@ -3,12 +3,14 @@
 
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:belegscanner/app.dart';
 import 'package:belegscanner/daten/datenbank.dart';
 import 'package:belegscanner/erfassung/ablage.dart';
 import 'package:belegscanner/erfassung/erfassung.dart';
 import 'package:belegscanner/erfassung/quellen.dart';
+import 'package:belegscanner/export/austausch.dart';
 import 'package:belegscanner/kern/erkenner.dart';
 import 'package:belegscanner/queue/verarbeitung.dart';
 import 'package:belegscanner/queue/warteschlange.dart';
@@ -29,6 +31,17 @@ class _Quelle implements BildQuelle {
 class _Ablage implements OriginalAblage {
   @override
   Future<String> speichere(String pfad, {required String name, required String mime}) async => 'content://test/$name';
+}
+
+class _Austausch implements DateiAustausch {
+  final geteilt = <(String, Uint8List)>[];
+  Uint8List? zumImport;
+
+  @override
+  Future<void> teile(Uint8List inhalt, String name) async => geteilt.add((name, inhalt));
+
+  @override
+  Future<Uint8List?> waehleZip() async => zumImport;
 }
 
 class _Schlange implements Warteschlange {
@@ -61,6 +74,9 @@ class _Kern implements Erkenner {
     required String erkannt,
     required String bestaetigt,
   }) async => wissen;
+
+  @override
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis}) async => '{}';
 }
 
 /// Drift arbeitet mit echter Zeit; kurz warten und neu zeichnen.
@@ -91,6 +107,16 @@ Future<T> _bis<T>(WidgetTester tester, Future<T> arbeit) async {
   return ergebnis as T;
 }
 
+/// Wartet, bis [bedingung] gilt (Arbeit mit echter Zeit und Dateien).
+Future<void> _bisGilt(WidgetTester tester, bool Function() bedingung) async {
+  for (var i = 0; i < 400 && !bedingung(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump(const Duration(milliseconds: 10));
+  }
+  expect(bedingung(), isTrue, reason: 'Bedingung nicht erfüllt');
+  await tester.pumpAndSettle();
+}
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
@@ -103,6 +129,7 @@ void main() {
 
     final db = BelegDatenbank(NativeDatabase.memory());
     final schlange = _Schlange();
+    final austausch = _Austausch();
     late Directory tmp;
     late String bild;
     await tester.runAsync(() async {
@@ -126,6 +153,7 @@ void main() {
         ]),
         galerie: _Quelle(const []),
         erkenner: _Kern(),
+        austausch: austausch,
       ),
     );
     await _warte(tester);
@@ -197,6 +225,41 @@ void main() {
     await tester.tap(find.text('Ausgaben'));
     await _warte(tester);
     expect(find.byTooltip('Vorheriger Monat'), findsOneWidget);
+
+    // Export teilt ein ZIP; derselbe Export importiert legt nichts doppelt an.
+    await tester.tap(find.text('Belege'));
+    await _warte(tester);
+    await tester.tap(find.byTooltip('Mehr'));
+    await _warte(tester);
+    await tester.tap(find.text('Exportieren (ZIP)'));
+    await _bisGilt(tester, () => austausch.geteilt.isNotEmpty);
+    expect(austausch.geteilt.single.$1, startsWith('belege-'));
+    austausch.zumImport = austausch.geteilt.single.$2;
+    await tester.tap(find.byTooltip('Mehr'));
+    await _warte(tester);
+    await tester.tap(find.text('Importieren'));
+    await _bisGilt(tester, () => find.text('Keine neuen Belege · 1 war schon vorhanden').evaluate().isNotEmpty);
+    expect(find.text('Keine neuen Belege · 1 war schon vorhanden'), findsOneWidget);
+
+    // Erkennung melden: erst nach Rückfrage, dann wird der Fall geteilt.
+    await tester.tap(find.text('Frischmarkt'));
+    await _warte(tester);
+    await tester.tap(find.byTooltip('Mehr'));
+    await _warte(tester);
+    await tester.tap(find.text('Erkennung melden'));
+    await _warte(tester);
+    expect(find.text('Erkennung melden?'), findsOneWidget);
+    await tester.tap(find.text('Abbrechen'));
+    await _warte(tester);
+    expect(austausch.geteilt.length, 1);
+    await tester.tap(find.byTooltip('Mehr'));
+    await _warte(tester);
+    await tester.tap(find.text('Erkennung melden'));
+    await _warte(tester);
+    await tester.tap(find.text('Datei erstellen'));
+    await _bisGilt(tester, () => austausch.geteilt.length == 2);
+    expect(austausch.geteilt.length, 2);
+    expect(austausch.geteilt.last.$1, matches(RegExp(r'^app-\d{8}-\d+\.zip$')));
 
     await tester.pumpWidget(const SizedBox());
     await _bis(tester, db.close());

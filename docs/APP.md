@@ -166,6 +166,51 @@ Unten wechselt eine Navigationsleiste zwischen **Belege**, **Artikel** und
   werden die Kategorien angelegt, vorhandene Positionen eingeordnet und der
   Suchindex aufgebaut (`migration_test.dart` prüft das mit Daten aus v2).
 
+## Export, Import und Feedback (M4b)
+
+`lib/export/`; im Menü der Liste „Exportieren (ZIP)“ und „Importieren“, im
+Menü der Belegansicht „Erkennung melden“. Die App verschickt nie selbst
+etwas: Sie bietet Dateien nur über das Teilen-Menü von Android an
+(`share_plus`) und lässt Importdateien über die Dateiauswahl wählen
+(`file_picker`).
+
+**Export** `belege-JJJJ-MM-TT.zip`:
+
+| Datei | Inhalt |
+|---|---|
+| `belege.json` | nach [`schemas/export.schema.json`](../schemas/export.schema.json): alle nicht gelöschten Belege mit Kopfdaten, Seiten (SHA-256 des Originals), erkanntem Lauf (Ergebnis und OCR), korrigiertem Stand (mit „bestätigt“), Positionen des aktuellen Stands (jede einzeln mit Quellzeilen und Kategorie), dazu Kategorien, Regeln und das gelernte Wissen |
+| `belege.csv` | ein Beleg je Zeile (Datum, Markt, Summe, Status, Anzahl Positionen, Kommentar) |
+| `positionen.csv` | eine Position je Zeile (Beleg, Datum, Markt, Typ, Name, Menge, Einheit, Einzelpreis, Betrag, Steuer, Kategorie, Quellzeilen) |
+| `bilder/<id>/seite-N.*` | Arbeitskopien der Seiten |
+
+CSV: UTF-8 mit BOM, Semikolon, Beträge als Euro mit Komma (aus Cent ohne
+Gleitkomma gerechnet), mitgelieferte Kategorien mit ihrem Schlüssel. Die
+unveränderten Originale liegen ohnehin im offenen Ordner und sind nicht im
+ZIP.
+
+**Import:** Belege, deren Original (SHA-256) schon bekannt ist, werden
+übersprungen; zweimal importieren legt nichts doppelt an. Der erkannte Lauf
+wird als neuer Erkennungslauf gespeichert und der Stand als Eintrag im
+Verlauf. Positionen, Kategorien und Suchindex entstehen dabei wie bei einer
+Erkennung in der App. Kategorien werden über ihren Schlüssel zugeordnet,
+eigene über Name und Elternkategorie, Regeln kommen dazu. Gelerntes Wissen
+wird nur übernommen, wenn die App noch keines hat. Belege ohne Erkennung
+landen in der Warteschlange. Eine fremde Datei oder eine neuere
+Formatversion wird mit einer Meldung abgewiesen.
+
+**Feedback-Export „Erkennung melden“:** Nach einer Rückfrage, die erklärt,
+dass die Datei den echten Beleg enthält, entsteht `app-JJJJMMTT-<id>.zip`
+mit einem Fallordner im Format des Testsets
+([ERFASSUNG.md](ERFASSUNG.md)): `seite-N.*`, `ocr.json` (Fall-ID gesetzt),
+`erkannt.json` (Ergebnis der App) und `truth.entwurf.json`. Das Soll
+berechnet der Rust-Kern (`soll_aus_ergebnis`, dieselbe Umwandlung wie
+`bench draft`) aus dem aktuellen, korrigierten Stand, mit Bildstelle je
+Position. Im privaten Repo wird der Ordner geschwärzt und das Soll im
+truth-Editor geprüft. Danach ist er ein Golden-Fall.
+
+Die CI prüft `belege.json` und den Feedback-Fall aus `export_test.dart`
+gegen die Schemas (`SCHEMA_AUSGABE`, `tools/schemas/pruefe.py --export`).
+
 ## Befehle
 
 ```sh

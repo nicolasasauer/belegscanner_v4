@@ -499,4 +499,61 @@ class TexteEn extends Texte {
 
   @override
   String get katalogDiagramm => 'Price chart';
+
+  @override
+  String get aktionExport => 'Export (ZIP)';
+
+  @override
+  String get aktionImport => 'Import';
+
+  @override
+  String get exportLaeuft => 'Creating export …';
+
+  @override
+  String get exportFehler => 'Export failed.';
+
+  @override
+  String importNeu(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl receipts imported',
+      one: '1 receipt imported',
+      zero: 'No new receipts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importBekannt(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl already existed',
+      one: '1 already existed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importFehler => 'Import failed: not a valid export file.';
+
+  @override
+  String get aktionMelden => 'Report recognition';
+
+  @override
+  String get meldenTitel => 'Report recognition?';
+
+  @override
+  String get meldenText =>
+      'Creates a ZIP file with the image, text recognition and your current version of this receipt so it can become a test case. It contains the real receipt: only share it somewhere you trust, such as the private test receipts repo. The app never sends anything by itself.';
+
+  @override
+  String get meldenOk => 'Create file';
+
+  @override
+  String get aktionAbbrechen => 'Cancel';
+
+  @override
+  String get meldenNichtMoeglich => 'This receipt has not been recognized yet.';
 }

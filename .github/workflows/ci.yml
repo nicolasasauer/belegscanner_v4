@@ -178,6 +178,15 @@ jobs:
       - name: Rust-Brücke für den Test auf dem Rechner
         run: cargo build -p receipt-bridge --locked
       - run: flutter test
+        env:
+          # export_test.dart legt dort belege.json und einen Feedback-Fall ab.
+          SCHEMA_AUSGABE: ${{ runner.temp }}/schema-ausgabe
+      - name: Export und Feedback-Export gegen die Schemas
+        working-directory: .
+        run: |
+          python3 -m pip install --quiet jsonschema
+          d="$RUNNER_TEMP/schema-ausgabe"
+          python3 tools/schemas/pruefe.py "$d/feedback" --export "$d/export/belege.json" --ergebnisse "$d/ergebnisse"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:

@@ -122,7 +122,14 @@ class _DetailAnsichtState extends State<DetailAnsicht> {
 /// Belegansicht mit Datenbank: solange der Beleg noch gelesen wird, die
 /// Ansicht ohne Bearbeitung; danach die Korrektur am Bild.
 class DetailScreen extends StatefulWidget {
-  const DetailScreen({super.key, required this.db, required this.belegId, required this.erkenner, this.onFertig});
+  const DetailScreen({
+    super.key,
+    required this.db,
+    required this.belegId,
+    required this.erkenner,
+    this.onFertig,
+    this.onMelden,
+  });
 
   final BelegDatenbank db;
   final int belegId;
@@ -130,6 +137,9 @@ class DetailScreen extends StatefulWidget {
 
   /// Nach „Fertig“ (z. B. zum nächsten Beleg in „Braucht Blick“).
   final ValueChanged<int>? onFertig;
+
+  /// „Erkennung melden“ für diesen Beleg.
+  final ValueChanged<int>? onMelden;
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -173,6 +183,7 @@ class _DetailScreenState extends State<DetailScreen> {
               lage: geladen.$2,
               bilder: bilder,
               onFertig: widget.onFertig == null ? null : () => widget.onFertig!(widget.belegId),
+              onMelden: widget.onMelden == null ? null : () => widget.onMelden!(widget.belegId),
             );
           },
         );

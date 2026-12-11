@@ -141,5 +141,18 @@
   "leerAusgabenTitel": "No spending this month",
   "leerAusgabenText": "Receipts with a purchase date in this month appear here.",
   "katalogArtikel": "Item row",
-  "katalogDiagramm": "Price chart"
+  "katalogDiagramm": "Price chart",
+  "aktionExport": "Export (ZIP)",
+  "aktionImport": "Import",
+  "exportLaeuft": "Creating export …",
+  "exportFehler": "Export failed.",
+  "importNeu": "{anzahl, plural, =0{No new receipts} =1{1 receipt imported} other{{anzahl} receipts imported}}",
+  "importBekannt": "{anzahl, plural, =1{1 already existed} other{{anzahl} already existed}}",
+  "importFehler": "Import failed: not a valid export file.",
+  "aktionMelden": "Report recognition",
+  "meldenTitel": "Report recognition?",
+  "meldenText": "Creates a ZIP file with the image, text recognition and your current version of this receipt so it can become a test case. It contains the real receipt: only share it somewhere you trust, such as the private test receipts repo. The app never sends anything by itself.",
+  "meldenOk": "Create file",
+  "aktionAbbrechen": "Cancel",
+  "meldenNichtMoeglich": "This receipt has not been recognized yet."
 }

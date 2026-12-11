@@ -10,6 +10,10 @@ import 'design/theme.dart';
 import 'design/tokens.dart';
 import 'erfassung/erfassung.dart';
 import 'erfassung/quellen.dart';
+import 'export/austausch.dart';
+import 'export/export.dart';
+import 'export/feedback.dart';
+import 'export/import.dart';
 import 'kern/erkenner.dart';
 import 'l10n/generiert/texte.dart';
 import 'screens/artikel_screen.dart';
@@ -72,7 +76,11 @@ class BelegApp extends StatefulWidget {
     required this.galerie,
     this.erkenner = const RustErkenner(),
     this.teilen,
+    this.austausch = const SystemAustausch(),
   });
+
+  /// Teilen (Export, Feedback) und Datei wählen (Import).
+  final DateiAustausch austausch;
 
   /// Rust-Kern für Neuprüfung und Lernen in der Korrektur.
   final Erkenner erkenner;
@@ -139,8 +147,58 @@ class _BelegAppState extends State<BelegApp> {
   }
 
   Route<void> _belegSeite(int id) => MaterialPageRoute<void>(
-    builder: (_) => DetailScreen(db: widget.db, belegId: id, erkenner: widget.erkenner, onFertig: _naechster),
+    builder: (_) =>
+        DetailScreen(db: widget.db, belegId: id, erkenner: widget.erkenner, onFertig: _naechster, onMelden: _melden),
   );
+
+  Future<void> _exportiere() async {
+    _melde((t) => t.exportLaeuft);
+    try {
+      final jetzt = DateTime.now();
+      final zip = await ExportDienst(db: widget.db).erstelle(jetzt: jetzt);
+      await widget.austausch.teile(zip, exportDateiname(jetzt));
+    } catch (_) {
+      _melde((t) => t.exportFehler);
+    }
+  }
+
+  Future<void> _importiere() async {
+    final zip = await widget.austausch.waehleZip();
+    if (zip == null) return;
+    try {
+      final b = await ImportDienst(db: widget.db, arbeitsOrdner: widget.erfassung.arbeitsOrdner).importiere(zip);
+      _melde((t) => [t.importNeu(b.neu), if (b.bekannt > 0) t.importBekannt(b.bekannt)].join(' · '));
+      // Importierte Belege ohne Erkennung stehen in der Warteschlange.
+      if (b.neu > 0) await widget.erfassung.warteschlange.anstossen();
+    } on ImportFehler {
+      _melde((t) => t.importFehler);
+    }
+  }
+
+  /// „Erkennung melden“: nach Rückfrage den Fallordner als ZIP teilen.
+  Future<void> _melden(int belegId) async {
+    final ctx = _nav.currentContext;
+    if (ctx == null) return;
+    final t = Texte.of(ctx);
+    final ok = await showDialog<bool>(
+      context: ctx,
+      builder: (context) => AlertDialog(
+        title: Text(t.meldenTitel),
+        content: Text(t.meldenText),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(t.aktionAbbrechen)),
+          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.meldenOk)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final fall = await FeedbackDienst(db: widget.db, erkenner: widget.erkenner).erstelle(belegId);
+    if (fall == null) {
+      _melde((t) => t.meldenNichtMoeglich);
+      return;
+    }
+    await widget.austausch.teile(fall.$2, fall.$1);
+  }
 
   /// Nach „Fertig“: nächster Beleg in „Braucht Blick“, sonst zurück zur Liste.
   Future<void> _naechster(int fertig) async {
@@ -175,6 +233,8 @@ class _BelegAppState extends State<BelegApp> {
             onGalerie: () => _hole(widget.galerie),
             onBeleg: (id) => _nav.currentState!.push(_belegSeite(id)),
             onKatalog: () => _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const KatalogScreen())),
+            onExport: _exportiere,
+            onImport: _importiere,
             navigation: nav,
           ),
           (nav) => ArtikelScreen(

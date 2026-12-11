@@ -24,6 +24,10 @@ abstract interface class Erkenner {
 
   /// Lernt aus einem bestätigten Beleg; liefert das neue Wissen.
   Future<String> lerne(String wissen, {required String markt, required String erkannt, required String bestaetigt});
+
+  /// Soll (`schemas/truth.schema.json`) aus einem Ergebnis, mit Bildstellen,
+  /// wenn [ocr] dabei ist (Feedback-Export).
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis});
 }
 
 /// Erkennung über den Rust-Kern.
@@ -56,4 +60,8 @@ class RustErkenner implements Erkenner {
   @override
   Future<String> lerne(String wissen, {required String markt, required String erkannt, required String bestaetigt}) =>
       rust.lerne(wissenJson: wissen, markt: markt, erkanntJson: erkannt, bestaetigtJson: bestaetigt);
+
+  @override
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis}) =>
+      rust.sollAusErgebnis(resultJson: ergebnisJson, ocrJson: ocr, hinweis: hinweis);
 }

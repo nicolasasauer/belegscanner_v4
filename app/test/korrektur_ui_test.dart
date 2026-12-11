@@ -37,6 +37,9 @@ class _Kern implements Erkenner {
     required String erkannt,
     required String bestaetigt,
   }) async => wissen;
+
+  @override
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis}) async => '{}';
 }
 
 class _Speicher implements KorrekturSpeicher {

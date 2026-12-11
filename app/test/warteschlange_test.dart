@@ -70,6 +70,9 @@ class _Kern implements Erkenner {
     required String erkannt,
     required String bestaetigt,
   }) async => wissen;
+
+  @override
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis}) async => '{}';
 }
 
 void main() {
@@ -277,4 +280,7 @@ class _KernMitDebug implements Erkenner {
     required String erkannt,
     required String bestaetigt,
   }) async => wissen;
+
+  @override
+  Future<String> sollAusErgebnis(String ergebnisJson, {String? ocr, String? hinweis}) async => '{}';
 }

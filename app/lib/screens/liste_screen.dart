@@ -45,6 +45,8 @@ class ListeAnsicht extends StatelessWidget {
     this.suche,
     this.onSuche,
     this.navigation,
+    this.onExport,
+    this.onImport,
   });
 
   /// `null`: lädt noch (Platzhalter-Karten).
@@ -68,6 +70,8 @@ class ListeAnsicht extends StatelessWidget {
 
   /// Hauptnavigation unten (in der App), in Tests meist ohne.
   final Widget? navigation;
+  final VoidCallback? onExport;
+  final VoidCallback? onImport;
 
   AppBar _kopf(Texte t) {
     final q = suche;
@@ -77,10 +81,14 @@ class ListeAnsicht extends StatelessWidget {
         actions: [
           IconButton(onPressed: () => onSuche?.call(''), tooltip: t.aktionSuchen, icon: const Icon(Icons.search)),
           IconButton(onPressed: onGalerie, tooltip: t.aktionGalerie, icon: const Icon(Icons.photo_library_outlined)),
-          PopupMenuButton<int>(
+          PopupMenuButton<VoidCallback?>(
             tooltip: t.aktionMehr,
-            onSelected: (_) => onKatalog?.call(),
-            itemBuilder: (context) => [PopupMenuItem(value: 0, child: Text(t.aktionKatalog))],
+            onSelected: (aktion) => aktion?.call(),
+            itemBuilder: (context) => [
+              PopupMenuItem(value: onExport, enabled: onExport != null, child: Text(t.aktionExport)),
+              PopupMenuItem(value: onImport, enabled: onImport != null, child: Text(t.aktionImport)),
+              PopupMenuItem(value: onKatalog, child: Text(t.aktionKatalog)),
+            ],
           ),
         ],
       );
@@ -196,6 +204,8 @@ class ListeScreen extends StatefulWidget {
     this.onBeleg,
     this.onKatalog,
     this.navigation,
+    this.onExport,
+    this.onImport,
   });
 
   final BelegDatenbank db;
@@ -204,6 +214,8 @@ class ListeScreen extends StatefulWidget {
   final ValueChanged<int>? onBeleg;
   final VoidCallback? onKatalog;
   final Widget? navigation;
+  final VoidCallback? onExport;
+  final VoidCallback? onImport;
 
   @override
   State<ListeScreen> createState() => _ListeScreenState();
@@ -237,6 +249,8 @@ class _ListeScreenState extends State<ListeScreen> {
         suche: _suche,
         onSuche: _sucheAendern,
         navigation: widget.navigation,
+        onExport: widget.onExport,
+        onImport: widget.onImport,
       ),
     );
   }
