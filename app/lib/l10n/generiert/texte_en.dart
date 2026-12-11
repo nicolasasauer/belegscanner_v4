@@ -254,4 +254,84 @@ class TexteEn extends Texte {
 
   @override
   String get katalogFehler => 'Error state';
+
+  @override
+  String get korrekturName => 'Name';
+
+  @override
+  String get korrekturMenge => 'Quantity';
+
+  @override
+  String get korrekturEinzelpreis => 'Unit price';
+
+  @override
+  String get korrekturBetrag => 'Amount';
+
+  @override
+  String get korrekturTyp => 'Type';
+
+  @override
+  String get mengeWeniger => 'Decrease quantity';
+
+  @override
+  String get mengeMehr => 'Increase quantity';
+
+  @override
+  String get aktionTeilen => 'Split';
+
+  @override
+  String get aktionZusammenfuehren => 'Merge';
+
+  @override
+  String get aktionKeinArtikel => 'Not an item';
+
+  @override
+  String get aktionVorzeichen => 'Sign';
+
+  @override
+  String get aktionFertig => 'Done';
+
+  @override
+  String get aktionRueckgaengig => 'Undo';
+
+  @override
+  String get aktionWiederholen => 'Redo';
+
+  @override
+  String get aktionSchliessen => 'Close';
+
+  @override
+  String get aktionEinzeln => 'Show individually';
+
+  @override
+  String get aktionZusammenfassen => 'Group equal items';
+
+  @override
+  String get aktionAuswahlBeenden => 'End selection';
+
+  @override
+  String get keinArtikelEntfernt => 'Removed as “not an item”';
+
+  @override
+  String get fehltZeile => 'Amount without item';
+
+  @override
+  String get fehltUebernehmen => 'Add as item';
+
+  @override
+  String auswahlAnzahl(int anzahl) {
+    return '$anzahl selected';
+  }
+
+  @override
+  String get alleGeprueft => 'All receipts are checked';
+
+  @override
+  String get betragUngueltig => 'Amount not readable';
+
+  @override
+  String get bildZeileGewaehlt => 'Selected line in the image';
+
+  @override
+  String get katalogEditor => 'Edit row';
 }

@@ -38,6 +38,20 @@ void main() {
     });
   }
 
+  test('Daten überstehen die Migration v1 → v2', () async {
+    final schema = await verifier.schemaAt(1);
+    schema.rawDatabase.execute(
+      'INSERT INTO receipt (created_at, updated_at, status, source, currency) '
+      "VALUES ('2026-12-01T10:00:00', '2026-12-01T10:00:00', 'needs_review', 'photo', 'EUR')",
+    );
+    final db = BelegDatenbank(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 2);
+    final belege = await db.select(db.receipts).get();
+    expect(belege.single.status.dbWert, 'needs_review');
+    expect(await db.select(db.histories).get(), isEmpty);
+  });
+
   test('Gegenprobe: ein abweichendes Schema fällt auf', () async {
     final schema = await verifier.schemaAt(GeneratedHelper.versions.last);
     final db = BelegDatenbank(schema.newConnection());

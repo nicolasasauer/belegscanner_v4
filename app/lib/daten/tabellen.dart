@@ -2,8 +2,8 @@
 // Promille. Aufzählungen werden mit den Werten aus dem Konzept gespeichert
 // (z. B. `needs_review`), nicht mit Dart-Namen.
 //
-// Bewusst noch nicht enthalten (eigene Migrationen in späteren
-// Meilensteinen): `rule`, `history`, `receipt_fts` (M4).
+// Version 2 (M3): `history`. Noch nicht enthalten (eigene Migrationen in
+// späteren Meilensteinen): `rule`, `receipt_fts` (M4).
 
 import 'package:drift/drift.dart';
 
@@ -244,4 +244,23 @@ class Corrections extends Table {
   TextColumn get afterJson => text().nullable()();
   TextColumn get lineIds => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
+}
+
+/// `history`: gespeicherte Stände eines Belegs nach Korrekturen (Verlauf).
+/// Der neueste Stand gilt; fehlt einer, gilt das Ergebnis des aktiven
+/// Erkennungslaufs. So bleibt `extraction` unverändert.
+@DataClassName('HistoryZeile')
+class Histories extends Table {
+  @override
+  String get tableName => 'history';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get receiptId => integer().references(Receipts, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Ergebnis nach der Korrektur (`schemas/result.schema.json`).
+  TextColumn get resultJson => text()();
+
+  /// Vom Nutzer als fertig bestätigt.
+  BoolColumn get verified => boolean().withDefault(const Constant(false))();
 }

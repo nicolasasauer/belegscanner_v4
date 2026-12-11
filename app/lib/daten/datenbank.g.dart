@@ -6065,6 +6065,369 @@ class CorrectionsCompanion extends UpdateCompanion<CorrectionZeile> {
   }
 }
 
+class $HistoriesTable extends Histories
+    with TableInfo<$HistoriesTable, HistoryZeile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HistoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _receiptIdMeta = const VerificationMeta(
+    'receiptId',
+  );
+  @override
+  late final GeneratedColumn<int> receiptId = GeneratedColumn<int>(
+    'receipt_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES receipt (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultJsonMeta = const VerificationMeta(
+    'resultJson',
+  );
+  @override
+  late final GeneratedColumn<String> resultJson = GeneratedColumn<String>(
+    'result_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _verifiedMeta = const VerificationMeta(
+    'verified',
+  );
+  @override
+  late final GeneratedColumn<bool> verified = GeneratedColumn<bool>(
+    'verified',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("verified" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    receiptId,
+    createdAt,
+    resultJson,
+    verified,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'history';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HistoryZeile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('receipt_id')) {
+      context.handle(
+        _receiptIdMeta,
+        receiptId.isAcceptableOrUnknown(data['receipt_id']!, _receiptIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_receiptIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('result_json')) {
+      context.handle(
+        _resultJsonMeta,
+        resultJson.isAcceptableOrUnknown(data['result_json']!, _resultJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resultJsonMeta);
+    }
+    if (data.containsKey('verified')) {
+      context.handle(
+        _verifiedMeta,
+        verified.isAcceptableOrUnknown(data['verified']!, _verifiedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HistoryZeile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HistoryZeile(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      receiptId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}receipt_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      resultJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}result_json'],
+      )!,
+      verified: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}verified'],
+      )!,
+    );
+  }
+
+  @override
+  $HistoriesTable createAlias(String alias) {
+    return $HistoriesTable(attachedDatabase, alias);
+  }
+}
+
+class HistoryZeile extends DataClass implements Insertable<HistoryZeile> {
+  final int id;
+  final int receiptId;
+  final DateTime createdAt;
+
+  /// Ergebnis nach der Korrektur (`schemas/result.schema.json`).
+  final String resultJson;
+
+  /// Vom Nutzer als fertig bestätigt.
+  final bool verified;
+  const HistoryZeile({
+    required this.id,
+    required this.receiptId,
+    required this.createdAt,
+    required this.resultJson,
+    required this.verified,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['receipt_id'] = Variable<int>(receiptId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['result_json'] = Variable<String>(resultJson);
+    map['verified'] = Variable<bool>(verified);
+    return map;
+  }
+
+  HistoriesCompanion toCompanion(bool nullToAbsent) {
+    return HistoriesCompanion(
+      id: Value(id),
+      receiptId: Value(receiptId),
+      createdAt: Value(createdAt),
+      resultJson: Value(resultJson),
+      verified: Value(verified),
+    );
+  }
+
+  factory HistoryZeile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HistoryZeile(
+      id: serializer.fromJson<int>(json['id']),
+      receiptId: serializer.fromJson<int>(json['receiptId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      resultJson: serializer.fromJson<String>(json['resultJson']),
+      verified: serializer.fromJson<bool>(json['verified']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'receiptId': serializer.toJson<int>(receiptId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'resultJson': serializer.toJson<String>(resultJson),
+      'verified': serializer.toJson<bool>(verified),
+    };
+  }
+
+  HistoryZeile copyWith({
+    int? id,
+    int? receiptId,
+    DateTime? createdAt,
+    String? resultJson,
+    bool? verified,
+  }) => HistoryZeile(
+    id: id ?? this.id,
+    receiptId: receiptId ?? this.receiptId,
+    createdAt: createdAt ?? this.createdAt,
+    resultJson: resultJson ?? this.resultJson,
+    verified: verified ?? this.verified,
+  );
+  HistoryZeile copyWithCompanion(HistoriesCompanion data) {
+    return HistoryZeile(
+      id: data.id.present ? data.id.value : this.id,
+      receiptId: data.receiptId.present ? data.receiptId.value : this.receiptId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      resultJson: data.resultJson.present
+          ? data.resultJson.value
+          : this.resultJson,
+      verified: data.verified.present ? data.verified.value : this.verified,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HistoryZeile(')
+          ..write('id: $id, ')
+          ..write('receiptId: $receiptId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resultJson: $resultJson, ')
+          ..write('verified: $verified')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, receiptId, createdAt, resultJson, verified);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HistoryZeile &&
+          other.id == this.id &&
+          other.receiptId == this.receiptId &&
+          other.createdAt == this.createdAt &&
+          other.resultJson == this.resultJson &&
+          other.verified == this.verified);
+}
+
+class HistoriesCompanion extends UpdateCompanion<HistoryZeile> {
+  final Value<int> id;
+  final Value<int> receiptId;
+  final Value<DateTime> createdAt;
+  final Value<String> resultJson;
+  final Value<bool> verified;
+  const HistoriesCompanion({
+    this.id = const Value.absent(),
+    this.receiptId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.resultJson = const Value.absent(),
+    this.verified = const Value.absent(),
+  });
+  HistoriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int receiptId,
+    required DateTime createdAt,
+    required String resultJson,
+    this.verified = const Value.absent(),
+  }) : receiptId = Value(receiptId),
+       createdAt = Value(createdAt),
+       resultJson = Value(resultJson);
+  static Insertable<HistoryZeile> custom({
+    Expression<int>? id,
+    Expression<int>? receiptId,
+    Expression<DateTime>? createdAt,
+    Expression<String>? resultJson,
+    Expression<bool>? verified,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (receiptId != null) 'receipt_id': receiptId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (resultJson != null) 'result_json': resultJson,
+      if (verified != null) 'verified': verified,
+    });
+  }
+
+  HistoriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? receiptId,
+    Value<DateTime>? createdAt,
+    Value<String>? resultJson,
+    Value<bool>? verified,
+  }) {
+    return HistoriesCompanion(
+      id: id ?? this.id,
+      receiptId: receiptId ?? this.receiptId,
+      createdAt: createdAt ?? this.createdAt,
+      resultJson: resultJson ?? this.resultJson,
+      verified: verified ?? this.verified,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (receiptId.present) {
+      map['receipt_id'] = Variable<int>(receiptId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (resultJson.present) {
+      map['result_json'] = Variable<String>(resultJson.value);
+    }
+    if (verified.present) {
+      map['verified'] = Variable<bool>(verified.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HistoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('receiptId: $receiptId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resultJson: $resultJson, ')
+          ..write('verified: $verified')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BelegDatenbank extends GeneratedDatabase {
   _$BelegDatenbank(QueryExecutor e) : super(e);
   $BelegDatenbankManager get managers => $BelegDatenbankManager(this);
@@ -6094,6 +6457,7 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
   late final $StoreProfilesTable storeProfiles = $StoreProfilesTable(this);
   late final $ItemDictionaryTable itemDictionary = $ItemDictionaryTable(this);
   late final $CorrectionsTable corrections = $CorrectionsTable(this);
+  late final $HistoriesTable histories = $HistoriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6113,6 +6477,7 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
     storeProfiles,
     itemDictionary,
     corrections,
+    histories,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6157,6 +6522,13 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('correction', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'receipt',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('history', kind: UpdateKind.delete)],
     ),
   ]);
   @override
@@ -6789,6 +7161,24 @@ final class $$ReceiptsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$HistoriesTable, List<HistoryZeile>>
+  _historiesRefsTable(_$BelegDatenbank db) => MultiTypedResultKey.fromTable(
+    db.histories,
+    aliasName: 'receipt__id__history__receipt_id',
+  );
+
+  $$HistoriesTableProcessedTableManager get historiesRefs {
+    final manager = $$HistoriesTableTableManager(
+      $_db,
+      $_db.histories,
+    ).filter((f) => f.receiptId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_historiesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ReceiptsTableFilterComposer
@@ -7036,6 +7426,31 @@ class $$ReceiptsTableFilterComposer
           }) => $$CorrectionsTableFilterComposer(
             $db: $db,
             $table: $db.corrections,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> historiesRefs(
+    Expression<bool> Function($$HistoriesTableFilterComposer f) f,
+  ) {
+    final $$HistoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.histories,
+      getReferencedColumn: (t) => t.receiptId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HistoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.histories,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7401,6 +7816,31 @@ class $$ReceiptsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> historiesRefs<T extends Object>(
+    Expression<T> Function($$HistoriesTableAnnotationComposer a) f,
+  ) {
+    final $$HistoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.histories,
+      getReferencedColumn: (t) => t.receiptId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HistoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.histories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ReceiptsTableTableManager
@@ -7423,6 +7863,7 @@ class $$ReceiptsTableTableManager
             bool itemsRefs,
             bool taxLinesRefs,
             bool correctionsRefs,
+            bool historiesRefs,
           })
         > {
   $$ReceiptsTableTableManager(_$BelegDatenbank db, $ReceiptsTable table)
@@ -7540,6 +7981,7 @@ class $$ReceiptsTableTableManager
                 itemsRefs = false,
                 taxLinesRefs = false,
                 correctionsRefs = false,
+                historiesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -7549,6 +7991,7 @@ class $$ReceiptsTableTableManager
                     if (itemsRefs) db.items,
                     if (taxLinesRefs) db.taxLines,
                     if (correctionsRefs) db.corrections,
+                    if (historiesRefs) db.histories,
                   ],
                   addJoins:
                       <
@@ -7682,6 +8125,26 @@ class $$ReceiptsTableTableManager
                           referencedColumn: 'receipt_id',
                           typedResults: items,
                         ),
+                      if (historiesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ReceiptZeile,
+                          $ReceiptsTable,
+                          HistoryZeile,
+                          $HistoriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ReceiptsTableReferences
+                              ._historiesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ReceiptsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).historiesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'receipt_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -7709,6 +8172,7 @@ typedef $$ReceiptsTableProcessedTableManager =
         bool itemsRefs,
         bool taxLinesRefs,
         bool correctionsRefs,
+        bool historiesRefs,
       })
     >;
 typedef $$ExtractionsTableCreateCompanionBuilder =
@@ -11518,6 +11982,315 @@ typedef $$CorrectionsTableProcessedTableManager =
       CorrectionZeile,
       PrefetchHooks Function({bool receiptId})
     >;
+typedef $$HistoriesTableCreateCompanionBuilder = HistoriesCompanion Function({
+  Value<int> id,
+  required int receiptId,
+  required DateTime createdAt,
+  required String resultJson,
+  Value<bool> verified,
+});
+typedef $$HistoriesTableUpdateCompanionBuilder = HistoriesCompanion Function({
+  Value<int> id,
+  Value<int> receiptId,
+  Value<DateTime> createdAt,
+  Value<String> resultJson,
+  Value<bool> verified,
+});
+
+final class $$HistoriesTableReferences
+    extends BaseReferences<_$BelegDatenbank, $HistoriesTable, HistoryZeile> {
+  $$HistoriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ReceiptsTable _receiptIdTable(_$BelegDatenbank db) =>
+      db.receipts.createAlias('history__receipt_id__receipt__id');
+
+  $$ReceiptsTableProcessedTableManager get receiptId {
+    final $_column = $_itemColumn<int>('receipt_id')!;
+
+    final manager = $$ReceiptsTableTableManager(
+      $_db,
+      $_db.receipts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_receiptIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HistoriesTableFilterComposer
+    extends Composer<_$BelegDatenbank, $HistoriesTable> {
+  $$HistoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get verified => $composableBuilder(
+    column: $table.verified,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ReceiptsTableFilterComposer get receiptId {
+    final $$ReceiptsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receiptId,
+      referencedTable: $db.receipts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceiptsTableFilterComposer(
+            $db: $db,
+            $table: $db.receipts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HistoriesTableOrderingComposer
+    extends Composer<_$BelegDatenbank, $HistoriesTable> {
+  $$HistoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get verified => $composableBuilder(
+    column: $table.verified,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ReceiptsTableOrderingComposer get receiptId {
+    final $$ReceiptsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receiptId,
+      referencedTable: $db.receipts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceiptsTableOrderingComposer(
+            $db: $db,
+            $table: $db.receipts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HistoriesTableAnnotationComposer
+    extends Composer<_$BelegDatenbank, $HistoriesTable> {
+  $$HistoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get verified =>
+      $composableBuilder(column: $table.verified, builder: (column) => column);
+
+  $$ReceiptsTableAnnotationComposer get receiptId {
+    final $$ReceiptsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receiptId,
+      referencedTable: $db.receipts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceiptsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.receipts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HistoriesTableTableManager
+    extends
+        RootTableManager<
+          _$BelegDatenbank,
+          $HistoriesTable,
+          HistoryZeile,
+          $$HistoriesTableFilterComposer,
+          $$HistoriesTableOrderingComposer,
+          $$HistoriesTableAnnotationComposer,
+          $$HistoriesTableCreateCompanionBuilder,
+          $$HistoriesTableUpdateCompanionBuilder,
+          (HistoryZeile, $$HistoriesTableReferences),
+          HistoryZeile,
+          PrefetchHooks Function({bool receiptId})
+        > {
+  $$HistoriesTableTableManager(_$BelegDatenbank db, $HistoriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HistoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HistoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HistoriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> receiptId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<String> resultJson = const Value.absent(),
+                Value<bool> verified = const Value.absent(),
+              }) => HistoriesCompanion(
+                id: id,
+                receiptId: receiptId,
+                createdAt: createdAt,
+                resultJson: resultJson,
+                verified: verified,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int receiptId,
+                required DateTime createdAt,
+                required String resultJson,
+                Value<bool> verified = const Value.absent(),
+              }) => HistoriesCompanion.insert(
+                id: id,
+                receiptId: receiptId,
+                createdAt: createdAt,
+                resultJson: resultJson,
+                verified: verified,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HistoriesTable, HistoryZeile>(table),
+                  $$HistoriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({receiptId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (receiptId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.receiptId,
+                        referencedTable: $$HistoriesTableReferences
+                            ._receiptIdTable(db),
+                        referencedColumn: $$HistoriesTableReferences
+                            ._receiptIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HistoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BelegDatenbank,
+      $HistoriesTable,
+      HistoryZeile,
+      $$HistoriesTableFilterComposer,
+      $$HistoriesTableOrderingComposer,
+      $$HistoriesTableAnnotationComposer,
+      $$HistoriesTableCreateCompanionBuilder,
+      $$HistoriesTableUpdateCompanionBuilder,
+      (HistoryZeile, $$HistoriesTableReferences),
+      HistoryZeile,
+      PrefetchHooks Function({bool receiptId})
+    >;
 
 class $BelegDatenbankManager {
   final _$BelegDatenbank _db;
@@ -11542,4 +12315,6 @@ class $BelegDatenbankManager {
       $$ItemDictionaryTableTableManager(_db, _db.itemDictionary);
   $$CorrectionsTableTableManager get corrections =>
       $$CorrectionsTableTableManager(_db, _db.corrections);
+  $$HistoriesTableTableManager get histories =>
+      $$HistoriesTableTableManager(_db, _db.histories);
 }

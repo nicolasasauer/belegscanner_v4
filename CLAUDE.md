@@ -7,16 +7,16 @@ Code-Kommentaren, Doku, Commits und PRs: **Deutsch**.
 Neuer Belegscanner mit Fokus auf **genaue Positionen** (Konzept:
 `docs/KONZEPT.md`, Abschnitt 12 „Entscheidungen des Besitzers“ hat Vorrang).
 Flutter-App mit **Rust-Kern** `receipt-core` für Positions-Pipeline,
-Prüfregeln und Messlatte. Stand: **M2 – Positions-Pipeline** (Engine
-`pipeline`, `docs/PIPELINE.md`; App liest mit ML-Kit-OCR und ruft sie auf).
-M0 (bench) und M1 (App-Gerüst, `docs/APP.md`) sind fertig.
+Prüfregeln und Messlatte. Stand: **M3 – Korrektur-UI und Lernen**
+(Korrektur am Bild, Wörterbuch, Händler-Vorlage; `docs/APP.md`,
+`docs/PIPELINE.md`). M0 (bench), M1 (App-Gerüst) und M2 (Pipeline) sind fertig.
 
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
 | `crates/receipt-core/` | Kern: OCR-Typen, Ergebnis/Soll, Prüfregeln (3.8), Engine-Schnittstelle, Engines (`baseline-akt`, `pipeline` in `src/pipeline/`), Lernen (`src/lernen.rs`: Wörterbuch, Vorlage) |
 | `crates/receipt-bridge/` | schmale Brücke App ↔ Kern (flutter_rust_bridge): OCR-JSON rein, Ergebnis-JSON raus |
-| `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern` |
+| `app/` | Flutter-App (Android): `lib/design` Tokens/Theme, `lib/komponenten` Katalog, `lib/daten` Drift, `lib/erfassung`, `lib/queue`, `lib/kern`, `lib/korrektur` (Bearbeitung, Speicher) |
 | `crates/bench/` | Befehlszeilenwerkzeug `bench` (Messlatte), Selbsttest in `tests/messlatte.rs` |
 | `schemas/` | JSON-Schemas: `ocr`, `truth`, `result` (+ `common`) |
 | `testbons/kuenstlich/` | **einziger** Ort für Bonbilder, `ocr.json`, `truth.json` (nur künstlich, vom Generator) |

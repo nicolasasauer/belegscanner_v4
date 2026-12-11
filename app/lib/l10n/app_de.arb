@@ -1,37 +1,61 @@
 {
   "@@locale": "de",
   "appTitel": "Belegscanner",
-  "@appTitel": {"description": "Name der App"},
-
+  "@appTitel": {
+    "description": "Name der App"
+  },
   "listeTitel": "Belege",
   "filterAlle": "Alle",
   "filterBrauchtBlick": "Braucht Blick ({anzahl})",
-  "@filterBrauchtBlick": {"placeholders": {"anzahl": {"type": "int"}}},
+  "@filterBrauchtBlick": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "filterDiesenMonat": "Diesen Monat",
   "filterLabel": "Filter",
-
   "aktionScannen": "Scannen",
   "aktionGalerie": "Aus Galerie",
   "aktionKatalog": "Komponenten",
   "aktionMehr": "Mehr",
   "aktionZurueck": "Zurück",
-
   "statusQueued": "Wartet",
   "statusProcessing": "Wird gelesen",
   "statusNeedsReview": "Braucht Blick",
   "statusOkAuto": "Fertig",
   "statusOkVerified": "Geprüft",
   "statusFailed": "Fehler",
-
   "marktUnbekannt": "Markt unbekannt",
   "datumUnbekannt": "Datum unbekannt",
   "betragUnbekannt": "–",
   "seitenAnzahl": "{anzahl, plural, =1{1 Seite} other{{anzahl} Seiten}}",
-  "@seitenAnzahl": {"placeholders": {"anzahl": {"type": "int"}}},
+  "@seitenAnzahl": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "belegKarteSemantik": "{markt}, {datum}, {betrag}, {status}",
-  "@belegKarteSemantik": {"placeholders": {"markt": {"type": "String"}, "datum": {"type": "String"}, "betrag": {"type": "String"}, "status": {"type": "String"}}},
+  "@belegKarteSemantik": {
+    "placeholders": {
+      "markt": {
+        "type": "String"
+      },
+      "datum": {
+        "type": "String"
+      },
+      "betrag": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "wirdGeladen": "Wird geladen",
-
   "leerListeTitel": "Noch keine Belege",
   "leerListeText": "Scanne deinen ersten Kassenbon oder wähle Fotos aus der Galerie.",
   "leerFilterTitel": "Nichts zu prüfen",
@@ -39,26 +63,60 @@
   "fehlerTitel": "Etwas ist schiefgelaufen",
   "fehlerText": "Die Daten konnten nicht geladen werden.",
   "fehlerErneut": "Erneut versuchen",
-
   "detailTitel": "Beleg",
   "abgleichBon": "Bon {betrag}",
-  "@abgleichBon": {"placeholders": {"betrag": {"type": "String"}}},
+  "@abgleichBon": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
   "abgleichPositionen": "Positionen {betrag}",
-  "@abgleichPositionen": {"placeholders": {"betrag": {"type": "String"}}},
+  "@abgleichPositionen": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
   "abgleichDifferenz": "Differenz {betrag}",
-  "@abgleichDifferenz": {"placeholders": {"betrag": {"type": "String"}}},
+  "@abgleichDifferenz": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
   "abgleichOhneSumme": "Summe nicht gelesen",
   "abgleichStimmt": "Summe stimmt",
   "abgleichNaechstesProblem": "Nächstes Problem",
   "positionenLeerTitel": "Noch keine Positionen",
   "positionenLeerText": "Auf diesem Bild wurden keine Positionen gefunden.",
   "positionMenge": "{menge} ×",
-  "@positionMenge": {"placeholders": {"menge": {"type": "String"}}},
+  "@positionMenge": {
+    "placeholders": {
+      "menge": {
+        "type": "String"
+      }
+    }
+  },
   "positionEinzelpreis": "je {betrag}",
-  "@positionEinzelpreis": {"placeholders": {"betrag": {"type": "String"}}},
+  "@positionEinzelpreis": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
   "positionStellen": "{anzahl, plural, =1{1 Stelle im Bild} other{{anzahl} Stellen im Bild}}",
-  "@positionStellen": {"placeholders": {"anzahl": {"type": "int"}}},
-
+  "@positionStellen": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "typArticle": "Artikel",
   "typDiscount": "Rabatt",
   "typCoupon": "Coupon",
@@ -68,20 +126,47 @@
   "typFee": "Gebühr",
   "konfidenzPruefen": "bitte prüfen",
   "konfidenzUnsicher": "unsicher",
-
   "bildSemantik": "Belegbild, Seite {seite} von {seiten}",
-  "@bildSemantik": {"placeholders": {"seite": {"type": "int"}, "seiten": {"type": "int"}}},
+  "@bildSemantik": {
+    "placeholders": {
+      "seite": {
+        "type": "int"
+      },
+      "seiten": {
+        "type": "int"
+      }
+    }
+  },
   "bildFehlt": "Bild nicht verfügbar",
   "bildSeite": "{seite}/{seiten}",
-  "@bildSeite": {"placeholders": {"seite": {"type": "int"}, "seiten": {"type": "int"}}},
-
+  "@bildSeite": {
+    "placeholders": {
+      "seite": {
+        "type": "int"
+      },
+      "seiten": {
+        "type": "int"
+      }
+    }
+  },
   "erfassungHinzugefuegt": "{anzahl, plural, =1{1 Beleg hinzugefügt} other{{anzahl} Belege hinzugefügt}}",
-  "@erfassungHinzugefuegt": {"placeholders": {"anzahl": {"type": "int"}}},
+  "@erfassungHinzugefuegt": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "erfassungDuplikate": "{anzahl, plural, =1{1 Bild war schon vorhanden} other{{anzahl} Bilder waren schon vorhanden}}",
-  "@erfassungDuplikate": {"placeholders": {"anzahl": {"type": "int"}}},
+  "@erfassungDuplikate": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "erfassungFehler": "Erfassung fehlgeschlagen",
   "erfassungAbgebrochen": "Keine Bilder übernommen",
-
   "katalogTitel": "Komponenten",
   "katalogBetrag": "Betrag",
   "katalogStatus": "Statuschip",
@@ -90,5 +175,38 @@
   "katalogKarte": "Belegkarte",
   "katalogBild": "Bildbetrachter",
   "katalogLeer": "Leerzustand",
-  "katalogFehler": "Fehlerzustand"
+  "katalogFehler": "Fehlerzustand",
+  "korrekturName": "Name",
+  "korrekturMenge": "Menge",
+  "korrekturEinzelpreis": "Einzelpreis",
+  "korrekturBetrag": "Betrag",
+  "korrekturTyp": "Typ",
+  "mengeWeniger": "Menge verringern",
+  "mengeMehr": "Menge erhöhen",
+  "aktionTeilen": "Teilen",
+  "aktionZusammenfuehren": "Zusammenführen",
+  "aktionKeinArtikel": "Kein Artikel",
+  "aktionVorzeichen": "Vorzeichen",
+  "aktionFertig": "Fertig",
+  "aktionRueckgaengig": "Rückgängig",
+  "aktionWiederholen": "Wiederholen",
+  "aktionSchliessen": "Schließen",
+  "aktionEinzeln": "Einzeln anzeigen",
+  "aktionZusammenfassen": "Gleiche zusammenfassen",
+  "aktionAuswahlBeenden": "Auswahl beenden",
+  "keinArtikelEntfernt": "Als „kein Artikel“ entfernt",
+  "fehltZeile": "Betrag ohne Position",
+  "fehltUebernehmen": "Als Position übernehmen",
+  "auswahlAnzahl": "{anzahl} ausgewählt",
+  "alleGeprueft": "Alle Belege sind geprüft",
+  "betragUngueltig": "Betrag nicht lesbar",
+  "bildZeileGewaehlt": "Gewählte Zeile im Bild",
+  "@auswahlAnzahl": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "katalogEditor": "Bearbeitungszeile"
 }

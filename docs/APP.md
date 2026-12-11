@@ -90,6 +90,39 @@ migriert jede ältere Version und prüft, dass das Schema dem Abzug entspricht.
   Konfidenzen und Prüfungen landen in `extraction`. Ohne Texterkennung, also
   in Tests, bleibt der Platzhalter-Lauf `platzhalter`.
 
+## Korrektur am Bild (M3)
+
+`lib/screens/korrektur_screen.dart`, `lib/korrektur/`, `lib/komponenten/positions_editor.dart`:
+
+- **Kopplung von Bild und Liste:** Eine angetippte Position rahmt ihre
+  Quellzeilen im Bild ein, das Bild wechselt auf die passende Seite. Tippt
+  man eine Zeile im Bild an, wird ihre Position gewählt. Beträge ohne Position
+  sind im Bild gestrichelt markiert und stehen am Ende der Liste, mit
+  „Als Position übernehmen“ (fehlt).
+- **Bearbeitungszeile direkt in der Liste, ohne Dialog:** Name; Menge mit
+  Stepper; Einzelpreis und Betrag mit Komma; Typ als Auswahl. Dazu die Knöpfe
+  Vorzeichen, Teilen (nach Bonzeilen) und „kein Artikel“. Menge ×
+  Einzelpreis ergibt den Betrag.
+- **Wischen nach links:** „kein Artikel“, die Snackbar bietet „Rückgängig“.
+  **Lange drücken:** Mehrfachauswahl, danach „Zusammenführen“.
+- **Neu rechnen:** Jede Änderung geht über den Rust-Kern (`pruefe`) und
+  durchläuft dieselben Prüfregeln wie die Erkennung. Abgleich-Leiste,
+  Markierungen und Status passen sich sofort an.
+- **Speichern und Verlauf:** Gespeichert wird automatisch, jeder Stand landet
+  als neue Zeile in `history`. Das ist Schema **v2**, mit Migration und Abzug
+  in `drift_schemas/`; `extraction` bleibt unverändert. Jede Änderung wird als
+  `correction` protokolliert. Rückgängig und Wiederholen gelten für die ganze
+  Sitzung.
+- **„Fertig“:** Der Beleg wird als geprüft gespeichert (`ok_verified`).
+  Wörterbuch und Händler-Vorlage lernen aus Erkanntem und Bestätigtem
+  (Tabellen `item_dictionary` und `store_profile`, siehe
+  [PIPELINE.md](PIPELINE.md#lernen-aus-korrekturen-m3-konzept-39)). Danach
+  geht es zum nächsten Beleg in „Braucht Blick“. Die nächste Erkennung
+  verwendet das gelernte Wissen.
+- Gleiche Artikel stehen standardmäßig zusammengefasst („2 × Milch“).
+  Antippen öffnet die Einzelansicht mit allen Stellen; ein Knopf schaltet
+  zwischen beiden Ansichten um.
+
 ## Befehle
 
 ```sh
@@ -145,5 +178,6 @@ erwartet die Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 | | hell | dunkel |
 |---|---|---|
 | Liste | ![](bilder/ui/liste_hell.png) | ![](bilder/ui/liste_dunkel.png) |
+| Korrektur | ![](bilder/ui/korrektur_hell.png) | ![](bilder/ui/korrektur_dunkel.png) |
 | Beleg | ![](bilder/ui/detail_hell.png) | ![](bilder/ui/detail_dunkel.png) |
 | Katalog | ![](bilder/ui/katalog_hell.png) | ![](bilder/ui/katalog_dunkel.png) |

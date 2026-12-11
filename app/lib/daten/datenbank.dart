@@ -7,6 +7,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../domain/modelle.dart';
 import '../kern/kern_ergebnis.dart';
+import 'datenbank.steps.dart';
 import 'tabellen.dart';
 
 part 'datenbank.g.dart';
@@ -43,6 +44,7 @@ class NeueSeite {
     StoreProfiles,
     ItemDictionary,
     Corrections,
+    Histories,
   ],
   include: {'schutz.drift'},
 )
@@ -55,15 +57,17 @@ class BelegDatenbank extends _$BelegDatenbank {
       BelegDatenbank(driftDatabase(name: 'belege', native: const DriftNativeOptions(shareAcrossIsolates: true)));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    onUpgrade: (m, von, nach) async {
-      // Jede neue Version bekommt hier einen Schritt (drift_dev
-      // make-migrations erzeugt den Test dazu in test/drift/).
-    },
+    // Je Version ein Schritt (Schemata aus drift_schemas/, erzeugt mit
+    // dart run drift_dev make-migrations; Test in test/drift/).
+    onUpgrade: stepByStep(
+      // v2 (M3): Verlauf der Korrekturen.
+      from1To2: (m, schema) async => m.createTable(schema.history),
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
@@ -122,10 +126,15 @@ class BelegDatenbank extends _$BelegDatenbank {
                   ..orderBy([(i) => OrderingTerm.asc(i.position)]))
                 .get();
         positionen = [for (final z in zeilen) _position(z)];
-        final lauf = await (select(extractions)..where((e) => e.id.equals(eid))).getSingle();
-        final cj = lauf.checksJson;
-        if (cj != null) {
-          pruefungen = [for (final p in jsonDecode(cj) as List) Pruefung.ausJson(p as Map<String, dynamic>)];
+        final stand = await _letzterStand(id);
+        if (stand != null) {
+          pruefungen = KernErgebnis.ausJson(stand.resultJson).pruefungen;
+        } else {
+          final lauf = await (select(extractions)..where((e) => e.id.equals(eid))).getSingle();
+          final cj = lauf.checksJson;
+          if (cj != null) {
+            pruefungen = [for (final p in jsonDecode(cj) as List) Pruefung.ausJson(p as Map<String, dynamic>)];
+          }
         }
       }
       return BelegDetail(
@@ -241,29 +250,7 @@ class BelegDatenbank extends _$BelegDatenbank {
           costMicroEur: Value(e.kostenMikroEur),
         ),
       );
-      for (var i = 0; i < e.positionen.length; i++) {
-        final p = e.positionen[i];
-        if (p.quellZeilen.isEmpty) {
-          throw StateError('Position $i ohne Quellzeilen: Identität fehlt');
-        }
-        await into(items).insert(
-          ItemsCompanion.insert(
-            receiptId: belegId,
-            extractionId: eid,
-            position: i,
-            type: p.typ,
-            sourceLineIds: jsonEncode(p.quellZeilen),
-            nameRaw: p.name,
-            name: p.name,
-            qty: Value(p.menge),
-            unit: Value(p.einheit),
-            unitPriceCents: Value(p.einzelpreisCents),
-            amountCents: p.betragCents,
-            taxCode: Value(p.steuerKennzeichen),
-            confidence: Value(p.konfidenz?.dbWert),
-          ),
-        );
-      }
+      await _schreibePositionen(belegId, eid, e.positionen);
       // Überlappung mehrseitiger Bons an den Seiten vermerken (3.1).
       for (final (i, n) in e.ueberlappung.indexed) {
         await (update(receiptFiles)..where((f) => f.receiptId.equals(belegId) & f.pageNo.equals(i + 2))).write(
@@ -297,6 +284,172 @@ class BelegDatenbank extends _$BelegDatenbank {
         ),
       );
       return eid;
+    });
+  }
+
+  Future<void> _schreibePositionen(
+    int belegId,
+    int eid,
+    List<KernPosition> positionen, {
+    bool bearbeitet = false,
+  }) async {
+    for (var i = 0; i < positionen.length; i++) {
+      final p = positionen[i];
+      if (p.quellZeilen.isEmpty) {
+        throw StateError('Position $i ohne Quellzeilen: Identität fehlt');
+      }
+      await into(items).insert(
+        ItemsCompanion.insert(
+          receiptId: belegId,
+          extractionId: eid,
+          position: i,
+          type: p.typ,
+          sourceLineIds: jsonEncode(p.quellZeilen),
+          nameRaw: p.name,
+          name: p.name,
+          qty: Value(p.menge),
+          unit: Value(p.einheit),
+          unitPriceCents: Value(p.einzelpreisCents),
+          amountCents: p.betragCents,
+          taxCode: Value(p.steuerKennzeichen),
+          confidence: Value(p.konfidenz?.dbWert),
+          userEdited: Value(bearbeitet),
+        ),
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------- Korrektur (M3)
+
+  Future<HistoryZeile?> _letzterStand(int belegId) =>
+      (select(histories)
+            ..where((h) => h.receiptId.equals(belegId))
+            ..orderBy([(h) => OrderingTerm.desc(h.id)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  Future<ExtractionZeile?> _aktiverLauf(int belegId) async {
+    final b = await (select(receipts)..where((r) => r.id.equals(belegId))).getSingleOrNull();
+    final eid = b?.activeExtractionId;
+    if (eid == null) return null;
+    return (select(extractions)..where((e) => e.id.equals(eid))).getSingleOrNull();
+  }
+
+  /// Ergebnis der Erkennung (unverändert, aus `extraction`).
+  Future<String?> erkanntesErgebnis(int belegId) async => (await _aktiverLauf(belegId))?.resultJson;
+
+  /// OCR des aktiven Laufs (für Bildmarkierung und Teilen).
+  Future<String?> ocrDesLaufs(int belegId) async => (await _aktiverLauf(belegId))?.ocrJson;
+
+  /// Aktueller Stand: neuester Eintrag im Verlauf, sonst das Ergebnis der
+  /// Erkennung.
+  Future<String?> aktuellesErgebnis(int belegId) async =>
+      (await _letzterStand(belegId))?.resultJson ?? await erkanntesErgebnis(belegId);
+
+  /// Speichert einen korrigierten Stand: neuer Eintrag im Verlauf, Positionen
+  /// des aktiven Laufs ersetzt (als bearbeitet markiert), Beleg aktualisiert.
+  /// Der Erkennungslauf selbst bleibt unverändert.
+  Future<void> speichereStand(int belegId, KernErgebnis e, {bool bestaetigt = false}) {
+    return transaction(() async {
+      final lauf = await _aktiverLauf(belegId);
+      if (lauf == null) throw StateError('Beleg $belegId hat keinen Erkennungslauf');
+      final t = jetzt();
+      await into(histories).insert(
+        HistoriesCompanion.insert(receiptId: belegId, createdAt: t, resultJson: e.json, verified: Value(bestaetigt)),
+      );
+      await (delete(items)..where((i) => i.receiptId.equals(belegId) & i.extractionId.equals(lauf.id))).go();
+      await _schreibePositionen(belegId, lauf.id, e.positionen, bearbeitet: true);
+      await (update(receipts)..where((r) => r.id.equals(belegId))).write(
+        ReceiptsCompanion(
+          status: Value(bestaetigt ? BelegStatus.okVerified : e.belegStatus),
+          updatedAt: Value(t),
+          verifiedAt: Value(bestaetigt ? t : null),
+          storeRaw: Value(e.markt),
+          totalCents: Value(e.summeCents),
+          checksSummary: Value(e.pruefungenKurz),
+        ),
+      );
+    });
+  }
+
+  /// Protokolliert eine Korrektur (Lernen, Golden-Kandidat).
+  Future<void> protokolliere(
+    int belegId,
+    String art, {
+    String? vorher,
+    String? nachher,
+    List<String> zeilen = const [],
+  }) => into(corrections).insert(
+    CorrectionsCompanion.insert(
+      receiptId: belegId,
+      kind: art,
+      beforeJson: Value(vorher),
+      afterJson: Value(nachher),
+      lineIds: Value(jsonEncode(zeilen)),
+      createdAt: jetzt(),
+    ),
+  );
+
+  /// Nächster Beleg in „Braucht Blick“ nach [nach] (älteste zuerst, dann von vorn).
+  Future<int?> naechsterBrauchtBlick({int? nach}) async {
+    final q = select(receipts)
+      ..where((r) => r.status.isIn([BelegStatus.needsReview.dbWert, BelegStatus.failed.dbWert]) & _sichtbar(r))
+      ..orderBy([(r) => OrderingTerm.asc(r.id)]);
+    final ids = [for (final r in await q.get()) r.id];
+    final danach = ids.where((i) => nach == null || i > nach);
+    if (danach.isNotEmpty) return danach.first;
+    final andere = ids.where((i) => i != nach);
+    return andere.isEmpty ? null : andere.first;
+  }
+
+  // ---------------------------------------------------------------- Wissen (3.9)
+
+  /// Gelerntes Wissen als JSON (Format `receipt_core::lernen::Wissen`).
+  Future<String> ladeWissen() async {
+    final woerter = await select(itemDictionary).get();
+    final vorlagen = await select(storeProfiles).get();
+    return jsonEncode({
+      'woerterbuch': [
+        for (final w in woerter) {'kette': w.chain ?? '', 'roh': w.rawNorm, 'name': w.cleanName, 'treffer': w.hits},
+      ],
+      'vorlagen': [
+        for (final v in vorlagen)
+          {
+            'kette': v.chain ?? '',
+            'bestaetigt': v.learnedFromCount,
+            'kein_artikel': v.nonItemPatterns == null ? const [] : jsonDecode(v.nonItemPatterns!),
+            'menge_oben': int.tryParse(v.qtyLayout ?? '') ?? 0,
+          },
+      ],
+    });
+  }
+
+  /// Speichert das gesamte Wissen (ersetzt den alten Stand).
+  Future<void> speichereWissen(String json) {
+    final w = jsonDecode(json) as Map<String, dynamic>;
+    return transaction(() async {
+      await delete(itemDictionary).go();
+      await delete(storeProfiles).go();
+      for (final e in (w['woerterbuch'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        await into(itemDictionary).insert(
+          ItemDictionaryCompanion.insert(
+            chain: Value(e['kette'] as String),
+            rawNorm: e['roh'] as String,
+            cleanName: e['name'] as String,
+            hits: Value((e['treffer'] as num).toInt()),
+          ),
+        );
+      }
+      for (final v in (w['vorlagen'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        await into(storeProfiles).insert(
+          StoreProfilesCompanion.insert(
+            chain: Value(v['kette'] as String),
+            learnedFromCount: Value((v['bestaetigt'] as num).toInt()),
+            nonItemPatterns: Value(jsonEncode(v['kein_artikel'] ?? const [])),
+            qtyLayout: Value('${(v['menge_oben'] as num?)?.toInt() ?? 0}'),
+          ),
+        );
+      }
     });
   }
 }

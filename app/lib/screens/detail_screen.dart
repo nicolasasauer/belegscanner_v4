@@ -7,6 +7,9 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../daten/datenbank.dart';
+import '../kern/erkenner.dart';
+import '../korrektur/bearbeitung.dart';
+import '../korrektur/speicher.dart';
 import '../design/tokens.dart';
 import '../domain/modelle.dart';
 import '../domain/positionen.dart';
@@ -16,6 +19,7 @@ import '../komponenten/positions_zeile.dart';
 import '../komponenten/status_chip.dart';
 import '../komponenten/zustaende.dart';
 import '../l10n/generiert/texte.dart';
+import 'korrektur_screen.dart';
 
 /// Anteil des Bildes an der Höhe.
 const double bildAnteil = 0.45;
@@ -115,24 +119,63 @@ class _DetailAnsichtState extends State<DetailAnsicht> {
   }
 }
 
-/// Belegansicht mit Datenbank.
-class DetailScreen extends StatelessWidget {
-  const DetailScreen({super.key, required this.db, required this.belegId});
+/// Belegansicht mit Datenbank: solange der Beleg noch gelesen wird, die
+/// Ansicht ohne Bearbeitung; danach die Korrektur am Bild.
+class DetailScreen extends StatefulWidget {
+  const DetailScreen({super.key, required this.db, required this.belegId, required this.erkenner, this.onFertig});
 
   final BelegDatenbank db;
   final int belegId;
+  final Erkenner erkenner;
+
+  /// Nach „Fertig“ (z. B. zum nächsten Beleg in „Braucht Blick“).
+  final ValueChanged<int>? onFertig;
+
+  @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  Future<(Bearbeitung, BildLage)?>? _laden;
+
+  Future<(Bearbeitung, BildLage)?> _ladeBearbeitung() async {
+    final ergebnis = await widget.db.aktuellesErgebnis(widget.belegId);
+    if (ergebnis == null) return null;
+    final ocr = await widget.db.ocrDesLaufs(widget.belegId);
+    final b = Bearbeitung(
+      ergebnisJson: ergebnis,
+      erkenner: widget.erkenner,
+      speicher: DbKorrekturSpeicher(db: widget.db, belegId: widget.belegId, erkenner: widget.erkenner),
+    );
+    return (b, BildLage.ausOcr(ocr));
+  }
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<BelegDetail?>(
-      stream: db.beobachteDetail(belegId),
+      stream: widget.db.beobachteDetail(widget.belegId),
       builder: (context, snap) {
         final d = snap.data;
         if (snap.hasError || (snap.connectionState == ConnectionState.done && d == null)) {
           return Scaffold(appBar: AppBar(), body: const FehlerZustand());
         }
         if (d == null) return Scaffold(appBar: AppBar());
-        return DetailAnsicht(detail: d, bilder: [for (final b in d.bilder) FileImage(File(b))]);
+        final bilder = [for (final b in d.bilder) FileImage(File(b))];
+        if (d.uebersicht.status.laeuft) return DetailAnsicht(detail: d, bilder: bilder);
+        _laden ??= _ladeBearbeitung();
+        return FutureBuilder<(Bearbeitung, BildLage)?>(
+          future: _laden,
+          builder: (context, f) {
+            final geladen = f.data;
+            if (geladen == null) return DetailAnsicht(detail: d, bilder: bilder);
+            return KorrekturAnsicht(
+              bearbeitung: geladen.$1,
+              lage: geladen.$2,
+              bilder: bilder,
+              onFertig: widget.onFertig == null ? null : () => widget.onFertig!(widget.belegId),
+            );
+          },
+        );
       },
     );
   }
