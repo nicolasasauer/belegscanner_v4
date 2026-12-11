@@ -59,6 +59,7 @@ fn ki_messlauf_ende_zu_ende() {
         .arg("--out")
         .arg(&out)
         .arg("--pruefe-falsch-gruen")
+        .arg("--zeilen")
         .status()
         .unwrap();
     assert!(status.success(), "kein falsch-grün erwartet");
@@ -79,6 +80,9 @@ fn ki_messlauf_ende_zu_ende() {
     let md = fs::read_to_string(out.join("bericht.md")).unwrap();
     assert!(md.contains("nicht Teil des echten Sets"));
     assert!(md.contains("| K02 |") && md.contains("nicht gelesen"));
+    // Zeilendiagnose nur für auffällige Aufnahmen; K21 ist korrekt.
+    assert!(md.contains("### Zeilendiagnose"));
+    assert!(!md.contains("<summary>K21</summary>"));
     let _ = fs::remove_dir_all(&tmp);
 }
 

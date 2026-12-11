@@ -121,6 +121,10 @@ enum Cmd {
         /// Mit Fehler beenden, wenn eine Aufnahme falsch-grün ist.
         #[arg(long)]
         pruefe_falsch_gruen: bool,
+        /// Zeilendiagnose (Zone, Typ, Begründung je Bonzeile) für auffällige
+        /// Aufnahmen an bericht.md anhängen. Nur für künstliche Bilder.
+        #[arg(long)]
+        zeilen: bool,
     },
     /// Holdout (Standard 20 %) je Gruppe fest vergeben, anzeigen oder prüfen.
     Holdout {
@@ -258,6 +262,7 @@ fn real_main() -> Result<ExitCode, String> {
             out,
             heute,
             pruefe_falsch_gruen,
+            zeilen,
         } => ki(
             &manifest,
             &faelle,
@@ -265,6 +270,7 @@ fn real_main() -> Result<ExitCode, String> {
             &out,
             heute,
             pruefe_falsch_gruen,
+            zeilen,
         ),
     }
 }
@@ -442,6 +448,7 @@ fn ki(
     out: &Path,
     heute: Option<String>,
     pruefe_falsch_gruen: bool,
+    zeilen: bool,
 ) -> Result<ExitCode, String> {
     use bench::ki;
     let m = ki::lade_manifest(manifest)?;
@@ -465,7 +472,10 @@ fn ki(
     }
     let b = ki::bericht(&m, &ergebnisse, e.id(), e.version());
     write_json(&out.join("bericht.json"), &b)?;
-    let md = ki::markdown(&b);
+    let mut md = ki::markdown(&b);
+    if zeilen {
+        md.push_str(&ki::zeilen_diagnose(&b, &ergebnisse));
+    }
     fs::write(out.join("bericht.md"), &md).map_err(|e| e.to_string())?;
     println!("{md}");
     if pruefe_falsch_gruen && b.zusammenfassung.falsch_gruen > 0 {

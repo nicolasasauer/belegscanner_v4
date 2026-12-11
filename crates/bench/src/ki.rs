@@ -66,6 +66,11 @@ pub struct Aufnahme {
     pub summe_cents: Option<i64>,
     #[serde(default)]
     pub positionen_summe_cents: Option<i64>,
+    /// Tatsächlich bezahlt, wenn abweichend von der Summe (Trinkgeld).
+    #[serde(default)]
+    pub bezahlt_cents: Option<i64>,
+    #[serde(default)]
+    pub trinkgeld_cents: Option<i64>,
     #[serde(default)]
     pub mwst: Vec<MwstSoll>,
     #[serde(default)]
@@ -93,6 +98,8 @@ pub struct Bewertung {
     pub mwst_ok: Option<bool>,
     pub haendler_ok: Option<bool>,
     pub datum_ok: Option<bool>,
+    /// Bezahlt und Trinkgeld, wenn im Manifest angegeben.
+    pub zahlung_ok: Option<bool>,
     /// Gefundene Soll-Positionen / Soll (Betrag exakt und Name ähnlich), nur
     /// wenn Positionen angegeben sind.
     pub positionen_ok: Option<(usize, usize)>,
@@ -104,6 +111,10 @@ pub struct Bewertung {
     /// Grün, aber eine **Zahl** ist falsch: Summe, MwSt, Positionsbeträge
     /// oder Anzahl der Positionen. Das ist der gefährliche Fall.
     pub falsch_gruen: bool,
+    /// Ein Name aus dem Soll steht im Ist bei einem anderen Betrag
+    /// (Namen gegen Beträge verschoben). Gilt als falsch, auch wenn alle
+    /// Beträge als Multimenge stimmen.
+    pub zuordnung_falsch: bool,
     /// Grün, Zahlen richtig, aber Namen, Händler oder Datum weichen ab
     /// (dafür gibt es keine Prüfregel; zur Analyse, nicht gefährlich).
     pub gruen_text_abweichend: bool,
@@ -229,6 +240,16 @@ pub fn bewerte(a: &Aufnahme, r: Option<&ReceiptResult>) -> Bewertung {
         .positionen
         .as_ref()
         .map(|p| (r.map_or(0, |r| positionen_treffer(p, r)), p.len()));
+    let zahlung_ok = (a.bezahlt_cents.is_some() || a.trinkgeld_cents.is_some()).then(|| {
+        let p = r.and_then(|r| r.payment.as_ref());
+        let bezahlt = p.and_then(|p| {
+            p.card_cents
+                .or_else(|| p.given_cents.map(|g| g - p.change_cents.unwrap_or(0)))
+        });
+        a.bezahlt_cents.is_none_or(|b| bezahlt == Some(b))
+            && a.trinkgeld_cents
+                .is_none_or(|t| p.and_then(|p| p.tip_cents) == Some(t))
+    });
     let positionen_ist = r.map_or(0, |r| r.items.len());
     let betraege_ok = a
         .positionen
@@ -236,14 +257,30 @@ pub fn bewerte(a: &Aufnahme, r: Option<&ReceiptResult>) -> Bewertung {
         .map(|p| (r.map_or(0, |r| zuordnung(p, r, false).0), p.len()));
     let alle_pos = positionen_ok.is_none_or(|(t, n)| t == n && positionen_ist == n);
     let alle_betraege = betraege_ok.is_none_or(|(t, n)| t == n && positionen_ist == n);
+    let zuordnung_falsch = match (a.positionen.as_ref(), r) {
+        (Some(p), Some(r)) => {
+            let (_, s, i) = zuordnung(p, r, true);
+            s.iter().any(|&k| {
+                i.iter().any(|&j| {
+                    r.items[j].amount_cents != p[k].betrag_cents
+                        && name_similarity(&p[k].name, &r.items[j].name) >= 0.8
+                })
+            })
+        }
+        _ => false,
+    };
     let korrekt = a.erwartet == Erwartet::Ok
         && r.is_some()
-        && [summe_ok, mwst_ok, haendler_ok, datum_ok]
+        && [summe_ok, mwst_ok, haendler_ok, datum_ok, zahlung_ok]
             .iter()
             .all(|x| x.unwrap_or(true))
         && alle_pos;
-    let zahlen_korrekt =
-        r.is_some() && [summe_ok, mwst_ok].iter().all(|x| x.unwrap_or(true)) && alle_betraege;
+    let zahlen_korrekt = r.is_some()
+        && [summe_ok, mwst_ok, zahlung_ok]
+            .iter()
+            .all(|x| x.unwrap_or(true))
+        && alle_betraege
+        && !zuordnung_falsch;
     let (erkannt, falsch_gruen) = match a.erwartet {
         Erwartet::Ok => (None, gruen && !zahlen_korrekt),
         Erwartet::Widerspruch | Erwartet::ZweiBons => (Some(r.is_some() && !gruen), gruen),
@@ -278,11 +315,13 @@ pub fn bewerte(a: &Aufnahme, r: Option<&ReceiptResult>) -> Bewertung {
         mwst_ok,
         haendler_ok,
         datum_ok,
+        zahlung_ok,
         positionen_ok,
         betraege_ok,
         positionen_ist,
         korrekt,
         falsch_gruen,
+        zuordnung_falsch,
         gruen_text_abweichend,
         soll_ohne_ist,
         ist_ohne_soll,
@@ -426,7 +465,7 @@ pub fn markdown(b: &KiBericht) -> String {
             quote(z.paare_konsistent, z.paare),
         ),
         (
-            "**Falsch-grün** (grün, aber eine Zahl falsch; muss 0 sein)",
+            "**Falsch-grün** (grün, aber eine Zahl oder Name↔Betrag falsch; muss 0 sein)",
             z.falsch_gruen.to_string(),
         ),
         (
@@ -515,7 +554,9 @@ pub fn markdown(b: &KiBericht) -> String {
             s.push_str(&format!(
                 "\n**{}**{}\n- Soll ohne Ist: {}\n- Ist ohne Soll: {}\n",
                 a.id,
-                if a.falsch_gruen {
+                if a.falsch_gruen && a.zuordnung_falsch {
+                    " (falsch-grün, Namen gegen Beträge verschoben)"
+                } else if a.falsch_gruen {
                     " (falsch-grün)"
                 } else if a.gruen_text_abweichend {
                     " (grün, Text abweichend)"
@@ -542,6 +583,57 @@ pub fn markdown(b: &KiBericht) -> String {
                 },
             ));
         }
+    }
+    s
+}
+
+/// Zeilendiagnose (`bench ki --zeilen`): je nicht korrekter, falsch-grüner
+/// oder nicht erkannter Aufnahme die Bonzeilen der Engine mit Zone, Typ,
+/// Betrag und Begründung (aus `debug.zeilen`). Nur für das KI-Set gedacht
+/// (künstliche Bilder); für echte Belege nicht verwenden, weil der Text im
+/// Bericht landet.
+pub fn zeilen_diagnose(b: &KiBericht, ergebnisse: &BTreeMap<String, ReceiptResult>) -> String {
+    let mut s = String::from("\n### Zeilendiagnose\n");
+    for a in &b.aufnahmen {
+        let auffaellig = a.falsch_gruen
+            || (a.erwartet == Erwartet::Ok && !a.korrekt)
+            || a.erkannt == Some(false);
+        let Some(zeilen) = ergebnisse
+            .get(&a.id)
+            .and_then(|r| r.debug.as_ref())
+            .and_then(|d| d.get("zeilen"))
+            .and_then(|z| z.as_array())
+        else {
+            continue;
+        };
+        if !auffaellig {
+            continue;
+        }
+        s.push_str(&format!(
+            "\n<details><summary>{}</summary>\n\n| S. | Zone | Typ | Betrag | Text | Grund |\n|---|---|---|---|---|---|\n",
+            a.id
+        ));
+        for z in zeilen {
+            let feld = |k: &str| {
+                z.get(k)
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .replace('|', "/")
+            };
+            s.push_str(&format!(
+                "| {} | {} | {} | {} | `{}` | {} |\n",
+                z.get("page").and_then(|v| v.as_u64()).unwrap_or(0),
+                feld("zone"),
+                feld("typ"),
+                z.get("betrag")
+                    .and_then(|v| v.as_i64())
+                    .map(fmt_cents)
+                    .unwrap_or_default(),
+                feld("text").replace('`', "'"),
+                feld("grund"),
+            ));
+        }
+        s.push_str("\n</details>\n");
     }
     s
 }
@@ -626,6 +718,8 @@ mod tests {
             datum: Some("2026-11-03".into()),
             summe_cents: Some(238),
             positionen_summe_cents: None,
+            bezahlt_cents: None,
+            trinkgeld_cents: None,
             mwst: vec![MwstSoll {
                 satz_permille: 70,
                 brutto_cents: 238,
@@ -719,6 +813,62 @@ mod tests {
         erg.store.name = Some("Ganz anders".into());
         let b = bewerte(&a("K03", "n", Erwartet::Ok), Some(&erg));
         assert!(!b.falsch_gruen && b.gruen_text_abweichend);
+    }
+
+    #[test]
+    fn verschobene_namen_sind_falsch_gruen() {
+        // KI-Set K08: gleiche Beträge, gleiche Namen, aber jeder Betrag beim
+        // falschen Namen. Als Multimenge stimmen die Beträge, die Zuordnung nicht.
+        let mut auf = a("K08", "n", Erwartet::Ok);
+        auf.summe_cents = Some(334);
+        auf.mwst.clear();
+        auf.positionen = Some(vec![
+            PositionSoll {
+                name: "HAFERDRINK".into(),
+                betrag_cents: 115,
+                menge: None,
+                typ: None,
+            },
+            PositionSoll {
+                name: "TOFU NATUR".into(),
+                betrag_cents: 219,
+                menge: None,
+                typ: None,
+            },
+        ]);
+        let mut erg = r(334, &[115, 219], Status::Ok);
+        erg.tax.clear();
+        erg.items[0].name = "TOFU NATUR".into();
+        erg.items[1].name = "".into();
+        let b = bewerte(&auf, Some(&erg));
+        assert_eq!(b.betraege_ok, Some((2, 2)));
+        assert!(b.zuordnung_falsch && b.falsch_gruen && !b.gruen_text_abweichend);
+        // Gegenprobe: richtige Zuordnung, nur ein Name anders geschrieben.
+        erg.items[0].name = "HAFERDRINK NAT.".into();
+        erg.items[1].name = "TOFU NATUR".into();
+        let b = bewerte(&auf, Some(&erg));
+        assert!(!b.zuordnung_falsch && !b.falsch_gruen && b.gruen_text_abweichend);
+    }
+
+    #[test]
+    fn trinkgeld_und_bezahlt_werden_geprueft() {
+        let mut auf = a("K48", "n", Erwartet::Ok);
+        auf.bezahlt_cents = Some(338);
+        auf.trinkgeld_cents = Some(100);
+        let mut erg = r(238, &[119, 119], Status::NeedsReview);
+        erg.payment = Some(receipt_core::receipt::Payment {
+            card_cents: Some(338),
+            tip_cents: Some(100),
+            ..Default::default()
+        });
+        let b = bewerte(&auf, Some(&erg));
+        assert_eq!(b.zahlung_ok, Some(true));
+        assert!(b.korrekt);
+        // Gegenprobe: Trinkgeld nicht erkannt → nicht korrekt.
+        erg.payment.as_mut().unwrap().tip_cents = None;
+        let b = bewerte(&auf, Some(&erg));
+        assert_eq!(b.zahlung_ok, Some(false));
+        assert!(!b.korrekt);
     }
 
     #[test]

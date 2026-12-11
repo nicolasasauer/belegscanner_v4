@@ -32,7 +32,7 @@ use crate::engines::baseline_akt::{
 };
 use crate::ocr::OcrDocument;
 use crate::receipt::{
-    Confidence, Item, ItemType, ReceiptResult, Status, Store, RESULT_SCHEMA_VERSION,
+    Confidence, Item, ItemType, ReceiptResult, Status, Store, Unit, RESULT_SCHEMA_VERSION,
 };
 use crate::rows::{Row, RowPart};
 use crate::text;
@@ -180,6 +180,64 @@ fn betragsspalte(zs: &[Z], ocr: &OcrDocument) -> Vec<(u32, f64, f64)> {
     out
 }
 
+/// Text vor dem Betrag. Hat die Betragserkennung ein „EUR“/„€“ vor dem
+/// Betrag mitgenommen, das zu einer Zahl im Namen gehört („PFAND 0,25 EUR
+/// 0,25“), bleibt es im Namen; als Währungspräfix („MILCH EUR 1,19“) nicht.
+fn name_vor_betrag(norm: &str, start: usize) -> String {
+    let vor = norm[..start].trim_end();
+    let rest = norm[start..].trim_start();
+    let waehrung = ["EUR", "€"].into_iter().find(|w| rest.starts_with(w));
+    match waehrung {
+        Some(w) if vor.ends_with(|c: char| c.is_ascii_digit()) => {
+            format!("{vor} {w}").trim().to_string()
+        }
+        _ => vor.trim().to_string(),
+    }
+}
+
+/// Buchstaben in einem Text (für „hat einen Namen“).
+fn buchstaben(s: &str) -> usize {
+    s.chars().filter(|c| c.is_alphabetic()).count()
+}
+
+/// Zeile besteht nur aus einem Betrag (mit Steuerkennzeichen).
+fn nur_betrag(z: &Z) -> bool {
+    z.betrag
+        .as_ref()
+        .is_some_and(|a| buchstaben(&z.norm[..a.start]) == 0 && z.norm[..a.start].trim().is_empty())
+}
+
+/// Beschriftung ohne Betrag, deren Betrag als eigene OCR-Zeile darunter
+/// steht (Summe, Zahlung, MwSt, „Betrag:“). Solche Zeilen werden zu einer
+/// Bonzeile verbunden; Artikelzeilen nie (siehe Verschiebung).
+fn ist_beschriftung(lower: &str) -> bool {
+    is_total(lower) || is_payment(lower) || is_vat(lower) || lower.contains("betrag")
+}
+
+fn verbinde_beschriftungen(zs: Vec<Z>) -> Vec<Z> {
+    let mut out: Vec<Z> = vec![];
+    let mut it = zs.into_iter().peekable();
+    while let Some(z) = it.next() {
+        let passt = z.betrag.is_none()
+            && ist_beschriftung(&z.lower)
+            && it
+                .peek()
+                .is_some_and(|n| n.zeile.page == z.zeile.page && nur_betrag(n));
+        if passt {
+            let n = it.next().unwrap();
+            let mut teile = z.zeile.teile;
+            teile.extend(n.zeile.teile);
+            out.push(Z::neu(Zeile {
+                page: z.zeile.page,
+                teile,
+            }));
+        } else {
+            out.push(z);
+        }
+    }
+    out
+}
+
 impl Engine for Pipeline {
     fn id(&self) -> &'static str {
         "pipeline"
@@ -191,12 +249,14 @@ impl Engine for Pipeline {
     fn recognize(&self, ocr: &OcrDocument, ctx: &EngineContext) -> ReceiptResult {
         let started = std::time::Instant::now();
         let gebildet = zeilen::bilden(ocr);
-        let zs: Vec<Z> = gebildet
-            .zeilen
-            .into_iter()
-            .map(Z::neu)
-            .filter(|z| !z.norm.trim().is_empty())
-            .collect();
+        let zs: Vec<Z> = verbinde_beschriftungen(
+            gebildet
+                .zeilen
+                .into_iter()
+                .map(Z::neu)
+                .filter(|z| !z.norm.trim().is_empty())
+                .collect(),
+        );
 
         // --- Betragsspalte
         let spalten = betragsspalte(&zs, ocr);
@@ -307,13 +367,26 @@ impl Engine for Pipeline {
                 )
             } else if let Some(a) = z.betrag.as_ref().filter(|_| !is_total(&z.lower)) {
                 let spalte = in_spalte(z);
-                let vor = z.norm[..a.start].trim().to_string();
+                let vor = name_vor_betrag(&z.norm, a.start);
                 let inline = text::quantity_detail(&vor).filter(|&(q, p, _)| fits(q, p, a.cents));
+                // Literzeile beim Tanken (Preis je Liter mit drei Stellen).
+                let liter = if inline.is_none() {
+                    text::liter_detail(&vor).filter(|&(q, p, _)| {
+                        ((q * p * 100.0).round() as i64 - a.cents.abs()).abs() <= 1
+                    })
+                } else {
+                    None
+                };
                 let name = if inline.is_some() {
                     strip_detail(&vor)
+                } else if let Some((_, _, rest)) = &liter {
+                    rest.clone()
                 } else {
                     vor
                 };
+                let name = text::ohne_positionsnummer(&name);
+                let praefix = text::mengen_praefix(&name);
+                let name = praefix.as_ref().map_or(name, |(_, n)| n.clone());
                 let item_type = classify(&z.lower, a.cents);
                 let mut it = Item {
                     item_type,
@@ -332,6 +405,16 @@ impl Engine for Pipeline {
                 };
                 if let Some((q, p, kg)) = inline {
                     set_qty(&mut it, q, p, kg);
+                } else if let Some((q, _, _)) = liter {
+                    it.qty = Some(q);
+                    it.unit = Some(Unit::L);
+                } else if let Some((q, _)) = praefix {
+                    it.qty = Some(q);
+                    it.unit = Some(Unit::Stk);
+                    let q = q as i64;
+                    if q > 1 && a.cents % q == 0 {
+                        it.unit_price_cents = Some(a.cents / q);
+                    }
                 }
                 if let Some(t) = z.zeile.letzter_teil() {
                     amount_ids.push(t.id.clone());
@@ -473,13 +556,86 @@ impl Engine for Pipeline {
             info[i].grund.push_str(&format!("; ergänzt Position {k}"));
         }
 
-        // Name fehlt (nur Betrag in der Zeile): Text der Zeile darüber, wenn
-        // sie keinen Betrag hat.
+        // Nur-Text-Zeile, die einen Namen tragen kann (kein Betrag, keine
+        // Trennlinie, kein Datum, kein Schlüsselwort).
+        let namenszeile = |i: usize| -> bool {
+            let z = &zs[i];
+            z.betrag.is_none()
+                && !z.ist_trenner()
+                && buchstaben(&z.norm) >= 2
+                && text::find_date(&z.norm).is_none()
+                && !sonder(z)
+                && z.detail.is_none()
+        };
+
+        // Verschiebung (KI-Set K08/K29): Die Betragsspalte liegt eine Zeile
+        // tiefer als die Namen. Erkennbar daran, dass direkt vor der ersten
+        // Position eine Namenszeile ohne Betrag steht, die erste Position
+        // trotzdem einen Namen hat und die letzte Position nur aus einem
+        // Betrag besteht. Dann gehört jeder Betrag zum Namen eine Zeile
+        // höher. Die Zuordnung ist geraten: alle Positionen unsicher.
+        let mut verschoben = false;
+        if items.len() >= 2 {
+            let erste = item_zeile[0];
+            let letzte = *item_zeile.last().unwrap();
+            let davor = erste
+                .checked_sub(1)
+                .filter(|&i| namenszeile(i) && zs[i].zeile.page == zs[erste].zeile.page);
+            if let Some(d) = davor {
+                if buchstaben(&items[0].name) >= 2
+                    && nur_betrag(&zs[letzte])
+                    && letzte > 0
+                    && item_zeile.contains(&(letzte - 1))
+                {
+                    let betrag_id = |zi: usize| {
+                        zs[zi]
+                            .zeile
+                            .letzter_teil()
+                            .map(|t| t.id.clone())
+                            .unwrap_or_default()
+                    };
+                    let namens_ids = |zi: usize| {
+                        let ids = zs[zi].zeile.line_ids();
+                        ids[..ids.len().saturating_sub(1)].to_vec()
+                    };
+                    let mut namen: Vec<(String, Vec<String>)> =
+                        vec![(zs[d].norm.trim().to_string(), zs[d].zeile.line_ids())];
+                    for (k, &zi) in item_zeile.iter().enumerate().take(items.len() - 1) {
+                        namen.push((items[k].name.clone(), namens_ids(zi)));
+                    }
+                    for (k, (name, mut ids)) in namen.into_iter().enumerate() {
+                        let zi = item_zeile[k];
+                        ids.push(betrag_id(zi));
+                        items[k].item_type = classify(&name.to_lowercase(), items[k].amount_cents);
+                        items[k].name = name;
+                        items[k].source_line_ids = ids;
+                        items[k].confidence = Some(Confidence::Unsicher);
+                        info[zi]
+                            .grund
+                            .push_str("; Name eine Zeile höher (Verschiebung vermutet)");
+                    }
+                    info[d].typ = Typ::NameFortsetzung;
+                    info[d].zone = Zone::Positionen;
+                    info[d].grund = "Name der ersten Position (Verschiebung vermutet)".into();
+                    verschoben = true;
+                }
+            }
+        }
+
+        // Name fehlt (nur Betrag oder Mengen-/Literzeile): Text der Zeile
+        // darüber, wenn sie keinen Betrag hat – auch die letzte Zeile vor der
+        // Positionszone (zweizeilige erste Position).
         for (k, &zi) in item_zeile.iter().enumerate() {
-            if items[k].name.chars().filter(|c| c.is_alphabetic()).count() >= 2 || zi == 0 {
+            if verschoben || buchstaben(&items[k].name) >= 2 || zi == 0 {
                 continue;
             }
-            if info[zi - 1].typ == Typ::Rauschen && zi > von && !zs[zi - 1].ist_trenner() {
+            let frei = if zi > von {
+                info[zi - 1].typ == Typ::Rauschen && !zs[zi - 1].ist_trenner()
+            } else {
+                zi == von && namenszeile(zi - 1)
+            };
+            if frei {
+                info[zi - 1].zone = Zone::Positionen;
                 items[k].name = zs[zi - 1].norm.trim().to_string();
                 let mut ids = zs[zi - 1].zeile.line_ids();
                 ids.append(&mut items[k].source_line_ids);
@@ -554,6 +710,13 @@ impl Engine for Pipeline {
         }
         konfidenz(&mut items, &checks);
         ocr_konfidenz(&mut items, ocr);
+        // Ohne Namen ist eine Position nie sicher: Der Betrag kann zu einer
+        // anderen Zeile gehören (Verschiebung, vergessener Name).
+        for it in items.iter_mut() {
+            if buchstaben(&it.name) < 2 {
+                it.confidence = Some(Confidence::Unsicher);
+            }
+        }
 
         let status = if items.is_empty() && total_cents.is_none() {
             Status::Failed
@@ -561,6 +724,8 @@ impl Engine for Pipeline {
             && !items
                 .iter()
                 .any(|i| i.confidence == Some(Confidence::Unsicher))
+            // Trinkgeld ist eine Angabe zum Bestätigen (oft handschriftlich).
+            && payment.as_ref().is_none_or(|p| p.tip_cents.is_none())
         {
             Status::Ok
         } else {
@@ -814,6 +979,192 @@ mod tests {
                 }],
             }],
         }
+    }
+
+    fn namen(r: &ReceiptResult) -> Vec<&str> {
+        r.items.iter().map(|i| i.name.as_str()).collect()
+    }
+
+    #[test]
+    fn betragsspalte_eine_zeile_tiefer_wird_nie_gruen() {
+        // KI-Set K08/K29: Die Beträge stehen je eine Zeile unter ihrem Namen.
+        // Ohne Schutz paart die Pipeline jeden Betrag mit dem nächsten Namen
+        // und meldet das als grün (Summe geht ja auf).
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BIO HAFERDRINK", ""),
+            ("RAEUCHERTOFU", "1,15 A"),
+            ("PENNE RIGATE", "2,19 A"),
+            ("", "0,99 A"),
+            ("SUMME", "4,33"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(
+            namen(&r),
+            vec!["BIO HAFERDRINK", "RAEUCHERTOFU", "PENNE RIGATE"]
+        );
+        assert_eq!(
+            r.items.iter().map(|i| i.amount_cents).collect::<Vec<_>>(),
+            vec![115, 219, 99]
+        );
+        assert_eq!(r.total_cents, Some(433));
+        // Die Zuordnung ist geraten: nie grün, jede Position unsicher.
+        assert_eq!(r.status, Status::NeedsReview);
+        assert!(r
+            .items
+            .iter()
+            .all(|i| i.confidence == Some(Confidence::Unsicher)));
+        // Identität: jede Position hat Namens- und Betragszeile.
+        assert_eq!(r.items[0].source_line_ids, vec!["L1", "R2"]);
+        assert_eq!(r.items[2].source_line_ids, vec!["L3", "R4"]);
+    }
+
+    #[test]
+    fn gegenprobe_zweizeilige_artikel_sind_keine_verschiebung() {
+        // Name oben, Gewichtszeile mit Betrag darunter (Lidl-Stil), auch als
+        // erste Position: richtig gepaart und grün.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BANANEN BIO", ""),
+            ("1,076 kg x 1,19 EUR/kg", "1,28 B"),
+            ("BROT", "2,49 A"),
+            ("SUMME", "3,77"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["BANANEN BIO", "BROT"]);
+        assert_eq!(r.items[0].qty, Some(1.076));
+        assert_eq!(r.items[0].unit, Some(Unit::Kg));
+        assert_eq!(r.items[0].source_line_ids, vec!["L1", "L2", "R2"]);
+        assert_eq!(r.status, Status::Ok);
+    }
+
+    #[test]
+    fn eur_nach_zahl_im_namen_bleibt() {
+        // KI-Set K13/K17: „PFAND 0,25 EUR“ steht so auf der Artikelzeile.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("PFAND 0,25 EUR", "0,25 A"),
+            ("MILCH EUR", "1,19 A"),
+            ("SUMME", "1,44"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        // Gegenprobe: Nach Buchstaben ist „EUR“ das Präfix des Betrags.
+        assert_eq!(namen(&r), vec!["PFAND 0,25 EUR", "MILCH"]);
+        let d = bon(&[("MARKT", ""), ("MILCH", "EUR 1,19 A"), ("SUMME", "1,19")]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["MILCH"]);
+    }
+
+    #[test]
+    fn position_ohne_namen_ist_nie_sicher() {
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BROT", "2,49 A"),
+            ("", "1,00 A"),
+            ("SUMME", "3,49"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        let leer = r.items.iter().find(|i| i.amount_cents == 100).unwrap();
+        assert_eq!(leer.confidence, Some(Confidence::Unsicher));
+        assert_eq!(r.status, Status::NeedsReview);
+    }
+
+    #[test]
+    fn summe_und_zahlung_mit_betrag_in_eigener_zeile() {
+        // KI-Set K16–K18: Beschriftung und Betrag als getrennte OCR-Zeilen.
+        // Die Summe muss erkannt werden; Zahlung und MwSt sind nie Positionen.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BROT", "2,49 B"),
+            ("MILCH", "1,19 B"),
+            ("SUMME", ""),
+            ("", "3,68"),
+            ("Geg. Girocard", ""),
+            ("", "3,68"),
+            ("Betrag:", ""),
+            ("", "3,68"),
+            ("MwSt Netto MwSt Brutto", ""),
+            ("B 7,00% 3,44 0,24", "3,68"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["BROT", "MILCH"]);
+        assert_eq!(r.total_cents, Some(368));
+        assert_eq!(r.payment.as_ref().and_then(|p| p.card_cents), Some(368));
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+    }
+
+    #[test]
+    fn kraftstoff_literzeile_mit_ocr_eins_statt_l() {
+        // KI-Set K42/K46: „41,37 l * 1,759 EUR/l“, das l als 1 gelesen.
+        let d = bon(&[
+            ("TANKSTELLE", ""),
+            ("Säule 4 - Super E10", ""),
+            ("41,37 1 * 1,759 EUR/1", "72,77 A"),
+            ("SUMME", "72,77"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["Säule 4 - Super E10"]);
+        assert_eq!(r.items[0].qty, Some(41.37));
+        assert_eq!(r.items[0].unit, Some(Unit::L));
+        assert_eq!(r.items[0].amount_cents, 7277);
+        assert_eq!(r.status, Status::Ok);
+    }
+
+    #[test]
+    fn positionsnummern_und_mengenpraefix() {
+        // KI-Set K41 („3. BUTTER 250G“) und K48 („1x APFELSCHORLE 0,4L“).
+        let d = bon(&[
+            ("GASTHAUS", ""),
+            ("1x APFELSCHORLE 0,4L", "4,20"),
+            ("2x BIER VOM FASS 0,5L", "9,80"),
+            ("3. BUTTER 250G", "2,29 A"),
+            ("SUMME", "16,29"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(
+            namen(&r),
+            vec!["APFELSCHORLE 0,4L", "BIER VOM FASS 0,5L", "BUTTER 250G"]
+        );
+        assert_eq!(r.items[0].qty, Some(1.0));
+        assert_eq!(
+            (r.items[1].qty, r.items[1].unit_price_cents),
+            (Some(2.0), Some(490))
+        );
+        assert_eq!(r.status, Status::Ok);
+    }
+
+    #[test]
+    fn trinkgeld_gehoert_zur_zahlung_nicht_zu_den_positionen() {
+        // KI-Set K48: gedruckte Summe 42,80, Trinkgeld 4,00, Karte 46,80.
+        let d = bon(&[
+            ("GASTHAUS", ""),
+            ("1x APFELSCHORLE 0,4L", "4,20"),
+            ("1x SCHNITZEL", "38,60"),
+            ("SUMME", "42,80"),
+            ("Trinkgeld", "4,00"),
+            ("Karte", "46,80"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(r.items.len(), 2);
+        assert_eq!(r.total_cents, Some(4280));
+        let p = r.payment.as_ref().unwrap();
+        assert_eq!((p.card_cents, p.tip_cents), (Some(4680), Some(400)));
+        let zahlung = r.checks.iter().find(|c| c.name == "payment").unwrap();
+        assert!(zahlung.passed(), "{}", zahlung.message);
+        // Trinkgeld ist eine Angabe zum Bestätigen: nicht grün.
+        assert_eq!(r.status, Status::NeedsReview);
+    }
+
+    #[test]
+    fn gegenprobe_karte_hoeher_als_summe_ohne_trinkgeldzeile_scheitert() {
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BROT", "2,49 A"),
+            ("SUMME", "2,49"),
+            ("Karte", "6,49"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_ne!(r.status, Status::Ok);
     }
 
     #[test]

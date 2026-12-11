@@ -127,6 +127,10 @@ pub struct Payment {
     pub card_cents: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub voucher_cents: Option<i64>,
+    /// Trinkgeld (bezahlt über der gedruckten Summe, z. B. Karte = Summe +
+    /// Trinkgeld). Keine Position.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tip_cents: Option<i64>,
 }
 
 /// Selbsteinschätzung der Engine.
