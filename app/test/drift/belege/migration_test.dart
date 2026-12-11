@@ -52,6 +52,30 @@ void main() {
     expect(await db.select(db.histories).get(), isEmpty);
   });
 
+  test('Migration v2 → v3: Positionen werden eingeordnet, Suchindex aufgebaut', () async {
+    final schema = await verifier.schemaAt(2);
+    final roh = schema.rawDatabase;
+    roh.execute(
+      'INSERT INTO receipt (id, created_at, updated_at, status, source, currency, store_raw, active_extraction_id) '
+      "VALUES (1, '2026-12-01T10:00:00', '2026-12-01T10:00:00', 'ok_auto', 'photo', 'EUR', 'Frischmarkt', 1)",
+    );
+    roh.execute(
+      'INSERT INTO extraction (id, receipt_id, engine, engine_version, created_at, cost_micro_eur) '
+      "VALUES (1, 1, 'pipeline', '1', '2026-12-01T10:00:00', 0)",
+    );
+    roh.execute(
+      'INSERT INTO item (receipt_id, extraction_id, position, type, source_line_ids, name_raw, name, amount_cents, user_edited) '
+      "VALUES (1, 1, 0, 'article', '[\"L1\"]', 'BANANEN', 'BANANEN', 129, 0)",
+    );
+    final db = BelegDatenbank(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+    final item = await db.select(db.items).getSingle();
+    final obst = (await db.kategorien()).firstWhere((k) => k.standardSchluessel == 'obst_gemuese');
+    expect(item.categoryId, obst.id);
+    expect([for (final b in await db.beobachteBelege(suche: 'banan').first) b.id], [1]);
+  });
+
   test('Gegenprobe: ein abweichendes Schema fällt auf', () async {
     final schema = await verifier.schemaAt(GeneratedHelper.versions.last);
     final db = BelegDatenbank(schema.newConnection());

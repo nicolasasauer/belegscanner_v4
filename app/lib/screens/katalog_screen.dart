@@ -9,12 +9,15 @@ import 'package:material_ui/material_ui.dart';
 import '../design/tokens.dart';
 import '../domain/modelle.dart';
 import '../domain/positionen.dart';
+import '../kategorien/kategorie_text.dart';
 import '../komponenten/abgleich_leiste.dart';
+import '../komponenten/artikel_zeile.dart';
 import '../komponenten/beleg_karte.dart';
 import '../komponenten/betrag.dart';
 import '../komponenten/bild_betrachter.dart';
 import '../komponenten/positions_editor.dart';
 import '../komponenten/positions_zeile.dart';
+import '../komponenten/preis_diagramm.dart';
 import '../komponenten/status_chip.dart';
 import '../komponenten/zustaende.dart';
 import '../l10n/generiert/texte.dart';
@@ -66,6 +69,29 @@ final List<KatalogEintrag> katalog = [
     final gruppen = gruppiere(beispielPositionen);
     return Column(
       children: [for (final g in gruppen.take(6)) PositionsZeile(gruppe: g, onTap: () {})],
+    );
+  }),
+  KatalogEintrag('artikelzeile', (t) => t.katalogArtikel, (context, _) {
+    final t = Texte.of(context);
+    final nachId = {for (final k in beispielKategorien) k.id: k};
+    return Column(
+      children: [
+        for (final a in beispielArtikel.take(4))
+          ArtikelZeile(
+            artikel: a,
+            kategorie: kategorieText(t, a.kategorieId == null ? null : nachId[a.kategorieId]),
+            onTap: () {},
+          ),
+      ],
+    );
+  }),
+  KatalogEintrag('preisdiagramm', (t) => t.katalogDiagramm, (context, _) {
+    return Column(
+      children: [
+        PreisDiagramm(punkte: beispielVerlauf.punkte),
+        const SizedBox(height: Abstand.x4),
+        PreisDiagramm(punkte: beispielVerlauf.punkte.take(1).toList()),
+      ],
     );
   }),
   KatalogEintrag('positionseditor', (t) => t.katalogEditor, (context, _) {

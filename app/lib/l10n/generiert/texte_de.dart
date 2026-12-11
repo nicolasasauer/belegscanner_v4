@@ -334,4 +334,169 @@ class TexteDe extends Texte {
 
   @override
   String get katalogEditor => 'Bearbeitungszeile';
+
+  @override
+  String get navBelege => 'Belege';
+
+  @override
+  String get navArtikel => 'Artikel';
+
+  @override
+  String get navAusgaben => 'Ausgaben';
+
+  @override
+  String get aktionSuchen => 'Suchen';
+
+  @override
+  String get sucheHinweis => 'Markt, Artikel, Kommentar';
+
+  @override
+  String get sucheLeeren => 'Suche leeren';
+
+  @override
+  String get leerSucheTitel => 'Nichts gefunden';
+
+  @override
+  String get leerSucheText => 'Andere oder weniger Wörter versuchen.';
+
+  @override
+  String get artikelTitel => 'Artikel';
+
+  @override
+  String artikelKaeufe(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(anzahl, locale: localeName, other: '$anzahl Käufe', one: '1 Kauf');
+    return '$_temp0';
+  }
+
+  @override
+  String preisJeKg(String preis) {
+    return '$preis/kg';
+  }
+
+  @override
+  String preisJeL(String preis) {
+    return '$preis/l';
+  }
+
+  @override
+  String preisTeurer(String betrag) {
+    return '+$betrag seit letztem Kauf';
+  }
+
+  @override
+  String preisGuenstiger(String betrag) {
+    return '−$betrag seit letztem Kauf';
+  }
+
+  @override
+  String get preisGleich => 'Preis unverändert';
+
+  @override
+  String get leerArtikelTitel => 'Noch keine Artikel';
+
+  @override
+  String get leerArtikelText => 'Artikel erscheinen hier, sobald Belege erkannt sind.';
+
+  @override
+  String artikelSemantik(String name, String kategorie, String kaeufe, String preis) {
+    return '$name, $kategorie, $kaeufe, zuletzt $preis';
+  }
+
+  @override
+  String get verlaufKaeufe => 'Käufe';
+
+  @override
+  String get verlaufSumme => 'Summe';
+
+  @override
+  String get verlaufGuenstigster => 'Günstigster';
+
+  @override
+  String get verlaufTeuerster => 'Teuerster';
+
+  @override
+  String get verlaufListe => 'Alle Käufe';
+
+  @override
+  String verlaufDiagramm(int anzahl, String min, String max) {
+    String _temp0 = intl.Intl.pluralLogic(anzahl, locale: localeName, other: '$anzahl Käufe', one: '1 Kauf');
+    return 'Preisverlauf, $_temp0, von $min bis $max';
+  }
+
+  @override
+  String get kategorieLabel => 'Kategorie';
+
+  @override
+  String get kategorieOhne => 'Ohne Kategorie';
+
+  @override
+  String get kategorieWaehlen => 'Kategorie wählen';
+
+  @override
+  String kategorieGemerkt(String name) {
+    return 'Gemerkt: gilt für alle „$name“.';
+  }
+
+  @override
+  String get katLebensmittel => 'Lebensmittel';
+
+  @override
+  String get katObstGemuese => 'Obst und Gemüse';
+
+  @override
+  String get katMilchEier => 'Milchprodukte und Eier';
+
+  @override
+  String get katFleischFisch => 'Fleisch und Fisch';
+
+  @override
+  String get katBrotBackwaren => 'Brot und Backwaren';
+
+  @override
+  String get katVorrat => 'Vorrat';
+
+  @override
+  String get katTiefkuehl => 'Tiefkühl';
+
+  @override
+  String get katSuessesSnacks => 'Süßes und Snacks';
+
+  @override
+  String get katGetraenke => 'Getränke';
+
+  @override
+  String get katDrogerie => 'Drogerie';
+
+  @override
+  String get katHaushalt => 'Haushalt';
+
+  @override
+  String get katPfand => 'Pfand';
+
+  @override
+  String get katSonstiges => 'Sonstiges';
+
+  @override
+  String get ausgabenTitel => 'Ausgaben';
+
+  @override
+  String get ausgabenGesamt => 'Gesamt';
+
+  @override
+  String get monatVorher => 'Vorheriger Monat';
+
+  @override
+  String get monatNaechster => 'Nächster Monat';
+
+  @override
+  String get leerAusgabenTitel => 'Keine Ausgaben in diesem Monat';
+
+  @override
+  String get leerAusgabenText => 'Belege mit Kaufdatum in diesem Monat erscheinen hier.';
+
+  @override
+  String get katalogArtikel => 'Artikelzeile';
+
+  @override
+  String get katalogDiagramm => 'Preisdiagramm';
 }

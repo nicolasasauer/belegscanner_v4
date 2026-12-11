@@ -2,8 +2,8 @@
 // Promille. Aufzählungen werden mit den Werten aus dem Konzept gespeichert
 // (z. B. `needs_review`), nicht mit Dart-Namen.
 //
-// Version 2 (M3): `history`. Noch nicht enthalten (eigene Migrationen in
-// späteren Meilensteinen): `rule`, `receipt_fts` (M4).
+// Version 2 (M3): `history`. Version 3 (M4): `category.standard_key`,
+// `rule` und die Volltextsuche `receipt_fts` (in `suche.drift`).
 
 import 'package:drift/drift.dart';
 
@@ -53,6 +53,33 @@ class Categories extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
   IntColumn get parentId => integer().nullable().references(Categories, #id)();
+
+  /// Schlüssel der mitgelieferten Kategorien (z. B. `obst_gemuese`); der
+  /// Anzeigename kommt dann aus den ARB-Dateien. `null` bei eigenen.
+  TextColumn get standardKey => text().nullable()();
+}
+
+/// `rule`: Regel für Kategorien (Konzept 8, „Regeln plus Lernen“).
+/// `gelernt`: der Nutzer hat einem Artikel eine Kategorie gegeben, die Regel
+/// gilt für den gleichen Artikelnamen (`pattern` = normierter Name).
+/// `nutzer`: eigene Regel „Name enthält `pattern`“.
+@DataClassName('RuleZeile')
+class Rules extends Table {
+  @override
+  String get tableName => 'rule';
+
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get pattern => text()();
+
+  /// `gelernt` oder `nutzer`.
+  TextColumn get source => text()();
+  IntColumn get categoryId => integer().references(Categories, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {pattern, source},
+  ];
 }
 
 /// `receipt`: ein Beleg.
@@ -174,6 +201,9 @@ class Items extends Table {
   IntColumn get amountCents => integer()();
   TextColumn get taxCode => text().nullable()();
   IntColumn get categoryId => integer().nullable().references(Categories, #id)();
+
+  /// `gelernt`, `nutzer`, `standard` (Stichworte) oder `bezug` (Rabatt,
+  /// Storno: Kategorie des Artikels davor).
   TextColumn get categorySource => text().nullable()();
 
   /// `sicher`, `pruefen` oder `unsicher`.

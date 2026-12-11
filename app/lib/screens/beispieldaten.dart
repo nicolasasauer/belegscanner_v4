@@ -1,7 +1,9 @@
 // Ausgedachte Beispieldaten für den Komponentenkatalog und die
 // Golden-Tests. Keine echten Belege: Märkte und Artikel sind erfunden.
 
+import '../domain/auswertung.dart';
 import '../domain/modelle.dart';
+import '../kategorien/kategorien.dart';
 
 final DateTime beispielHeute = DateTime(2026, 12, 10, 18, 30);
 
@@ -79,3 +81,112 @@ final List<Position> beispielPositionen = [
 /// Bonsumme; den Positionen fehlen 1,29 € (eine nicht erkannte Position),
 /// damit die Abgleich-Leiste eine Differenz zeigt.
 const int beispielBonsumme = 1827;
+
+/// Mitgelieferte Kategorien mit festen ids (1, 2, …) wie in einer neuen
+/// Datenbank.
+final List<Kategorie> beispielKategorien = [
+  for (final (i, k) in standardKategorien.indexed)
+    Kategorie(
+      id: i + 1,
+      name: k.schluessel,
+      standardSchluessel: k.schluessel,
+      elternId: k.eltern == null ? null : standardKategorien.indexWhere((e) => e.schluessel == k.eltern) + 1,
+    ),
+];
+
+int _kat(String schluessel) => beispielKategorien.firstWhere((k) => k.standardSchluessel == schluessel).id;
+
+/// Artikel-Übersicht mit Preisänderungen in beide Richtungen.
+final List<ArtikelUebersicht> beispielArtikel = [
+  ArtikelUebersicht(
+    schluessel: 'kaffee gemahlen',
+    name: 'Kaffee gemahlen',
+    kategorieId: _kat('getraenke'),
+    anzahl: 4,
+    summeCents: 2596,
+    letzterPreisCents: 699,
+    vorherigerPreisCents: 649,
+    letztesDatum: DateTime(2026, 12, 9),
+  ),
+  ArtikelUebersicht(
+    schluessel: 'milch 3,5 % 1 l',
+    name: 'Milch 3,5 % 1 l',
+    kategorieId: _kat('milch_eier'),
+    anzahl: 12,
+    summeCents: 1428,
+    letzterPreisCents: 119,
+    vorherigerPreisCents: 119,
+    letztesDatum: DateTime(2026, 12, 9),
+  ),
+  ArtikelUebersicht(
+    schluessel: 'aepfel elstar',
+    name: 'Äpfel Elstar',
+    kategorieId: _kat('obst_gemuese'),
+    anzahl: 3,
+    summeCents: 774,
+    letzterPreisCents: 229,
+    vorherigerPreisCents: 259,
+    letztesDatum: DateTime(2026, 12, 9),
+    einheit: 'kg',
+  ),
+  ArtikelUebersicht(
+    schluessel: 'spuelmittel zitrone',
+    name: 'Spülmittel Zitrone mit sehr langem Namen',
+    kategorieId: _kat('haushalt'),
+    anzahl: 1,
+    summeCents: 189,
+    letzterPreisCents: 189,
+    letztesDatum: DateTime(2026, 12, 8),
+  ),
+  ArtikelUebersicht(
+    schluessel: 'xy 123',
+    name: 'XY 123',
+    anzahl: 2,
+    summeCents: 178,
+    letzterPreisCents: 89,
+    vorherigerPreisCents: 89,
+    letztesDatum: DateTime(2026, 11, 20),
+  ),
+];
+
+/// Preisverlauf zu „Kaffee gemahlen“.
+final ArtikelVerlauf beispielVerlauf = ArtikelVerlauf(
+  artikel: beispielArtikel.first,
+  punkte: [
+    PreisPunkt(belegId: 11, datum: DateTime(2026, 8, 14), preisCents: 599, betragCents: 599, markt: 'Frischmarkt Nord'),
+    PreisPunkt(belegId: 12, datum: DateTime(2026, 9, 30), preisCents: 649, betragCents: 649, markt: 'Markt Süd'),
+    PreisPunkt(
+      belegId: 13,
+      datum: DateTime(2026, 11, 2),
+      preisCents: 649,
+      betragCents: 1298,
+      markt: 'Frischmarkt Nord',
+      menge: 2,
+    ),
+    PreisPunkt(belegId: 3, datum: DateTime(2026, 12, 9), preisCents: 699, betragCents: 699, markt: 'Frischmarkt Nord'),
+  ],
+);
+
+KategorieSumme _summe(String schluessel, int cents, [List<KategorieSumme> kinder = const []]) => KategorieSumme(
+  kategorie: beispielKategorien.firstWhere((k) => k.standardSchluessel == schluessel),
+  summeCents: cents,
+  kinder: kinder,
+);
+
+/// Ausgaben im Dezember 2026.
+final MonatsAusgaben beispielAusgaben = MonatsAusgaben(
+  jahr: 2026,
+  monat: 12,
+  summen: [
+    _summe('lebensmittel', 8735, [
+      _summe('milch_eier', 2140),
+      _summe('obst_gemuese', 1988),
+      _summe('brot_backwaren', 1210),
+      _summe('vorrat', 997),
+    ]),
+    _summe('getraenke', 2296),
+    _summe('drogerie', 1189),
+    const KategorieSumme(kategorie: null, summeCents: 349),
+    _summe('pfand', 25),
+  ],
+);

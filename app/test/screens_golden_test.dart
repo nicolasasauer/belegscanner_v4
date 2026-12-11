@@ -5,11 +5,16 @@
 //
 // Neu erzeugen: flutter test --update-goldens test/screens_golden_test.dart
 
+import 'package:belegscanner/domain/auswertung.dart';
 import 'package:belegscanner/domain/modelle.dart';
+import 'package:belegscanner/l10n/generiert/texte.dart';
+import 'package:belegscanner/screens/artikel_screen.dart';
+import 'package:belegscanner/screens/ausgaben_screen.dart';
 import 'package:belegscanner/screens/beispieldaten.dart';
 import 'package:belegscanner/screens/detail_screen.dart';
 import 'package:belegscanner/screens/katalog_screen.dart';
 import 'package:belegscanner/screens/liste_screen.dart';
+import 'package:belegscanner/screens/verlauf_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,6 +50,37 @@ BelegDetail _detail({List<Position>? positionen, int? summe = beispielBonsumme, 
   bilder: const [],
   positionen: positionen ?? beispielPositionen,
   pruefungen: const [],
+);
+
+/// Hauptnavigation wie in der App, Bereich [i] gewählt.
+Widget _nav(int i) => Builder(
+  builder: (context) {
+    final t = Texte.of(context);
+    return NavigationBar(
+      selectedIndex: i,
+      destinations: [
+        NavigationDestination(icon: const Icon(Icons.receipt_long_outlined), label: t.navBelege),
+        NavigationDestination(icon: const Icon(Icons.shopping_basket_outlined), label: t.navArtikel),
+        NavigationDestination(icon: const Icon(Icons.pie_chart_outline), label: t.navAusgaben),
+      ],
+    );
+  },
+);
+
+Widget _artikel() => ArtikelAnsicht(artikel: beispielArtikel, kategorien: beispielKategorien, navigation: _nav(1));
+Widget _verlauf() => VerlaufAnsicht(
+  verlauf: beispielVerlauf,
+  kategorie: beispielKategorien.firstWhere((k) => k.standardSchluessel == 'getraenke'),
+  onKategorie: () {},
+  onBeleg: (_) {},
+);
+Widget _ausgaben() => AusgabenAnsicht(
+  jahr: 2026,
+  monat: 12,
+  ausgaben: beispielAusgaben,
+  navigation: _nav(2),
+  onVorher: () {},
+  onNaechster: () {},
 );
 
 void main() {
@@ -110,6 +146,50 @@ void main() {
         final bild = testbonBild();
         await _golden(tester, 'katalog', v, KatalogScreen(beispielBild: bild), bilder: [bild]);
       });
+      testWidgets('liste_suche', (tester) async {
+        await _golden(
+          tester,
+          'liste_suche',
+          v,
+          ListeAnsicht(
+            belege: [
+              for (final b in beispielBelege)
+                if (b.markt?.contains('Frisch') ?? false) b,
+            ],
+            filter: ListenFilter.alle,
+            jetzt: beispielHeute,
+            suche: 'frisch',
+          ),
+        );
+      });
+      testWidgets('liste_suche_leer', (tester) async {
+        await _golden(
+          tester,
+          'liste_suche_leer',
+          v,
+          ListeAnsicht(belege: const [], filter: ListenFilter.alle, jetzt: beispielHeute, suche: 'kaffee'),
+        );
+      });
+      testWidgets('artikel', (tester) async {
+        await _golden(tester, 'artikel', v, _artikel());
+      });
+      testWidgets('artikel_leer', (tester) async {
+        await _golden(tester, 'artikel_leer', v, ArtikelAnsicht(artikel: const [], kategorien: beispielKategorien));
+      });
+      testWidgets('verlauf', (tester) async {
+        await _golden(tester, 'verlauf', v, _verlauf());
+      });
+      testWidgets('ausgaben', (tester) async {
+        await _golden(tester, 'ausgaben', v, _ausgaben());
+      });
+      testWidgets('ausgaben_leer', (tester) async {
+        await _golden(
+          tester,
+          'ausgaben_leer',
+          v,
+          const AusgabenAnsicht(jahr: 2026, monat: 10, ausgaben: MonatsAusgaben(jahr: 2026, monat: 10, summen: [])),
+        );
+      });
     });
   }
 
@@ -150,6 +230,11 @@ void main() {
           dpr: 2,
         );
       });
+      for (final (name, screen) in [('artikel', _artikel), ('verlauf', _verlauf), ('ausgaben', _ausgaben)]) {
+        testWidgets('$name $modus', (tester) async {
+          await _golden(tester, name, v, screen(), pfad: pfad(name), dpr: 2);
+        });
+      }
     }
   });
 }

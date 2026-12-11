@@ -3,6 +3,280 @@
 part of 'datenbank.dart';
 
 // ignore_for_file: type=lint
+class ReceiptFts extends Table
+    with
+        TableInfo<ReceiptFts, ReceiptFt>,
+        VirtualTableInfo<ReceiptFts, ReceiptFt> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  ReceiptFts(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _marktMeta = const VerificationMeta('markt');
+  late final GeneratedColumn<String> markt = GeneratedColumn<String>(
+    'markt',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _positionenMeta = const VerificationMeta(
+    'positionen',
+  );
+  late final GeneratedColumn<String> positionen = GeneratedColumn<String>(
+    'positionen',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _kommentarMeta = const VerificationMeta(
+    'kommentar',
+  );
+  late final GeneratedColumn<String> kommentar = GeneratedColumn<String>(
+    'kommentar',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: '',
+  );
+  @override
+  List<GeneratedColumn> get $columns => [markt, positionen, kommentar];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'receipt_fts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReceiptFt> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('markt')) {
+      context.handle(
+        _marktMeta,
+        markt.isAcceptableOrUnknown(data['markt']!, _marktMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_marktMeta);
+    }
+    if (data.containsKey('positionen')) {
+      context.handle(
+        _positionenMeta,
+        positionen.isAcceptableOrUnknown(data['positionen']!, _positionenMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionenMeta);
+    }
+    if (data.containsKey('kommentar')) {
+      context.handle(
+        _kommentarMeta,
+        kommentar.isAcceptableOrUnknown(data['kommentar']!, _kommentarMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kommentarMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  ReceiptFt map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReceiptFt(
+      markt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}markt'],
+      )!,
+      positionen: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}positionen'],
+      )!,
+      kommentar: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kommentar'],
+      )!,
+    );
+  }
+
+  @override
+  ReceiptFts createAlias(String alias) {
+    return ReceiptFts(attachedDatabase, alias);
+  }
+
+  @override
+  bool get dontWriteConstraints => true;
+  @override
+  String get moduleAndArgs =>
+      'fts5(markt, positionen, kommentar, tokenize = \'unicode61 remove_diacritics 2\')';
+}
+
+class ReceiptFt extends DataClass implements Insertable<ReceiptFt> {
+  final String markt;
+  final String positionen;
+  final String kommentar;
+  const ReceiptFt({
+    required this.markt,
+    required this.positionen,
+    required this.kommentar,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['markt'] = Variable<String>(markt);
+    map['positionen'] = Variable<String>(positionen);
+    map['kommentar'] = Variable<String>(kommentar);
+    return map;
+  }
+
+  ReceiptFtsCompanion toCompanion(bool nullToAbsent) {
+    return ReceiptFtsCompanion(
+      markt: Value(markt),
+      positionen: Value(positionen),
+      kommentar: Value(kommentar),
+    );
+  }
+
+  factory ReceiptFt.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReceiptFt(
+      markt: serializer.fromJson<String>(json['markt']),
+      positionen: serializer.fromJson<String>(json['positionen']),
+      kommentar: serializer.fromJson<String>(json['kommentar']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'markt': serializer.toJson<String>(markt),
+      'positionen': serializer.toJson<String>(positionen),
+      'kommentar': serializer.toJson<String>(kommentar),
+    };
+  }
+
+  ReceiptFt copyWith({String? markt, String? positionen, String? kommentar}) =>
+      ReceiptFt(
+        markt: markt ?? this.markt,
+        positionen: positionen ?? this.positionen,
+        kommentar: kommentar ?? this.kommentar,
+      );
+  ReceiptFt copyWithCompanion(ReceiptFtsCompanion data) {
+    return ReceiptFt(
+      markt: data.markt.present ? data.markt.value : this.markt,
+      positionen: data.positionen.present
+          ? data.positionen.value
+          : this.positionen,
+      kommentar: data.kommentar.present ? data.kommentar.value : this.kommentar,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceiptFt(')
+          ..write('markt: $markt, ')
+          ..write('positionen: $positionen, ')
+          ..write('kommentar: $kommentar')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(markt, positionen, kommentar);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReceiptFt &&
+          other.markt == this.markt &&
+          other.positionen == this.positionen &&
+          other.kommentar == this.kommentar);
+}
+
+class ReceiptFtsCompanion extends UpdateCompanion<ReceiptFt> {
+  final Value<String> markt;
+  final Value<String> positionen;
+  final Value<String> kommentar;
+  final Value<int> rowid;
+  const ReceiptFtsCompanion({
+    this.markt = const Value.absent(),
+    this.positionen = const Value.absent(),
+    this.kommentar = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReceiptFtsCompanion.insert({
+    required String markt,
+    required String positionen,
+    required String kommentar,
+    this.rowid = const Value.absent(),
+  }) : markt = Value(markt),
+       positionen = Value(positionen),
+       kommentar = Value(kommentar);
+  static Insertable<ReceiptFt> custom({
+    Expression<String>? markt,
+    Expression<String>? positionen,
+    Expression<String>? kommentar,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (markt != null) 'markt': markt,
+      if (positionen != null) 'positionen': positionen,
+      if (kommentar != null) 'kommentar': kommentar,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReceiptFtsCompanion copyWith({
+    Value<String>? markt,
+    Value<String>? positionen,
+    Value<String>? kommentar,
+    Value<int>? rowid,
+  }) {
+    return ReceiptFtsCompanion(
+      markt: markt ?? this.markt,
+      positionen: positionen ?? this.positionen,
+      kommentar: kommentar ?? this.kommentar,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (markt.present) {
+      map['markt'] = Variable<String>(markt.value);
+    }
+    if (positionen.present) {
+      map['positionen'] = Variable<String>(positionen.value);
+    }
+    if (kommentar.present) {
+      map['kommentar'] = Variable<String>(kommentar.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceiptFtsCompanion(')
+          ..write('markt: $markt, ')
+          ..write('positionen: $positionen, ')
+          ..write('kommentar: $kommentar, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $StoresTable extends Stores with TableInfo<$StoresTable, StoreZeile> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -2809,8 +3083,19 @@ class $CategoriesTable extends Categories
       'REFERENCES category (id)',
     ),
   );
+  static const VerificationMeta _standardKeyMeta = const VerificationMeta(
+    'standardKey',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name, parentId];
+  late final GeneratedColumn<String> standardKey = GeneratedColumn<String>(
+    'standard_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, parentId, standardKey];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2840,6 +3125,15 @@ class $CategoriesTable extends Categories
         parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
       );
     }
+    if (data.containsKey('standard_key')) {
+      context.handle(
+        _standardKeyMeta,
+        standardKey.isAcceptableOrUnknown(
+          data['standard_key']!,
+          _standardKeyMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2861,6 +3155,10 @@ class $CategoriesTable extends Categories
         DriftSqlType.int,
         data['${effectivePrefix}parent_id'],
       ),
+      standardKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}standard_key'],
+      ),
     );
   }
 
@@ -2874,7 +3172,16 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
   final int id;
   final String name;
   final int? parentId;
-  const CategoryZeile({required this.id, required this.name, this.parentId});
+
+  /// Schlüssel der mitgelieferten Kategorien (z. B. `obst_gemuese`); der
+  /// Anzeigename kommt dann aus den ARB-Dateien. `null` bei eigenen.
+  final String? standardKey;
+  const CategoryZeile({
+    required this.id,
+    required this.name,
+    this.parentId,
+    this.standardKey,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2882,6 +3189,9 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
     map['name'] = Variable<String>(name);
     if (!nullToAbsent || parentId != null) {
       map['parent_id'] = Variable<int>(parentId);
+    }
+    if (!nullToAbsent || standardKey != null) {
+      map['standard_key'] = Variable<String>(standardKey);
     }
     return map;
   }
@@ -2893,6 +3203,9 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
       parentId: parentId == null && nullToAbsent
           ? const Value.absent()
           : Value(parentId),
+      standardKey: standardKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(standardKey),
     );
   }
 
@@ -2905,6 +3218,7 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       parentId: serializer.fromJson<int?>(json['parentId']),
+      standardKey: serializer.fromJson<String?>(json['standardKey']),
     );
   }
   @override
@@ -2914,6 +3228,7 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
       'parentId': serializer.toJson<int?>(parentId),
+      'standardKey': serializer.toJson<String?>(standardKey),
     };
   }
 
@@ -2921,16 +3236,21 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
     int? id,
     String? name,
     Value<int?> parentId = const Value.absent(),
+    Value<String?> standardKey = const Value.absent(),
   }) => CategoryZeile(
     id: id ?? this.id,
     name: name ?? this.name,
     parentId: parentId.present ? parentId.value : this.parentId,
+    standardKey: standardKey.present ? standardKey.value : this.standardKey,
   );
   CategoryZeile copyWithCompanion(CategoriesCompanion data) {
     return CategoryZeile(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       parentId: data.parentId.present ? data.parentId.value : this.parentId,
+      standardKey: data.standardKey.present
+          ? data.standardKey.value
+          : this.standardKey,
     );
   }
 
@@ -2939,45 +3259,52 @@ class CategoryZeile extends DataClass implements Insertable<CategoryZeile> {
     return (StringBuffer('CategoryZeile(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('parentId: $parentId')
+          ..write('parentId: $parentId, ')
+          ..write('standardKey: $standardKey')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, parentId);
+  int get hashCode => Object.hash(id, name, parentId, standardKey);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CategoryZeile &&
           other.id == this.id &&
           other.name == this.name &&
-          other.parentId == this.parentId);
+          other.parentId == this.parentId &&
+          other.standardKey == this.standardKey);
 }
 
 class CategoriesCompanion extends UpdateCompanion<CategoryZeile> {
   final Value<int> id;
   final Value<String> name;
   final Value<int?> parentId;
+  final Value<String?> standardKey;
   const CategoriesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.parentId = const Value.absent(),
+    this.standardKey = const Value.absent(),
   });
   CategoriesCompanion.insert({
     this.id = const Value.absent(),
     required String name,
     this.parentId = const Value.absent(),
+    this.standardKey = const Value.absent(),
   }) : name = Value(name);
   static Insertable<CategoryZeile> custom({
     Expression<int>? id,
     Expression<String>? name,
     Expression<int>? parentId,
+    Expression<String>? standardKey,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (parentId != null) 'parent_id': parentId,
+      if (standardKey != null) 'standard_key': standardKey,
     });
   }
 
@@ -2985,11 +3312,13 @@ class CategoriesCompanion extends UpdateCompanion<CategoryZeile> {
     Value<int>? id,
     Value<String>? name,
     Value<int?>? parentId,
+    Value<String?>? standardKey,
   }) {
     return CategoriesCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       parentId: parentId ?? this.parentId,
+      standardKey: standardKey ?? this.standardKey,
     );
   }
 
@@ -3005,6 +3334,9 @@ class CategoriesCompanion extends UpdateCompanion<CategoryZeile> {
     if (parentId.present) {
       map['parent_id'] = Variable<int>(parentId.value);
     }
+    if (standardKey.present) {
+      map['standard_key'] = Variable<String>(standardKey.value);
+    }
     return map;
   }
 
@@ -3013,7 +3345,8 @@ class CategoriesCompanion extends UpdateCompanion<CategoryZeile> {
     return (StringBuffer('CategoriesCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('parentId: $parentId')
+          ..write('parentId: $parentId, ')
+          ..write('standardKey: $standardKey')
           ..write(')'))
         .toString();
   }
@@ -3513,6 +3846,9 @@ class ItemZeile extends DataClass implements Insertable<ItemZeile> {
   final int amountCents;
   final String? taxCode;
   final int? categoryId;
+
+  /// `gelernt`, `nutzer`, `standard` (Stichworte) oder `bezug` (Rabatt,
+  /// Storno: Kategorie des Artikels davor).
   final String? categorySource;
 
   /// `sicher`, `pruefen` oder `unsicher`.
@@ -6428,9 +6764,370 @@ class HistoriesCompanion extends UpdateCompanion<HistoryZeile> {
   }
 }
 
+class $RulesTable extends Rules with TableInfo<$RulesTable, RuleZeile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RulesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _patternMeta = const VerificationMeta(
+    'pattern',
+  );
+  @override
+  late final GeneratedColumn<String> pattern = GeneratedColumn<String>(
+    'pattern',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES category (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    pattern,
+    source,
+    categoryId,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'rule';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RuleZeile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('pattern')) {
+      context.handle(
+        _patternMeta,
+        pattern.isAcceptableOrUnknown(data['pattern']!, _patternMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_patternMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {pattern, source},
+  ];
+  @override
+  RuleZeile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RuleZeile(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      pattern: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pattern'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}category_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RulesTable createAlias(String alias) {
+    return $RulesTable(attachedDatabase, alias);
+  }
+}
+
+class RuleZeile extends DataClass implements Insertable<RuleZeile> {
+  final int id;
+  final String pattern;
+
+  /// `gelernt` oder `nutzer`.
+  final String source;
+  final int categoryId;
+  final DateTime createdAt;
+  const RuleZeile({
+    required this.id,
+    required this.pattern,
+    required this.source,
+    required this.categoryId,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['pattern'] = Variable<String>(pattern);
+    map['source'] = Variable<String>(source);
+    map['category_id'] = Variable<int>(categoryId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  RulesCompanion toCompanion(bool nullToAbsent) {
+    return RulesCompanion(
+      id: Value(id),
+      pattern: Value(pattern),
+      source: Value(source),
+      categoryId: Value(categoryId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory RuleZeile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RuleZeile(
+      id: serializer.fromJson<int>(json['id']),
+      pattern: serializer.fromJson<String>(json['pattern']),
+      source: serializer.fromJson<String>(json['source']),
+      categoryId: serializer.fromJson<int>(json['categoryId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'pattern': serializer.toJson<String>(pattern),
+      'source': serializer.toJson<String>(source),
+      'categoryId': serializer.toJson<int>(categoryId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  RuleZeile copyWith({
+    int? id,
+    String? pattern,
+    String? source,
+    int? categoryId,
+    DateTime? createdAt,
+  }) => RuleZeile(
+    id: id ?? this.id,
+    pattern: pattern ?? this.pattern,
+    source: source ?? this.source,
+    categoryId: categoryId ?? this.categoryId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  RuleZeile copyWithCompanion(RulesCompanion data) {
+    return RuleZeile(
+      id: data.id.present ? data.id.value : this.id,
+      pattern: data.pattern.present ? data.pattern.value : this.pattern,
+      source: data.source.present ? data.source.value : this.source,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RuleZeile(')
+          ..write('id: $id, ')
+          ..write('pattern: $pattern, ')
+          ..write('source: $source, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, pattern, source, categoryId, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RuleZeile &&
+          other.id == this.id &&
+          other.pattern == this.pattern &&
+          other.source == this.source &&
+          other.categoryId == this.categoryId &&
+          other.createdAt == this.createdAt);
+}
+
+class RulesCompanion extends UpdateCompanion<RuleZeile> {
+  final Value<int> id;
+  final Value<String> pattern;
+  final Value<String> source;
+  final Value<int> categoryId;
+  final Value<DateTime> createdAt;
+  const RulesCompanion({
+    this.id = const Value.absent(),
+    this.pattern = const Value.absent(),
+    this.source = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  RulesCompanion.insert({
+    this.id = const Value.absent(),
+    required String pattern,
+    required String source,
+    required int categoryId,
+    required DateTime createdAt,
+  }) : pattern = Value(pattern),
+       source = Value(source),
+       categoryId = Value(categoryId),
+       createdAt = Value(createdAt);
+  static Insertable<RuleZeile> custom({
+    Expression<int>? id,
+    Expression<String>? pattern,
+    Expression<String>? source,
+    Expression<int>? categoryId,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (pattern != null) 'pattern': pattern,
+      if (source != null) 'source': source,
+      if (categoryId != null) 'category_id': categoryId,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  RulesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? pattern,
+    Value<String>? source,
+    Value<int>? categoryId,
+    Value<DateTime>? createdAt,
+  }) {
+    return RulesCompanion(
+      id: id ?? this.id,
+      pattern: pattern ?? this.pattern,
+      source: source ?? this.source,
+      categoryId: categoryId ?? this.categoryId,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (pattern.present) {
+      map['pattern'] = Variable<String>(pattern.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<int>(categoryId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RulesCompanion(')
+          ..write('id: $id, ')
+          ..write('pattern: $pattern, ')
+          ..write('source: $source, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BelegDatenbank extends GeneratedDatabase {
   _$BelegDatenbank(QueryExecutor e) : super(e);
   $BelegDatenbankManager get managers => $BelegDatenbankManager(this);
+  late final ReceiptFts receiptFts = ReceiptFts(this);
   late final $StoresTable stores = $StoresTable(this);
   late final $ReceiptsTable receipts = $ReceiptsTable(this);
   late final $ExtractionsTable extractions = $ExtractionsTable(this);
@@ -6453,16 +7150,22 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
     'receipt_status',
     'CREATE INDEX receipt_status ON receipt (status, deleted_at)',
   );
+  late final Index categoryStandardKey = Index(
+    'category_standard_key',
+    'CREATE UNIQUE INDEX category_standard_key ON category (standard_key)',
+  );
   late final $TaxLinesTable taxLines = $TaxLinesTable(this);
   late final $StoreProfilesTable storeProfiles = $StoreProfilesTable(this);
   late final $ItemDictionaryTable itemDictionary = $ItemDictionaryTable(this);
   late final $CorrectionsTable corrections = $CorrectionsTable(this);
   late final $HistoriesTable histories = $HistoriesTable(this);
+  late final $RulesTable rules = $RulesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    receiptFts,
     stores,
     receipts,
     extractions,
@@ -6473,11 +7176,13 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
     items,
     itemReceipt,
     receiptStatus,
+    categoryStandardKey,
     taxLines,
     storeProfiles,
     itemDictionary,
     corrections,
     histories,
+    rules,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6530,12 +7235,183 @@ abstract class _$BelegDatenbank extends GeneratedDatabase {
       ),
       result: [TableUpdate('history', kind: UpdateKind.delete)],
     ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'category',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('rule', kind: UpdateKind.delete)],
+    ),
   ]);
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
+typedef $ReceiptFtsCreateCompanionBuilder = ReceiptFtsCompanion Function({
+  required String markt,
+  required String positionen,
+  required String kommentar,
+  Value<int> rowid,
+});
+typedef $ReceiptFtsUpdateCompanionBuilder = ReceiptFtsCompanion Function({
+  Value<String> markt,
+  Value<String> positionen,
+  Value<String> kommentar,
+  Value<int> rowid,
+});
+
+class $ReceiptFtsFilterComposer extends Composer<_$BelegDatenbank, ReceiptFts> {
+  $ReceiptFtsFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get markt => $composableBuilder(
+    column: $table.markt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get positionen => $composableBuilder(
+    column: $table.positionen,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kommentar => $composableBuilder(
+    column: $table.kommentar,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $ReceiptFtsOrderingComposer
+    extends Composer<_$BelegDatenbank, ReceiptFts> {
+  $ReceiptFtsOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get markt => $composableBuilder(
+    column: $table.markt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get positionen => $composableBuilder(
+    column: $table.positionen,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kommentar => $composableBuilder(
+    column: $table.kommentar,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $ReceiptFtsAnnotationComposer
+    extends Composer<_$BelegDatenbank, ReceiptFts> {
+  $ReceiptFtsAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get markt =>
+      $composableBuilder(column: $table.markt, builder: (column) => column);
+
+  GeneratedColumn<String> get positionen => $composableBuilder(
+    column: $table.positionen,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kommentar =>
+      $composableBuilder(column: $table.kommentar, builder: (column) => column);
+}
+
+class $ReceiptFtsTableManager
+    extends
+        RootTableManager<
+          _$BelegDatenbank,
+          ReceiptFts,
+          ReceiptFt,
+          $ReceiptFtsFilterComposer,
+          $ReceiptFtsOrderingComposer,
+          $ReceiptFtsAnnotationComposer,
+          $ReceiptFtsCreateCompanionBuilder,
+          $ReceiptFtsUpdateCompanionBuilder,
+          (ReceiptFt, BaseReferences<_$BelegDatenbank, ReceiptFts, ReceiptFt>),
+          ReceiptFt,
+          PrefetchHooks Function()
+        > {
+  $ReceiptFtsTableManager(_$BelegDatenbank db, ReceiptFts table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $ReceiptFtsFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $ReceiptFtsOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $ReceiptFtsAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> markt = const Value.absent(),
+                Value<String> positionen = const Value.absent(),
+                Value<String> kommentar = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReceiptFtsCompanion(
+                markt: markt,
+                positionen: positionen,
+                kommentar: kommentar,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String markt,
+                required String positionen,
+                required String kommentar,
+                Value<int> rowid = const Value.absent(),
+              }) => ReceiptFtsCompanion.insert(
+                markt: markt,
+                positionen: positionen,
+                kommentar: kommentar,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<ReceiptFts, ReceiptFt>(table),
+                  BaseReferences<_$BelegDatenbank, ReceiptFts, ReceiptFt>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $ReceiptFtsProcessedTableManager =
+    ProcessedTableManager<
+      _$BelegDatenbank,
+      ReceiptFts,
+      ReceiptFt,
+      $ReceiptFtsFilterComposer,
+      $ReceiptFtsOrderingComposer,
+      $ReceiptFtsAnnotationComposer,
+      $ReceiptFtsCreateCompanionBuilder,
+      $ReceiptFtsUpdateCompanionBuilder,
+      (ReceiptFt, BaseReferences<_$BelegDatenbank, ReceiptFts, ReceiptFt>),
+      ReceiptFt,
+      PrefetchHooks Function()
+    >;
 typedef $$StoresTableCreateCompanionBuilder = StoresCompanion Function({
   Value<int> id,
   Value<String?> chain,
@@ -9128,11 +10004,13 @@ typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   Value<int> id,
   required String name,
   Value<int?> parentId,
+  Value<String?> standardKey,
 });
 typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<int> id,
   Value<String> name,
   Value<int?> parentId,
+  Value<String?> standardKey,
 });
 
 final class $$CategoriesTableReferences
@@ -9193,6 +10071,25 @@ final class $$CategoriesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$RulesTable, List<RuleZeile>> _rulesRefsTable(
+    _$BelegDatenbank db,
+  ) => MultiTypedResultKey.fromTable(
+    db.rules,
+    aliasName: 'category__id__rule__category_id',
+  );
+
+  $$RulesTableProcessedTableManager get rulesRefs {
+    final manager = $$RulesTableTableManager(
+      $_db,
+      $_db.rules,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_rulesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CategoriesTableFilterComposer
@@ -9211,6 +10108,11 @@ class $$CategoriesTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get standardKey => $composableBuilder(
+    column: $table.standardKey,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9286,6 +10188,31 @@ class $$CategoriesTableFilterComposer
     );
     return f(composer);
   }
+
+  Expression<bool> rulesRefs(
+    Expression<bool> Function($$RulesTableFilterComposer f) f,
+  ) {
+    final $$RulesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.rules,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RulesTableFilterComposer(
+            $db: $db,
+            $table: $db.rules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CategoriesTableOrderingComposer
@@ -9304,6 +10231,11 @@ class $$CategoriesTableOrderingComposer
 
   ColumnOrderings<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get standardKey => $composableBuilder(
+    column: $table.standardKey,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -9345,6 +10277,11 @@ class $$CategoriesTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get standardKey => $composableBuilder(
+    column: $table.standardKey,
+    builder: (column) => column,
+  );
 
   $$CategoriesTableAnnotationComposer get parentId {
     final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
@@ -9418,6 +10355,31 @@ class $$CategoriesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> rulesRefs<T extends Object>(
+    Expression<T> Function($$RulesTableAnnotationComposer a) f,
+  ) {
+    final $$RulesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.rules,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RulesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.rules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CategoriesTableTableManager
@@ -9437,6 +10399,7 @@ class $$CategoriesTableTableManager
             bool parentId,
             bool itemsRefs,
             bool itemDictionaryRefs,
+            bool rulesRefs,
           })
         > {
   $$CategoriesTableTableManager(_$BelegDatenbank db, $CategoriesTable table)
@@ -9450,20 +10413,29 @@ class $$CategoriesTableTableManager
               $$CategoriesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$CategoriesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            Value<String> name = const Value.absent(),
-            Value<int?> parentId = const Value.absent(),
-          }) => CategoriesCompanion(id: id, name: name, parentId: parentId),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int?> parentId = const Value.absent(),
+                Value<String?> standardKey = const Value.absent(),
+              }) => CategoriesCompanion(
+                id: id,
+                name: name,
+                parentId: parentId,
+                standardKey: standardKey,
+              ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required String name,
                 Value<int?> parentId = const Value.absent(),
+                Value<String?> standardKey = const Value.absent(),
               }) => CategoriesCompanion.insert(
                 id: id,
                 name: name,
                 parentId: parentId,
+                standardKey: standardKey,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -9478,12 +10450,14 @@ class $$CategoriesTableTableManager
                 parentId = false,
                 itemsRefs = false,
                 itemDictionaryRefs = false,
+                rulesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (itemsRefs) db.items,
                     if (itemDictionaryRefs) db.itemDictionary,
+                    if (rulesRefs) db.rules,
                   ],
                   addJoins:
                       <
@@ -9557,6 +10531,26 @@ class $$CategoriesTableTableManager
                           referencedColumn: 'category_id',
                           typedResults: items,
                         ),
+                      if (rulesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CategoryZeile,
+                          $CategoriesTable,
+                          RuleZeile,
+                          $RulesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences
+                              ._rulesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CategoriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).rulesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'category_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9581,6 +10575,7 @@ typedef $$CategoriesTableProcessedTableManager =
         bool parentId,
         bool itemsRefs,
         bool itemDictionaryRefs,
+        bool rulesRefs,
       })
     >;
 typedef $$ItemsTableCreateCompanionBuilder = ItemsCompanion Function({
@@ -12291,10 +13286,319 @@ typedef $$HistoriesTableProcessedTableManager =
       HistoryZeile,
       PrefetchHooks Function({bool receiptId})
     >;
+typedef $$RulesTableCreateCompanionBuilder = RulesCompanion Function({
+  Value<int> id,
+  required String pattern,
+  required String source,
+  required int categoryId,
+  required DateTime createdAt,
+});
+typedef $$RulesTableUpdateCompanionBuilder = RulesCompanion Function({
+  Value<int> id,
+  Value<String> pattern,
+  Value<String> source,
+  Value<int> categoryId,
+  Value<DateTime> createdAt,
+});
+
+final class $$RulesTableReferences
+    extends BaseReferences<_$BelegDatenbank, $RulesTable, RuleZeile> {
+  $$RulesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CategoriesTable _categoryIdTable(_$BelegDatenbank db) =>
+      db.categories.createAlias('rule__category_id__category__id');
+
+  $$CategoriesTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<int>('category_id')!;
+
+    final manager = $$CategoriesTableTableManager(
+      $_db,
+      $_db.categories,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$RulesTableFilterComposer
+    extends Composer<_$BelegDatenbank, $RulesTable> {
+  $$RulesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pattern => $composableBuilder(
+    column: $table.pattern,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CategoriesTableFilterComposer get categoryId {
+    final $$CategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RulesTableOrderingComposer
+    extends Composer<_$BelegDatenbank, $RulesTable> {
+  $$RulesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pattern => $composableBuilder(
+    column: $table.pattern,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CategoriesTableOrderingComposer get categoryId {
+    final $$CategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RulesTableAnnotationComposer
+    extends Composer<_$BelegDatenbank, $RulesTable> {
+  $$RulesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get pattern =>
+      $composableBuilder(column: $table.pattern, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$CategoriesTableAnnotationComposer get categoryId {
+    final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RulesTableTableManager
+    extends
+        RootTableManager<
+          _$BelegDatenbank,
+          $RulesTable,
+          RuleZeile,
+          $$RulesTableFilterComposer,
+          $$RulesTableOrderingComposer,
+          $$RulesTableAnnotationComposer,
+          $$RulesTableCreateCompanionBuilder,
+          $$RulesTableUpdateCompanionBuilder,
+          (RuleZeile, $$RulesTableReferences),
+          RuleZeile,
+          PrefetchHooks Function({bool categoryId})
+        > {
+  $$RulesTableTableManager(_$BelegDatenbank db, $RulesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RulesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RulesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RulesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> pattern = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> categoryId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => RulesCompanion(
+                id: id,
+                pattern: pattern,
+                source: source,
+                categoryId: categoryId,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String pattern,
+                required String source,
+                required int categoryId,
+                required DateTime createdAt,
+              }) => RulesCompanion.insert(
+                id: id,
+                pattern: pattern,
+                source: source,
+                categoryId: categoryId,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RulesTable, RuleZeile>(table),
+                  $$RulesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({categoryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (categoryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.categoryId,
+                        referencedTable: $$RulesTableReferences
+                            ._categoryIdTable(db),
+                        referencedColumn: $$RulesTableReferences
+                            ._categoryIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RulesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BelegDatenbank,
+      $RulesTable,
+      RuleZeile,
+      $$RulesTableFilterComposer,
+      $$RulesTableOrderingComposer,
+      $$RulesTableAnnotationComposer,
+      $$RulesTableCreateCompanionBuilder,
+      $$RulesTableUpdateCompanionBuilder,
+      (RuleZeile, $$RulesTableReferences),
+      RuleZeile,
+      PrefetchHooks Function({bool categoryId})
+    >;
 
 class $BelegDatenbankManager {
   final _$BelegDatenbank _db;
   $BelegDatenbankManager(this._db);
+  $ReceiptFtsTableManager get receiptFts =>
+      $ReceiptFtsTableManager(_db, _db.receiptFts);
   $$StoresTableTableManager get stores =>
       $$StoresTableTableManager(_db, _db.stores);
   $$ReceiptsTableTableManager get receipts =>
@@ -12317,4 +13621,6 @@ class $BelegDatenbankManager {
       $$CorrectionsTableTableManager(_db, _db.corrections);
   $$HistoriesTableTableManager get histories =>
       $$HistoriesTableTableManager(_db, _db.histories);
+  $$RulesTableTableManager get rules =>
+      $$RulesTableTableManager(_db, _db.rules);
 }
