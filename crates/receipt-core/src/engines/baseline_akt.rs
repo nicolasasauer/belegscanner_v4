@@ -53,7 +53,7 @@ pub(crate) fn is_payment(l: &str) -> bool {
     static R: OnceLock<Regex> = OnceLock::new();
     re(
         &R,
-        r"gegeben|\bbar\b|r[üu]ckgeld|zur[üu]ck|girocard|ec-?karte|kreditkarte|kartenzahlung|\bkarte\b|visa|mastercard|maestro",
+        r"gegeben|\bbar\b|r[üu]ckgeld|zur[üu]ck|girocard|ec-?karte|kreditkarte|kartenzahlung|\bkarte\b|visa|mastercard|maestro|apple ?pay|google ?pay|paypal",
     )
     .is_match(l)
 }
@@ -405,16 +405,16 @@ pub(crate) fn parse_payment(lines: &[Line], total: Option<i64>) -> Option<Paymen
             p.tip_cents.get_or_insert(a.cents.abs());
         } else if re(&CHANGE, r"r[üu]ckgeld|zur[üu]ck").is_match(&l.lower) {
             p.change_cents.get_or_insert(a.cents.abs());
-        } else if re(&GIVEN, r"gegeben|\bbar\b").is_match(&l.lower) {
-            p.given_cents.get_or_insert(a.cents);
-            p.method.get_or_insert("bar".into());
         } else if re(
             &CARD,
-            r"girocard|ec-?karte|kreditkarte|kartenzahlung|\bkarte\b|visa|mastercard|maestro",
+            r"girocard|ec-?karte|kreditkarte|kartenzahlung|\bkarte\b|visa|mastercard|maestro|apple ?pay|google ?pay|paypal",
         )
         .is_match(&l.lower)
         {
             karten.push(a.cents);
+        } else if re(&GIVEN, r"gegeben|\bbar\b").is_match(&l.lower) {
+            p.given_cents.get_or_insert(a.cents);
+            p.method.get_or_insert("bar".into());
         }
     }
     // Kartenbetrag: der zur Summe (plus Trinkgeld) passt, sonst der erste

@@ -214,28 +214,92 @@ fn ist_beschriftung(lower: &str) -> bool {
     is_total(lower) || is_payment(lower) || is_vat(lower) || lower.contains("betrag")
 }
 
+fn verbinde(a: Z, b: Z) -> Z {
+    let mut teile = a.zeile.teile;
+    teile.extend(b.zeile.teile);
+    teile.sort_by(|x, y| x.bbox.left.total_cmp(&y.bbox.left));
+    Z::neu(Zeile {
+        page: a.zeile.page,
+        teile,
+    })
+}
+
+/// Verbindet Beschriftungen mit ihrem Betrag in der Zeile darunter, bei
+/// Summen auch darüber (K18: „9,67“ vor „SUMME EUR“), wenn die Zeile darunter
+/// keinen Betrag hat.
 fn verbinde_beschriftungen(zs: Vec<Z>) -> Vec<Z> {
     let mut out: Vec<Z> = vec![];
     let mut it = zs.into_iter().peekable();
     while let Some(z) = it.next() {
-        let passt = z.betrag.is_none()
+        let unten = z.betrag.is_none()
             && ist_beschriftung(&z.lower)
             && it
                 .peek()
                 .is_some_and(|n| n.zeile.page == z.zeile.page && nur_betrag(n));
-        if passt {
+        let oben = !unten
+            && z.betrag.is_none()
+            && is_total(&z.lower)
+            && out
+                .last()
+                .is_some_and(|v| v.zeile.page == z.zeile.page && nur_betrag(v));
+        if unten {
             let n = it.next().unwrap();
-            let mut teile = z.zeile.teile;
-            teile.extend(n.zeile.teile);
-            out.push(Z::neu(Zeile {
-                page: z.zeile.page,
-                teile,
-            }));
+            out.push(verbinde(z, n));
+        } else if oben {
+            let v = out.pop().unwrap();
+            out.push(verbinde(z, v));
         } else {
             out.push(z);
         }
     }
     out
+}
+
+/// Zweiter Beleg rechts neben dem Bon (K48: Kartenbeleg daneben, die OCR
+/// zieht beide in eine Zeile): Teile, die deutlich rechts der Betragsspalte
+/// beginnen, gehören nicht zu diesem Bon und werden abgetrennt. Nur wenn es
+/// mindestens drei solche Teile auf einer Seite gibt. Liefert, ob etwas
+/// abgetrennt wurde.
+fn trenne_rechte_spalte(zs: Vec<Z>, spalten: &[(u32, f64, f64)]) -> (Vec<Z>, bool) {
+    let rechts = |z: &Z, t: &zeilen::Teil| {
+        spalten
+            .iter()
+            .find(|s| s.0 == z.zeile.page)
+            .is_some_and(|&(_, x, tol)| t.bbox.left > x + tol)
+    };
+    let anzahl = zs
+        .iter()
+        .flat_map(|z| z.zeile.teile.iter().map(move |t| (z, t)))
+        .filter(|(z, t)| rechts(z, t))
+        .count();
+    if anzahl < 3 {
+        return (zs, false);
+    }
+    let out = zs
+        .into_iter()
+        .filter_map(|z| {
+            let page = z.zeile.page;
+            let behalten: Vec<zeilen::Teil> = z
+                .zeile
+                .teile
+                .iter()
+                .filter(|t| !rechts(&z, t))
+                .cloned()
+                .collect();
+            if behalten.is_empty() {
+                None
+            } else if behalten.len() == z.zeile.teile.len() {
+                Some(z)
+            } else {
+                Some(Z::neu(Zeile {
+                    page,
+                    teile: behalten,
+                }))
+            }
+        })
+        .filter(|z| !z.norm.trim().is_empty())
+        .collect();
+    (out, true)
 }
 
 impl Engine for Pipeline {
@@ -258,7 +322,10 @@ impl Engine for Pipeline {
                 .collect(),
         );
 
-        // --- Betragsspalte
+        // --- Betragsspalte (nach dem Abtrennen eines Belegs rechts daneben)
+        let vorlaeufig = betragsspalte(&zs, ocr);
+        let (zs, nebenbeleg) = trenne_rechte_spalte(zs, &vorlaeufig);
+        let zs = verbinde_beschriftungen(zs);
         let spalten = betragsspalte(&zs, ocr);
         let in_spalte = |z: &Z| -> bool {
             match (z.rechts, spalten.iter().find(|s| s.0 == z.zeile.page)) {
@@ -291,13 +358,32 @@ impl Engine for Pipeline {
         });
         // Letzte Summenzeile vor der Zahlung (Zwischensummen sind Marker).
         let grenze = zahlung.unwrap_or(zs.len());
-        let summe_idx = start.and_then(|s| {
-            (s..grenze)
-                .rev()
-                .find(|&i| zs[i].betrag.is_some() && is_total(&zs[i].lower))
-                .or_else(|| {
-                    (s..zs.len()).find(|&i| zs[i].betrag.is_some() && is_total(&zs[i].lower))
-                })
+        // Summe: zuerst die erste Summenzeile, deren Betrag die Beträge
+        // davor genau ergeben (K48: gedruckte SUMME vor handschriftlicher
+        // „Gesamt“ mit Trinkgeld); sonst die letzte vor der Zahlung.
+        let bestaetigt = start.and_then(|s| {
+            let mut summe = 0i64;
+            for (i, z) in zs.iter().enumerate().skip(s) {
+                let Some(a) = z.betrag.as_ref() else { continue };
+                if is_total(&z.lower) {
+                    if a.cents == summe && summe != 0 {
+                        return Some(i);
+                    }
+                } else if !sonder(z) && !is_subtotal(&z.lower) {
+                    summe += a.cents;
+                }
+            }
+            None
+        });
+        let summe_idx = bestaetigt.or_else(|| {
+            start.and_then(|s| {
+                (s..grenze)
+                    .rev()
+                    .find(|&i| zs[i].betrag.is_some() && is_total(&zs[i].lower))
+                    .or_else(|| {
+                        (s..zs.len()).find(|&i| zs[i].betrag.is_some() && is_total(&zs[i].lower))
+                    })
+            })
         });
         let ende = summe_idx.or(zahlung).unwrap_or_else(|| {
             start
@@ -364,6 +450,37 @@ impl Engine for Pipeline {
                 (
                     Typ::Rauschen,
                     format!("Vorlage: „{muster}“ ist kein Artikel"),
+                )
+            } else if let Some(a) = z.betrag.as_ref().filter(|a| {
+                // Mengenzeile, die den Betrag der Position darüber wiederholt
+                // („PFAND EINWEG 2X0,25 0,50“ / „2 x 0,25 0,50“, K23): Detail
+                // dieser Position, keine zweite.
+                let vor = name_vor_betrag(&z.norm, a.start);
+                let detail = text::quantity_detail(&vor).filter(|&(q, p, _)| fits(q, p, a.cents));
+                detail.is_some_and(|(q, _, _)| {
+                    buchstaben(&strip_detail(&vor)) < 2
+                        && i > 0
+                        && item_zeile.last() == Some(&(i - 1))
+                        && items.last().is_some_and(|l| {
+                            l.amount_cents == a.cents
+                                && l.qty.is_none_or(|lq| (lq - q).abs() < 1e-9)
+                        })
+                })
+            }) {
+                let vor = name_vor_betrag(&z.norm, a.start);
+                let (q, p, kg) = text::quantity_detail(&vor).unwrap();
+                let k = items.len() - 1;
+                if items[k].qty.is_none() {
+                    set_qty(&mut items[k], q, p, kg);
+                }
+                items[k].source_line_ids.extend(z.zeile.line_ids());
+                (
+                    if kg {
+                        Typ::GewichtDetail
+                    } else {
+                        Typ::MengeDetail
+                    },
+                    format!("wiederholt den Betrag von Position {k}"),
                 )
             } else if let Some(a) = z.betrag.as_ref().filter(|_| !is_total(&z.lower)) {
                 let spalte = in_spalte(z);
@@ -568,90 +685,120 @@ impl Engine for Pipeline {
                 && z.detail.is_none()
         };
 
-        // Verschiebung (KI-Set K08/K29): Die Betragsspalte liegt eine Zeile
-        // tiefer als die Namen. Erkennbar daran, dass direkt vor der ersten
-        // Position eine Namenszeile ohne Betrag steht, die erste Position
-        // trotzdem einen Namen hat und die letzte Position nur aus einem
-        // Betrag besteht. Dann gehört jeder Betrag zum Namen eine Zeile
-        // höher. Die Zuordnung ist geraten: alle Positionen unsicher.
-        let mut verschoben = false;
-        if items.len() >= 2 {
-            let erste = item_zeile[0];
-            let letzte = *item_zeile.last().unwrap();
-            let davor = erste
-                .checked_sub(1)
-                .filter(|&i| namenszeile(i) && zs[i].zeile.page == zs[erste].zeile.page);
-            if let Some(d) = davor {
-                if buchstaben(&items[0].name) >= 2
-                    && nur_betrag(&zs[letzte])
-                    && letzte > 0
-                    && item_zeile.contains(&(letzte - 1))
-                {
-                    let betrag_id = |zi: usize| {
-                        zs[zi]
-                            .zeile
-                            .letzter_teil()
-                            .map(|t| t.id.clone())
-                            .unwrap_or_default()
-                    };
-                    let namens_ids = |zi: usize| {
-                        let ids = zs[zi].zeile.line_ids();
-                        ids[..ids.len().saturating_sub(1)].to_vec()
-                    };
-                    let mut namen: Vec<(String, Vec<String>)> =
-                        vec![(zs[d].norm.trim().to_string(), zs[d].zeile.line_ids())];
-                    for (k, &zi) in item_zeile.iter().enumerate().take(items.len() - 1) {
-                        namen.push((items[k].name.clone(), namens_ids(zi)));
-                    }
-                    for (k, (name, mut ids)) in namen.into_iter().enumerate() {
-                        let zi = item_zeile[k];
-                        ids.push(betrag_id(zi));
-                        items[k].item_type = classify(&name.to_lowercase(), items[k].amount_cents);
-                        items[k].name = name;
-                        items[k].source_line_ids = ids;
-                        items[k].confidence = Some(Confidence::Unsicher);
-                        info[zi]
-                            .grund
-                            .push_str("; Name eine Zeile höher (Verschiebung vermutet)");
-                    }
-                    info[d].typ = Typ::NameFortsetzung;
-                    info[d].zone = Zone::Positionen;
-                    info[d].grund = "Name der ersten Position (Verschiebung vermutet)".into();
-                    verschoben = true;
-                }
+        // Verschiebung (KI-Set K08/K29): Die Beträge liegen eine Zeile tiefer
+        // als ihre Namen, für den ganzen Bon oder nur einen Abschnitt.
+        // Erkennbar an einem Lauf: Namenszeile ohne Betrag, dann Positionen
+        // mit Namen in aufeinanderfolgenden Zeilen, am Ende eine Zeile nur mit
+        // Betrag. Dann gehört jeder Betrag zum Namen eine Zeile höher. Die
+        // Zuordnung ist geraten: Die Positionen des Laufs werden unsicher.
+        let mut verschoben = vec![false; items.len()];
+        let mut k = 0;
+        while k < items.len() {
+            let zi = item_zeile[k];
+            let davor = zi.checked_sub(1).filter(|&i| {
+                namenszeile(i)
+                    && zs[i].zeile.page == zs[zi].zeile.page
+                    && (i < von || info[i].typ == Typ::Rauschen)
+            });
+            let Some(d) = davor.filter(|_| buchstaben(&items[k].name) >= 2) else {
+                k += 1;
+                continue;
+            };
+            let mut m = k;
+            while m + 1 < items.len()
+                && item_zeile[m + 1] == item_zeile[m] + 1
+                && buchstaben(&items[m + 1].name) >= 2
+            {
+                m += 1;
             }
+            let ende = m + 1;
+            if ende >= items.len()
+                || item_zeile[ende] != item_zeile[m] + 1
+                || !nur_betrag(&zs[item_zeile[ende]])
+            {
+                k = m + 1;
+                continue;
+            }
+            let betrag_id = |zi: usize| {
+                zs[zi]
+                    .zeile
+                    .letzter_teil()
+                    .map(|t| t.id.clone())
+                    .unwrap_or_default()
+            };
+            let namens_ids = |zi: usize| {
+                let ids = zs[zi].zeile.line_ids();
+                ids[..ids.len().saturating_sub(1)].to_vec()
+            };
+            let mut namen: Vec<(String, Vec<String>)> =
+                vec![(zs[d].norm.trim().to_string(), zs[d].zeile.line_ids())];
+            for p in k..ende {
+                namen.push((items[p].name.clone(), namens_ids(item_zeile[p])));
+            }
+            for (p, (name, mut ids)) in (k..=ende).zip(namen) {
+                let zi = item_zeile[p];
+                ids.push(betrag_id(zi));
+                items[p].item_type = classify(&name.to_lowercase(), items[p].amount_cents);
+                items[p].name = name;
+                items[p].source_line_ids = ids;
+                items[p].confidence = Some(Confidence::Unsicher);
+                info[zi]
+                    .grund
+                    .push_str("; Name eine Zeile höher (Verschiebung vermutet)");
+                verschoben[p] = true;
+            }
+            info[d].typ = Typ::NameFortsetzung;
+            info[d].zone = Zone::Positionen;
+            info[d].grund = "Name der nächsten Position (Verschiebung vermutet)".into();
+            k = ende + 1;
         }
 
         // Name fehlt (nur Betrag oder Mengen-/Literzeile): Text der Zeile
         // darüber, wenn sie keinen Betrag hat – auch die letzte Zeile vor der
         // Positionszone (zweizeilige erste Position).
         for (k, &zi) in item_zeile.iter().enumerate() {
-            if verschoben || buchstaben(&items[k].name) >= 2 || zi == 0 {
+            if verschoben[k] || buchstaben(&items[k].name) >= 2 || zi == 0 {
                 continue;
             }
+            // Über Mengen- und Gewichtszeilen dieser Position hinweg (K15:
+            // Name, „1 x 1,79“, „1,79“).
+            let mut n = zi - 1;
+            while n > von && matches!(info[n].typ, Typ::MengeDetail | Typ::GewichtDetail) {
+                n -= 1;
+            }
             let frei = if zi > von {
-                info[zi - 1].typ == Typ::Rauschen && !zs[zi - 1].ist_trenner()
+                info[n].typ == Typ::Rauschen && !zs[n].ist_trenner()
             } else {
-                zi == von && namenszeile(zi - 1)
+                namenszeile(n)
             };
             if frei {
-                info[zi - 1].zone = Zone::Positionen;
-                items[k].name = zs[zi - 1].norm.trim().to_string();
-                let mut ids = zs[zi - 1].zeile.line_ids();
+                info[n].zone = Zone::Positionen;
+                items[k].name = zs[n].norm.trim().to_string();
+                let mut ids = zs[n].zeile.line_ids();
                 ids.append(&mut items[k].source_line_ids);
                 items[k].source_line_ids = ids;
-                info[zi - 1].typ = Typ::NameFortsetzung;
-                info[zi - 1].grund = format!("Name von Position {k}");
+                info[n].typ = Typ::NameFortsetzung;
+                info[n].grund = format!("Name von Position {k}");
             }
         }
 
         // --- Kopf
         let kopf_ende = start.unwrap_or(zs.len());
-        let store_name = zs[..kopf_ende.min(zs.len())]
+        let kopf: Vec<String> = zs[..kopf_ende.min(zs.len())]
             .iter()
-            .take(5)
+            .take(8)
             .map(|z| z.zeile.text())
-            .find(|t| t.chars().filter(|c| c.is_alphabetic()).count() >= 3);
+            .collect();
+        // Bekannte Kette über alle Kopfzeilen (verstümmeltes Logo,
+        // Statusleiste beim eBon), sonst die erste Zeile mit Text.
+        let store_name = crate::ketten::erkenne_kette(kopf.iter().map(String::as_str))
+            .map(str::to_string)
+            .or_else(|| {
+                kopf.iter()
+                    .take(5)
+                    .find(|t| t.chars().filter(|c| c.is_alphabetic()).count() >= 3)
+                    .cloned()
+            });
         let mut date = None;
         let mut time = None;
         for z in &zs {
@@ -726,6 +873,8 @@ impl Engine for Pipeline {
                 .any(|i| i.confidence == Some(Confidence::Unsicher))
             // Trinkgeld ist eine Angabe zum Bestätigen (oft handschriftlich).
             && payment.as_ref().is_none_or(|p| p.tip_cents.is_none())
+            // Ein zweiter Beleg rechts daneben: zum Bestätigen.
+            && !nebenbeleg
         {
             Status::Ok
         } else {
@@ -758,6 +907,7 @@ impl Engine for Pipeline {
                 "ueberlappung": gebildet.ueberlappung,
                 "reparatur": reparatur.map(|(k, alt, neu)| serde_json::json!({"position": k, "alt": alt, "neu": neu})),
                 "zeilen_reparaturen": reparaturen,
+                "nebenbeleg_abgetrennt": nebenbeleg,
             })),
         }
     }
@@ -1036,6 +1186,164 @@ mod tests {
         assert_eq!(r.items[0].unit, Some(Unit::Kg));
         assert_eq!(r.items[0].source_line_ids, vec!["L1", "L2", "R2"]);
         assert_eq!(r.status, Status::Ok);
+    }
+
+    /// Bon mit einem zweiten Beleg rechts daneben (dritte Spalte ab x = 650).
+    fn bon_mit_nebenbeleg(zeilen: &[(&str, &str, &str)]) -> OcrDocument {
+        let mut d = bon(&zeilen.iter().map(|(l, r, _)| (*l, *r)).collect::<Vec<_>>());
+        d.pages[0].width = 1000;
+        for (i, (_, _, n)) in zeilen.iter().enumerate() {
+            if n.is_empty() {
+                continue;
+            }
+            let y = 20.0 + 30.0 * i as f64;
+            d.pages[0].blocks[0].lines.push(crate::ocr::OcrLine {
+                id: format!("N{i}"),
+                text: n.to_string(),
+                bbox: crate::ocr::BBox::new(650.0, y, 650.0 + 10.0 * n.len() as f64, y + 20.0),
+                corners: None,
+                confidence: None,
+                angle: Some(0.0),
+                words: vec![],
+            });
+        }
+        d
+    }
+
+    #[test]
+    fn verschiebung_nur_in_einem_abschnitt() {
+        // KI-Set K29: oben stimmt die Zeilenbildung, ab „BODYLOTION“ liegen
+        // die Beträge eine Zeile tiefer.
+        let d = bon(&[
+            ("DROGERIE", ""),
+            ("GESICHTSCREME", "3,95 B"),
+            ("BODYLOTION", ""),
+            ("MUESLI BEEREN", "1,95 B"),
+            ("", "2,95 A"),
+            ("SUMME", "8,85"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(
+            namen(&r),
+            vec!["GESICHTSCREME", "BODYLOTION", "MUESLI BEEREN"]
+        );
+        assert_eq!(
+            r.items.iter().map(|i| i.amount_cents).collect::<Vec<_>>(),
+            vec![395, 195, 295]
+        );
+        // Nur der verschobene Abschnitt ist unsicher.
+        assert_ne!(r.items[0].confidence, Some(Confidence::Unsicher));
+        assert_eq!(r.items[1].confidence, Some(Confidence::Unsicher));
+        assert_eq!(r.status, Status::NeedsReview);
+    }
+
+    #[test]
+    fn pfand_mengenzeile_wiederholt_den_betrag() {
+        // KI-Set K23/K24/K43.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("WASSER", "0,69 B"),
+            ("PFAND EINWEG 2X0,25", "0,50 B"),
+            ("2 x 0,25", "0,50 B"),
+            ("SUMME", "1,19"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["WASSER", "PFAND EINWEG"]);
+        assert_eq!(r.items[1].qty, Some(2.0));
+        assert_eq!(r.items[1].item_type, ItemType::Deposit);
+        assert_eq!(r.items[1].source_line_ids, vec!["L2", "R2", "L3", "R3"]);
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+        // Gegenprobe: zwei gleiche Artikelzeilen bleiben zwei Positionen.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("PFAND", "0,25 B"),
+            ("PFAND", "0,25 B"),
+            ("SUMME", "0,50"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(r.items.len(), 2);
+    }
+
+    #[test]
+    fn summe_mit_betrag_in_der_zeile_davor_und_apple_pay() {
+        // KI-Set K18.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("BROT", "8,43 A"),
+            ("PFAND EINWEG", "0,25 B"),
+            ("WASSER", "0,99 B"),
+            ("", "9,67"),
+            ("SUMME EUR", ""),
+            ("Gegeben Apple Pay", "9,67"),
+            ("Betrag:", "9,67 EUR"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["BROT", "PFAND EINWEG", "WASSER"]);
+        assert_eq!(r.total_cents, Some(967));
+        assert_eq!(r.payment.as_ref().and_then(|p| p.card_cents), Some(967));
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+    }
+
+    #[test]
+    fn name_ueber_mengenzeile_hinweg() {
+        // KI-Set K15: Name, „1 x 1,79“, „1,79“.
+        let d = bon(&[
+            ("MARKT", ""),
+            ("SEITAN FIX", "2,99 2"),
+            ("HAFER BARISTA 1L", ""),
+            ("1 x 1,79", ""),
+            ("", "1,79 2"),
+            ("SUMME", "4,78"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(namen(&r), vec!["SEITAN FIX", "HAFER BARISTA 1L"]);
+        assert_eq!(r.items[1].qty, Some(1.0));
+        assert_eq!(r.status, Status::Ok, "{:?}", r.checks);
+    }
+
+    #[test]
+    fn zweiter_beleg_rechts_daneben() {
+        // KI-Set K48: Bon links, Kartenbeleg rechts; die OCR zieht beide in
+        // eine Zeile. Handschriftliche „Gesamt“ mit Trinkgeld danach.
+        let d = bon_mit_nebenbeleg(&[
+            ("GASTHAUS", "", "KARTENZAHLUNGSBELEG"),
+            ("1x SCHNITZEL", "17,90 B", ""),
+            ("1x APFELSCHORLE 0,4L", "4,20 B", "Gasthaus Zum Hirschen"),
+            ("1x BIER VOM FASS 0,5L", "4,90 B", "München"),
+            ("SUMME", "27,00 EUR", "AID: A0000000041010"),
+            ("", "", "BETRAG: 31,00 EUR"),
+            ("Gesamt:", "31,00", "GENEHMIGUNG ERFOLGREICH"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(
+            namen(&r),
+            vec!["SCHNITZEL", "APFELSCHORLE 0,4L", "BIER VOM FASS 0,5L"]
+        );
+        assert_eq!(r.total_cents, Some(2700));
+        // Zweiter Beleg im Bild: zum Bestätigen.
+        assert_eq!(r.status, Status::NeedsReview);
+        // Gegenprobe: ohne Nebenbeleg wird nichts abgetrennt.
+        let d = bon_mit_nebenbeleg(&[
+            ("GASTHAUS", "", ""),
+            ("1x SCHNITZEL", "17,90 B", ""),
+            ("SUMME", "17,90", ""),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(r.debug.unwrap()["nebenbeleg_abgetrennt"], false);
+        assert_eq!(r.status, Status::Ok);
+    }
+
+    #[test]
+    fn kette_im_kopf_trotz_verstuemmeltem_logo() {
+        let d = bon(&[
+            ("12:06 72 %", ""),
+            ("Mein eBon", ""),
+            ("REWEW", ""),
+            ("BROT", "2,49 A"),
+            ("SUMME", "2,49"),
+        ]);
+        let r = Pipeline.recognize(&d, &EngineContext::default());
+        assert_eq!(r.store.name.as_deref(), Some("REWE"));
     }
 
     #[test]
