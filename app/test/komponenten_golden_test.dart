@@ -17,6 +17,8 @@ const _hoehen = {
   'abgleich': 220.0,
   'positionszeile': 400.0,
   'positionseditor': 400.0,
+  'artikelzeile': 300.0,
+  'preisdiagramm': 480.0,
   'belegkarte': 600.0,
   'bildbetrachter': 400.0,
   'leerzustand': 380.0,

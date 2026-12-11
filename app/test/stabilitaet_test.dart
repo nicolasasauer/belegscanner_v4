@@ -4,13 +4,20 @@
 import 'package:belegscanner/design/tokens.dart';
 import 'package:belegscanner/domain/modelle.dart';
 import 'package:belegscanner/domain/positionen.dart';
+import 'package:belegscanner/kategorien/kategorie_text.dart';
 import 'package:belegscanner/komponenten/abgleich_leiste.dart';
+import 'package:belegscanner/komponenten/artikel_zeile.dart';
+import 'package:belegscanner/komponenten/kategorie_auswahl.dart';
 import 'package:belegscanner/komponenten/beleg_karte.dart';
 import 'package:belegscanner/komponenten/positions_zeile.dart';
 import 'package:belegscanner/komponenten/status_chip.dart';
+import 'package:belegscanner/l10n/generiert/texte.dart';
+import 'package:belegscanner/screens/artikel_screen.dart';
+import 'package:belegscanner/screens/ausgaben_screen.dart';
 import 'package:belegscanner/screens/beispieldaten.dart';
 import 'package:belegscanner/screens/detail_screen.dart';
 import 'package:belegscanner/screens/liste_screen.dart';
+import 'package:belegscanner/screens/verlauf_screen.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,6 +86,21 @@ void main() {
         expect(hoehen.single, greaterThanOrEqualTo(Hoehen.tippflaeche));
       });
 
+      testWidgets('Artikelzeile: gleiche Höhe mit und ohne Änderung, Einheit, Kategorie', (tester) async {
+        final hoehen = <double>{};
+        for (final a in beispielArtikel) {
+          hoehen.add(
+            (await _groesse(
+              tester,
+              ArtikelZeile(artikel: a, kategorie: 'K', onTap: () {}),
+              schrift: schrift,
+            )).height,
+          );
+        }
+        expect(hoehen.length, 1, reason: 'Höhen: $hoehen');
+        expect(hoehen.single, greaterThanOrEqualTo(Hoehen.tippflaeche));
+      });
+
       testWidgets('Statuschip: gleiche Höhe für jeden Status', (tester) async {
         final hoehen = <double>{};
         for (final s in BelegStatus.values) {
@@ -128,6 +150,27 @@ void main() {
             pruefungen: const [],
           ),
           bilder: const [],
+        ),
+        'Liste Suche': () => ListeAnsicht(
+          belege: beispielBelege.take(2).toList(),
+          filter: ListenFilter.alle,
+          jetzt: beispielHeute,
+          suche: 'frisch',
+          onSuche: (_) {},
+          onScannen: () {},
+          onFilter: (_) {},
+        ),
+        'Artikel': () => ArtikelAnsicht(artikel: beispielArtikel, kategorien: beispielKategorien, onArtikel: (_) {}),
+        'Preisverlauf': () => VerlaufAnsicht(
+          verlauf: beispielVerlauf,
+          kategorie: beispielKategorien.first,
+          onKategorie: () {},
+          onBeleg: (_) {},
+        ),
+        'Ausgaben': () =>
+            AusgabenAnsicht(jahr: 2026, monat: 12, ausgaben: beispielAusgaben, onVorher: () {}, onNaechster: () {}),
+        'Kategorie-Auswahl': () => Scaffold(
+          body: KategorieAuswahl(kategorien: beispielKategorien, aktuell: 2, onWahl: (_) {}),
         ),
       };
 
@@ -232,5 +275,43 @@ void main() {
       expect(w % 4, 0, reason: '$w');
     }
     expect(Dauer.mittel.inMilliseconds, lessThanOrEqualTo(200));
+  });
+
+  testWidgets('TalkBack: Artikelzeile liest Name, Kategorie, Käufe, Preis und Änderung vor', (tester) async {
+    final semantik = tester.ensureSemantics();
+    final a = beispielArtikel[2];
+    await _groesse(tester, ArtikelZeile(artikel: a, kategorie: 'Obst und Gemüse', onTap: () {}));
+    final zeile = find.bySemanticsLabel(
+      'Äpfel Elstar, Obst und Gemüse, 3 Käufe, zuletzt 2,29\u00A0€/kg, −0,30\u00A0€ seit letztem Kauf',
+    );
+    expect(zeile, findsOneWidget);
+    expect(tester.getSemantics(zeile).getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    semantik.dispose();
+  });
+
+  testWidgets('Kategorie-Auswahl: Unterkategorien unter ihrer Hauptkategorie, Wahl wird gemeldet', (tester) async {
+    final baum = kategorieBaum(beispielKategorien);
+    expect(baum.length, beispielKategorien.length);
+    expect(
+      [for (final (k, t) in baum.take(3)) (k.standardSchluessel, t)],
+      [('lebensmittel', 0), ('obst_gemuese', 1), ('milch_eier', 1)],
+    );
+    KategorieWahl? wahl;
+    setzeFlaeche(tester, const Size(handyBreite, 1200));
+    await tester.pumpWidget(
+      imRahmen(
+        Scaffold(
+          body: Builder(
+            builder: (context) =>
+                KategorieAuswahl(kategorien: beispielKategorien, aktuell: null, onWahl: (w) => wahl = w),
+          ),
+        ),
+      ),
+    );
+    final t = lookupTexte(const Locale('de'));
+    await tester.tap(find.text(kategorieText(t, beispielKategorien[8])));
+    expect(wahl!.kategorieId, beispielKategorien[8].id);
+    await tester.tap(find.text(t.kategorieOhne));
+    expect(wahl!.kategorieId, isNull);
   });
 }

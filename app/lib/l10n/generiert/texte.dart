@@ -649,6 +649,300 @@ abstract class Texte {
   /// In de, this message translates to:
   /// **'Bearbeitungszeile'**
   String get katalogEditor;
+
+  /// No description provided for @navBelege.
+  ///
+  /// In de, this message translates to:
+  /// **'Belege'**
+  String get navBelege;
+
+  /// No description provided for @navArtikel.
+  ///
+  /// In de, this message translates to:
+  /// **'Artikel'**
+  String get navArtikel;
+
+  /// No description provided for @navAusgaben.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausgaben'**
+  String get navAusgaben;
+
+  /// No description provided for @aktionSuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Suchen'**
+  String get aktionSuchen;
+
+  /// No description provided for @sucheHinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Markt, Artikel, Kommentar'**
+  String get sucheHinweis;
+
+  /// No description provided for @sucheLeeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Suche leeren'**
+  String get sucheLeeren;
+
+  /// No description provided for @leerSucheTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts gefunden'**
+  String get leerSucheTitel;
+
+  /// No description provided for @leerSucheText.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere oder weniger Wörter versuchen.'**
+  String get leerSucheText;
+
+  /// No description provided for @artikelTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Artikel'**
+  String get artikelTitel;
+
+  /// No description provided for @artikelKaeufe.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{1 Kauf} other{{anzahl} Käufe}}'**
+  String artikelKaeufe(int anzahl);
+
+  /// No description provided for @preisJeKg.
+  ///
+  /// In de, this message translates to:
+  /// **'{preis}/kg'**
+  String preisJeKg(String preis);
+
+  /// No description provided for @preisJeL.
+  ///
+  /// In de, this message translates to:
+  /// **'{preis}/l'**
+  String preisJeL(String preis);
+
+  /// No description provided for @preisTeurer.
+  ///
+  /// In de, this message translates to:
+  /// **'+{betrag} seit letztem Kauf'**
+  String preisTeurer(String betrag);
+
+  /// No description provided for @preisGuenstiger.
+  ///
+  /// In de, this message translates to:
+  /// **'−{betrag} seit letztem Kauf'**
+  String preisGuenstiger(String betrag);
+
+  /// No description provided for @preisGleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Preis unverändert'**
+  String get preisGleich;
+
+  /// No description provided for @leerArtikelTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Artikel'**
+  String get leerArtikelTitel;
+
+  /// No description provided for @leerArtikelText.
+  ///
+  /// In de, this message translates to:
+  /// **'Artikel erscheinen hier, sobald Belege erkannt sind.'**
+  String get leerArtikelText;
+
+  /// No description provided for @artikelSemantik.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {kategorie}, {kaeufe}, zuletzt {preis}'**
+  String artikelSemantik(String name, String kategorie, String kaeufe, String preis);
+
+  /// No description provided for @verlaufKaeufe.
+  ///
+  /// In de, this message translates to:
+  /// **'Käufe'**
+  String get verlaufKaeufe;
+
+  /// No description provided for @verlaufSumme.
+  ///
+  /// In de, this message translates to:
+  /// **'Summe'**
+  String get verlaufSumme;
+
+  /// No description provided for @verlaufGuenstigster.
+  ///
+  /// In de, this message translates to:
+  /// **'Günstigster'**
+  String get verlaufGuenstigster;
+
+  /// No description provided for @verlaufTeuerster.
+  ///
+  /// In de, this message translates to:
+  /// **'Teuerster'**
+  String get verlaufTeuerster;
+
+  /// No description provided for @verlaufListe.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Käufe'**
+  String get verlaufListe;
+
+  /// No description provided for @verlaufDiagramm.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisverlauf, {anzahl, plural, =1{1 Kauf} other{{anzahl} Käufe}}, von {min} bis {max}'**
+  String verlaufDiagramm(int anzahl, String min, String max);
+
+  /// No description provided for @kategorieLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie'**
+  String get kategorieLabel;
+
+  /// No description provided for @kategorieOhne.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Kategorie'**
+  String get kategorieOhne;
+
+  /// No description provided for @kategorieWaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie wählen'**
+  String get kategorieWaehlen;
+
+  /// No description provided for @kategorieGemerkt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt: gilt für alle „{name}“.'**
+  String kategorieGemerkt(String name);
+
+  /// No description provided for @katLebensmittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lebensmittel'**
+  String get katLebensmittel;
+
+  /// No description provided for @katObstGemuese.
+  ///
+  /// In de, this message translates to:
+  /// **'Obst und Gemüse'**
+  String get katObstGemuese;
+
+  /// No description provided for @katMilchEier.
+  ///
+  /// In de, this message translates to:
+  /// **'Milchprodukte und Eier'**
+  String get katMilchEier;
+
+  /// No description provided for @katFleischFisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Fleisch und Fisch'**
+  String get katFleischFisch;
+
+  /// No description provided for @katBrotBackwaren.
+  ///
+  /// In de, this message translates to:
+  /// **'Brot und Backwaren'**
+  String get katBrotBackwaren;
+
+  /// No description provided for @katVorrat.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorrat'**
+  String get katVorrat;
+
+  /// No description provided for @katTiefkuehl.
+  ///
+  /// In de, this message translates to:
+  /// **'Tiefkühl'**
+  String get katTiefkuehl;
+
+  /// No description provided for @katSuessesSnacks.
+  ///
+  /// In de, this message translates to:
+  /// **'Süßes und Snacks'**
+  String get katSuessesSnacks;
+
+  /// No description provided for @katGetraenke.
+  ///
+  /// In de, this message translates to:
+  /// **'Getränke'**
+  String get katGetraenke;
+
+  /// No description provided for @katDrogerie.
+  ///
+  /// In de, this message translates to:
+  /// **'Drogerie'**
+  String get katDrogerie;
+
+  /// No description provided for @katHaushalt.
+  ///
+  /// In de, this message translates to:
+  /// **'Haushalt'**
+  String get katHaushalt;
+
+  /// No description provided for @katPfand.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfand'**
+  String get katPfand;
+
+  /// No description provided for @katSonstiges.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonstiges'**
+  String get katSonstiges;
+
+  /// No description provided for @ausgabenTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausgaben'**
+  String get ausgabenTitel;
+
+  /// No description provided for @ausgabenGesamt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get ausgabenGesamt;
+
+  /// No description provided for @monatVorher.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Monat'**
+  String get monatVorher;
+
+  /// No description provided for @monatNaechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Monat'**
+  String get monatNaechster;
+
+  /// No description provided for @leerAusgabenTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Ausgaben in diesem Monat'**
+  String get leerAusgabenTitel;
+
+  /// No description provided for @leerAusgabenText.
+  ///
+  /// In de, this message translates to:
+  /// **'Belege mit Kaufdatum in diesem Monat erscheinen hier.'**
+  String get leerAusgabenText;
+
+  /// No description provided for @katalogArtikel.
+  ///
+  /// In de, this message translates to:
+  /// **'Artikelzeile'**
+  String get katalogArtikel;
+
+  /// No description provided for @katalogDiagramm.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisdiagramm'**
+  String get katalogDiagramm;
 }
 
 class _TexteDelegate extends LocalizationsDelegate<Texte> {

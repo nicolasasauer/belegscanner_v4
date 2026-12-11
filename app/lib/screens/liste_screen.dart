@@ -42,6 +42,9 @@ class ListeAnsicht extends StatelessWidget {
     this.onGalerie,
     this.onKatalog,
     this.onErneut,
+    this.suche,
+    this.onSuche,
+    this.navigation,
   });
 
   /// `null`: lädt noch (Platzhalter-Karten).
@@ -56,16 +59,23 @@ class ListeAnsicht extends StatelessWidget {
   final VoidCallback? onKatalog;
   final VoidCallback? onErneut;
 
-  @override
-  Widget build(BuildContext context) {
-    final t = Texte.of(context);
-    final alle = belege;
-    final brauchtBlick = alle == null ? 0 : alle.where((b) => b.status.brauchtBlick).length;
-    final sichtbar = alle == null ? null : filtere(alle, filter, jetzt);
-    return Scaffold(
-      appBar: AppBar(
+  /// Suchbegriff; `null`: Suche geschlossen. Die Treffer stehen schon in
+  /// [belege].
+  final String? suche;
+
+  /// Neuer Suchbegriff, `null` schließt die Suche.
+  final ValueChanged<String?>? onSuche;
+
+  /// Hauptnavigation unten (in der App), in Tests meist ohne.
+  final Widget? navigation;
+
+  AppBar _kopf(Texte t) {
+    final q = suche;
+    if (q == null) {
+      return AppBar(
         title: Text(t.listeTitel),
         actions: [
+          IconButton(onPressed: () => onSuche?.call(''), tooltip: t.aktionSuchen, icon: const Icon(Icons.search)),
           IconButton(onPressed: onGalerie, tooltip: t.aktionGalerie, icon: const Icon(Icons.photo_library_outlined)),
           PopupMenuButton<int>(
             tooltip: t.aktionMehr,
@@ -73,13 +83,35 @@ class ListeAnsicht extends StatelessWidget {
             itemBuilder: (context) => [PopupMenuItem(value: 0, child: Text(t.aktionKatalog))],
           ),
         ],
+      );
+    }
+    return AppBar(
+      leading: IconButton(onPressed: () => onSuche?.call(null), tooltip: t.aktionZurueck, icon: const BackButtonIcon()),
+      title: TextFormField(
+        initialValue: q,
+        autofocus: q.isEmpty,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(hintText: t.sucheHinweis, border: InputBorder.none),
+        onChanged: onSuche,
       ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Texte.of(context);
+    final alle = belege;
+    final brauchtBlick = alle == null ? 0 : alle.where((b) => b.status.brauchtBlick).length;
+    final sichtbar = alle == null ? null : filtere(alle, filter, jetzt);
+    return Scaffold(
+      appBar: _kopf(t),
       body: Column(
         children: [
           _FilterLeiste(filter: filter, brauchtBlick: brauchtBlick, onFilter: onFilter),
           Expanded(child: _inhalt(context, t, sichtbar)),
         ],
       ),
+      bottomNavigationBar: navigation,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: onScannen,
@@ -92,6 +124,9 @@ class ListeAnsicht extends StatelessWidget {
   Widget _inhalt(BuildContext context, Texte t, List<BelegUebersicht>? sichtbar) {
     if (fehler) return FehlerZustand(onErneut: onErneut);
     if (sichtbar != null && sichtbar.isEmpty) {
+      if ((suche ?? '').trim().isNotEmpty) {
+        return LeerZustand(symbol: Icons.search_off, titel: t.leerSucheTitel, text: t.leerSucheText);
+      }
       return filter == ListenFilter.alle
           ? LeerZustand(symbol: Icons.receipt_long_outlined, titel: t.leerListeTitel, text: t.leerListeText)
           : LeerZustand(symbol: Icons.task_alt, titel: t.leerFilterTitel, text: t.leerFilterText);
@@ -153,13 +188,22 @@ class _FilterLeiste extends StatelessWidget {
 
 /// Liste mit Datenbank.
 class ListeScreen extends StatefulWidget {
-  const ListeScreen({super.key, required this.db, this.onScannen, this.onGalerie, this.onBeleg, this.onKatalog});
+  const ListeScreen({
+    super.key,
+    required this.db,
+    this.onScannen,
+    this.onGalerie,
+    this.onBeleg,
+    this.onKatalog,
+    this.navigation,
+  });
 
   final BelegDatenbank db;
   final VoidCallback? onScannen;
   final VoidCallback? onGalerie;
   final ValueChanged<int>? onBeleg;
   final VoidCallback? onKatalog;
+  final Widget? navigation;
 
   @override
   State<ListeScreen> createState() => _ListeScreenState();
@@ -167,7 +211,13 @@ class ListeScreen extends StatefulWidget {
 
 class _ListeScreenState extends State<ListeScreen> {
   var _filter = ListenFilter.alle;
+  String? _suche;
   late Stream<List<BelegUebersicht>> _belege = widget.db.beobachteBelege();
+
+  void _sucheAendern(String? q) => setState(() {
+    _suche = q;
+    _belege = widget.db.beobachteBelege(suche: q ?? '');
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +233,10 @@ class _ListeScreenState extends State<ListeScreen> {
         onScannen: widget.onScannen,
         onGalerie: widget.onGalerie,
         onKatalog: widget.onKatalog,
-        onErneut: () => setState(() => _belege = widget.db.beobachteBelege()),
+        onErneut: () => setState(() => _belege = widget.db.beobachteBelege(suche: _suche ?? '')),
+        suche: _suche,
+        onSuche: _sucheAendern,
+        navigation: widget.navigation,
       ),
     );
   }

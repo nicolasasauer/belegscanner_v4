@@ -12,9 +12,12 @@ import 'erfassung/erfassung.dart';
 import 'erfassung/quellen.dart';
 import 'kern/erkenner.dart';
 import 'l10n/generiert/texte.dart';
+import 'screens/artikel_screen.dart';
+import 'screens/ausgaben_screen.dart';
 import 'screens/detail_screen.dart';
 import 'screens/katalog_screen.dart';
 import 'screens/liste_screen.dart';
+import 'screens/verlauf_screen.dart';
 
 /// Lokalisierung und Theme für die App und für Tests.
 class BelegRahmen extends StatelessWidget {
@@ -150,18 +153,75 @@ class _BelegAppState extends State<BelegApp> {
     }
   }
 
+  Route<void> _verlaufSeite(String schluessel) => MaterialPageRoute<void>(
+    builder: (_) => VerlaufScreen(
+      db: widget.db,
+      schluessel: schluessel,
+      onBeleg: (id) => _nav.currentState!.push(_belegSeite(id)),
+      onGemerkt: (name) => _melde((t) => t.kategorieGemerkt(name)),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     return BelegRahmen(
       navigatorKey: _nav,
       messengerKey: _messenger,
-      home: ListeScreen(
-        db: widget.db,
-        onScannen: () => _hole(widget.scanner),
-        onGalerie: () => _hole(widget.galerie),
-        onBeleg: (id) => _nav.currentState!.push(_belegSeite(id)),
-        onKatalog: () => _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const KatalogScreen())),
+      home: HauptScreen(
+        bereiche: [
+          (nav) => ListeScreen(
+            db: widget.db,
+            onScannen: () => _hole(widget.scanner),
+            onGalerie: () => _hole(widget.galerie),
+            onBeleg: (id) => _nav.currentState!.push(_belegSeite(id)),
+            onKatalog: () => _nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const KatalogScreen())),
+            navigation: nav,
+          ),
+          (nav) => ArtikelScreen(
+            db: widget.db,
+            onArtikel: (s) => _nav.currentState!.push(_verlaufSeite(s)),
+            navigation: nav,
+          ),
+          (nav) => AusgabenScreen(db: widget.db, heute: DateTime.now(), navigation: nav),
+        ],
       ),
+    );
+  }
+}
+
+/// Hauptnavigation unten: Belege, Artikel, Ausgaben. Die Bereiche bleiben
+/// erhalten (Suche, Scrollstand), wenn man wechselt.
+class HauptScreen extends StatefulWidget {
+  const HauptScreen({super.key, required this.bereiche});
+
+  /// Belege, Artikel, Ausgaben; jeder Bereich bekommt die Navigationsleiste
+  /// für sein eigenes Scaffold (so weichen Knöpfe Hinweisen unten aus).
+  final List<Widget Function(Widget navigation)> bereiche;
+
+  @override
+  State<HauptScreen> createState() => _HauptScreenState();
+}
+
+class _HauptScreenState extends State<HauptScreen> {
+  var _bereich = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Texte.of(context);
+    final nav = NavigationBar(
+      selectedIndex: _bereich,
+      onDestinationSelected: (i) => setState(() => _bereich = i),
+      destinations: [
+        NavigationDestination(icon: const Icon(Icons.receipt_long_outlined), label: t.navBelege),
+        NavigationDestination(icon: const Icon(Icons.shopping_basket_outlined), label: t.navArtikel),
+        NavigationDestination(icon: const Icon(Icons.pie_chart_outline), label: t.navAusgaben),
+      ],
+    );
+    // Hinweise erscheinen in jedem Bereich; Heldenanimationen nur im
+    // sichtbaren, sonst stoßen gleiche Hinweise beim Seitenwechsel zusammen.
+    return IndexedStack(
+      index: _bereich,
+      children: [for (final (i, b) in widget.bereiche.indexed) HeroMode(enabled: i == _bereich, child: b(nav))],
     );
   }
 }

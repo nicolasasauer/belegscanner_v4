@@ -161,6 +161,43 @@ void main() {
     expect(find.text('2 × MILCH'), findsOneWidget);
     expect(find.text('Summe stimmt'), findsOneWidget);
 
+    // M4: Suche in der Liste.
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await _warte(tester);
+    await tester.tap(find.byTooltip('Suchen'));
+    await _warte(tester);
+    await tester.enterText(find.byType(TextFormField), 'milc');
+    await _warte(tester);
+    expect(find.text('Frischmarkt'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField), 'kaffee');
+    await _warte(tester);
+    expect(find.text('Nichts gefunden'), findsOneWidget);
+    await tester.tap(find.byTooltip('Zurück'));
+    await _warte(tester);
+    expect(find.text('Frischmarkt'), findsOneWidget);
+
+    // Artikel → Preisverlauf → Kategorie ändern (wird gelernt).
+    await tester.tap(find.text('Artikel'));
+    await _warte(tester);
+    expect(find.text('Milchprodukte und Eier · 2 Käufe'), findsOneWidget);
+    await tester.tap(find.text('MILCH'));
+    await _warte(tester);
+    expect(find.text('Milchprodukte und Eier'), findsOneWidget);
+    await tester.tap(find.text('Kategorie'));
+    await _warte(tester);
+    await tester.tap(find.text('Getränke'));
+    await _warte(tester);
+    expect(find.text('Gemerkt: gilt für alle „MILCH“.'), findsOneWidget);
+    expect(find.text('Getränke'), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await _warte(tester);
+    expect(find.text('Getränke · 2 Käufe'), findsOneWidget);
+
+    // Ausgaben: der Monat des Kaufs (9.12.2026) zeigt die Summe.
+    await tester.tap(find.text('Ausgaben'));
+    await _warte(tester);
+    expect(find.byTooltip('Vorheriger Monat'), findsOneWidget);
+
     await tester.pumpWidget(const SizedBox());
     await _bis(tester, db.close());
     await tester.runAsync(() => tmp.delete(recursive: true));

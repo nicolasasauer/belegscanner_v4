@@ -13,3 +13,6 @@ END;
 CREATE INDEX receipt_file_sha256 ON receipt_file (sha256, kind);
 CREATE INDEX item_receipt ON item (receipt_id, extraction_id, position);
 CREATE INDEX receipt_status ON receipt (status, deleted_at);
+
+-- Jede mitgelieferte Kategorie gibt es nur einmal (v3).
+CREATE UNIQUE INDEX category_standard_key ON category (standard_key);

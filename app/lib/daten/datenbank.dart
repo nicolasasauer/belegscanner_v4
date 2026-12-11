@@ -5,7 +5,9 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../domain/auswertung.dart';
 import '../domain/modelle.dart';
+import '../kategorien/kategorien.dart';
 import '../kern/kern_ergebnis.dart';
 import 'datenbank.steps.dart';
 import 'tabellen.dart';
@@ -45,8 +47,9 @@ class NeueSeite {
     ItemDictionary,
     Corrections,
     Histories,
+    Rules,
   ],
-  include: {'schutz.drift'},
+  include: {'schutz.drift', 'suche.drift'},
 )
 class BelegDatenbank extends _$BelegDatenbank {
   BelegDatenbank(super.e);
@@ -57,7 +60,7 @@ class BelegDatenbank extends _$BelegDatenbank {
       BelegDatenbank(driftDatabase(name: 'belege', native: const DriftNativeOptions(shareAcrossIsolates: true)));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,9 +70,24 @@ class BelegDatenbank extends _$BelegDatenbank {
     onUpgrade: stepByStep(
       // v2 (M3): Verlauf der Korrekturen.
       from1To2: (m, schema) async => m.createTable(schema.history),
+      // v3 (M4): Kategorien mit Schlüssel, Regeln, Volltextsuche.
+      from2To3: (m, schema) async {
+        await m.addColumn(schema.category, schema.category.standardKey);
+        await m.createIndex(schema.categoryStandardKey);
+        await m.createTable(schema.rule);
+        await m.create(schema.receiptFts);
+      },
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      // Mitgelieferte Kategorien anlegen; nach dem Umstieg auf v3 auch
+      // vorhandene Positionen einordnen und den Suchindex aufbauen.
+      // (versionNow < 3 nur in Migrationstests auf ältere Stände.)
+      if (details.versionNow >= 3 && (details.wasCreated || (details.versionBefore ?? 3) < 3)) {
+        await richteKategorienEin();
+        await kategorisiereAlle();
+        await baueSucheNeu();
+      }
     },
   );
 
@@ -79,8 +97,10 @@ class BelegDatenbank extends _$BelegDatenbank {
 
   Expression<bool> _sichtbar($ReceiptsTable r) => r.deletedAt.isNull();
 
-  /// Alle Belege, neueste zuerst, mit Seitenzahl.
-  Stream<List<BelegUebersicht>> beobachteBelege() {
+  /// Alle Belege, neueste zuerst, mit Seitenzahl. Mit [suche] nur die
+  /// Treffer der Volltextsuche (Markt, Positionen, Kommentar).
+  Stream<List<BelegUebersicht>> beobachteBelege({String suche = ''}) {
+    final ausdruck = suchAusdruck(suche);
     final seiten = receiptFiles.id.count();
     final q =
         select(receipts).join([
@@ -93,7 +113,14 @@ class BelegDatenbank extends _$BelegDatenbank {
           ..groupBy([receipts.id])
           ..orderBy([OrderingTerm.desc(receipts.createdAt), OrderingTerm.desc(receipts.id)])
           ..addColumns([seiten]);
-    return q.watch().map((zeilen) => [for (final z in zeilen) _uebersicht(z.readTable(receipts), z.read(seiten) ?? 0)]);
+    return q.watch().asyncMap((zeilen) async {
+      final treffer = ausdruck == null ? null : await _suchTreffer(ausdruck);
+      return [
+        for (final z in zeilen)
+          if (treffer == null || treffer.contains(z.readTable(receipts).id))
+            _uebersicht(z.readTable(receipts), z.read(seiten) ?? 0),
+      ];
+    });
   }
 
   BelegUebersicht _uebersicht(ReceiptZeile r, int seiten) => BelegUebersicht(
@@ -283,6 +310,7 @@ class BelegDatenbank extends _$BelegDatenbank {
           lastError: const Value(null),
         ),
       );
+      await _aktualisiereSuche(belegId);
       return eid;
     });
   }
@@ -293,6 +321,7 @@ class BelegDatenbank extends _$BelegDatenbank {
     List<KernPosition> positionen, {
     bool bearbeitet = false,
   }) async {
+    final kategorien = (await kategorisierer()).fuerBeleg([for (final p in positionen) (p.typ, p.name)]);
     for (var i = 0; i < positionen.length; i++) {
       final p = positionen[i];
       if (p.quellZeilen.isEmpty) {
@@ -314,6 +343,8 @@ class BelegDatenbank extends _$BelegDatenbank {
           taxCode: Value(p.steuerKennzeichen),
           confidence: Value(p.konfidenz?.dbWert),
           userEdited: Value(bearbeitet),
+          categoryId: Value(kategorien[i]?.$1),
+          categorySource: Value(kategorien[i]?.$2.dbWert),
         ),
       );
     }
@@ -369,6 +400,7 @@ class BelegDatenbank extends _$BelegDatenbank {
           checksSummary: Value(e.pruefungenKurz),
         ),
       );
+      await _aktualisiereSuche(belegId);
     });
   }
 
@@ -452,4 +484,300 @@ class BelegDatenbank extends _$BelegDatenbank {
       }
     });
   }
+
+  // ---------------------------------------------------------------- Suche (M4)
+
+  /// Ausdruck für FTS5 aus einer Eingabe: jedes Wort als Präfix, alle müssen
+  /// vorkommen. `null` bei leerer Eingabe.
+  static String? suchAusdruck(String eingabe) {
+    final worte = [
+      for (final w in eingabe.split(RegExp(r'\s+')))
+        if (w.replaceAll('"', '').isNotEmpty) '"${w.replaceAll('"', '')}"*',
+    ];
+    return worte.isEmpty ? null : worte.join(' ');
+  }
+
+  Future<Set<int>> _suchTreffer(String ausdruck) async {
+    final zeilen = await customSelect(
+      'SELECT rowid AS id FROM receipt_fts WHERE receipt_fts MATCH ?',
+      variables: [Variable.withString(ausdruck)],
+      readsFrom: {receiptFts},
+    ).get();
+    return {for (final z in zeilen) z.read<int>('id')};
+  }
+
+  /// Schreibt den Suchindex eines Belegs neu (Markt, Positionen des aktiven
+  /// Laufs, Kommentar).
+  Future<void> _aktualisiereSuche(int belegId) async {
+    await customStatement('DELETE FROM receipt_fts WHERE rowid = ?', [belegId]);
+    final b = await (select(receipts)..where((r) => r.id.equals(belegId))).getSingleOrNull();
+    if (b == null) return;
+    final eid = b.activeExtractionId;
+    final namen = eid == null
+        ? const <String>[]
+        : [
+            for (final i
+                in await (select(items)
+                      ..where((i) => i.extractionId.equals(eid))
+                      ..orderBy([(i) => OrderingTerm.asc(i.position)]))
+                    .get())
+              i.name,
+          ];
+    await customStatement('INSERT INTO receipt_fts (rowid, markt, positionen, kommentar) VALUES (?, ?, ?, ?)', [
+      belegId,
+      b.storeRaw ?? '',
+      namen.join('\n'),
+      b.comment ?? '',
+    ]);
+  }
+
+  /// Baut den Suchindex aller Belege neu auf.
+  Future<void> baueSucheNeu() => transaction(() async {
+    await customStatement('DELETE FROM receipt_fts');
+    for (final r in await select(receipts).get()) {
+      await _aktualisiereSuche(r.id);
+    }
+  });
+
+  // ---------------------------------------------------------------- Kategorien (M4)
+
+  /// Legt die mitgelieferten Kategorien an, soweit sie fehlen.
+  Future<void> richteKategorienEin() => transaction(() async {
+    final vorhanden = {
+      for (final k in await (select(categories)..where((c) => c.standardKey.isNotNull())).get()) k.standardKey!: k.id,
+    };
+    for (final s in standardKategorien) {
+      if (vorhanden.containsKey(s.schluessel)) continue;
+      vorhanden[s.schluessel] = await into(categories).insert(
+        CategoriesCompanion.insert(
+          name: s.schluessel,
+          standardKey: Value(s.schluessel),
+          parentId: Value(s.eltern == null ? null : vorhanden[s.eltern]),
+        ),
+      );
+    }
+  });
+
+  /// Alle Kategorien, mitgelieferte in fester Reihenfolge, eigene danach.
+  Future<List<Kategorie>> kategorien() async {
+    final reihenfolge = {for (final (i, s) in standardKategorien.indexed) s.schluessel: i};
+    final alle = await (select(categories)..orderBy([(c) => OrderingTerm.asc(c.id)])).get();
+    alle.sort((a, b) => (reihenfolge[a.standardKey] ?? 1 << 20).compareTo(reihenfolge[b.standardKey] ?? 1 << 20));
+    return [
+      for (final k in alle) Kategorie(id: k.id, name: k.name, standardSchluessel: k.standardKey, elternId: k.parentId),
+    ];
+  }
+
+  /// Regeln und Gelerntes für die Einordnung.
+  Future<Kategorisierer> kategorisierer() async {
+    final standard = {
+      for (final k in await (select(categories)..where((c) => c.standardKey.isNotNull())).get()) k.standardKey!: k.id,
+    };
+    final regeln = await select(rules).get();
+    return Kategorisierer(
+      standardIds: standard,
+      gelernt: {
+        for (final r in regeln)
+          if (r.source == KategorieQuelle.gelernt.dbWert) r.pattern: r.categoryId,
+      },
+      eigene: [
+        for (final r in regeln)
+          if (r.source == KategorieQuelle.nutzer.dbWert) EigeneRegel(r.pattern, r.categoryId),
+      ],
+    );
+  }
+
+  /// Lernen: Der Artikel [name] gehört künftig in [kategorieId] (`null`:
+  /// gelernte Zuordnung entfernen). Alle Positionen werden neu eingeordnet.
+  Future<void> setzeKategorie(String name, int? kategorieId) => transaction(() async {
+    final norm = normiereArtikel(name);
+    await (delete(rules)..where((r) => r.pattern.equals(norm) & r.source.equals(KategorieQuelle.gelernt.dbWert))).go();
+    if (kategorieId != null) {
+      await into(rules).insert(
+        RulesCompanion.insert(
+          pattern: norm,
+          source: KategorieQuelle.gelernt.dbWert,
+          categoryId: kategorieId,
+          createdAt: jetzt(),
+        ),
+      );
+    }
+    await kategorisiereAlle();
+  });
+
+  /// Eigene Regel „Name enthält [muster]“ → [kategorieId].
+  Future<void> legeRegelAn(String muster, int kategorieId) => transaction(() async {
+    final norm = normiereArtikel(muster);
+    if (norm.isEmpty) return;
+    await into(rules).insert(
+      RulesCompanion.insert(
+        pattern: norm,
+        source: KategorieQuelle.nutzer.dbWert,
+        categoryId: kategorieId,
+        createdAt: jetzt(),
+      ),
+      mode: InsertMode.insertOrReplace,
+    );
+    await kategorisiereAlle();
+  });
+
+  /// Ordnet alle Positionen der aktiven Läufe neu ein (nach Regeländerungen).
+  Future<void> kategorisiereAlle() => transaction(() async {
+    final k = await kategorisierer();
+    for (final b in await (select(receipts)..where((r) => r.activeExtractionId.isNotNull())).get()) {
+      final zeilen =
+          await (select(items)
+                ..where((i) => i.extractionId.equals(b.activeExtractionId!))
+                ..orderBy([(i) => OrderingTerm.asc(i.position)]))
+              .get();
+      final neu = k.fuerBeleg([for (final z in zeilen) (z.type, z.name)]);
+      for (final (i, z) in zeilen.indexed) {
+        final id = neu[i]?.$1;
+        final quelle = neu[i]?.$2.dbWert;
+        if (z.categoryId == id && z.categorySource == quelle) continue;
+        await (update(
+          items,
+        )..where((x) => x.id.equals(z.id))).write(ItemsCompanion(categoryId: Value(id), categorySource: Value(quelle)));
+      }
+    }
+  });
+
+  // ---------------------------------------------------------------- Auswertung (M4)
+
+  /// Positionen der aktiven Läufe sichtbarer Belege mit Kaufdatum.
+  Stream<List<(ItemZeile, ReceiptZeile)>> _beobachtePositionen({bool nurArtikel = false}) {
+    final q = select(items).join([innerJoin(receipts, receipts.activeExtractionId.equalsExp(items.extractionId))])
+      ..where(_sichtbar(receipts) & (nurArtikel ? items.type.equalsValue(PositionsTyp.article) : const Constant(true)))
+      ..orderBy([OrderingTerm.asc(items.id)]);
+    return q.watch().map((zeilen) => [for (final z in zeilen) (z.readTable(items), z.readTable(receipts))]);
+  }
+
+  static DateTime _datum(ReceiptZeile r) => r.purchasedAt ?? r.createdAt;
+
+  static int _preisJeEinheit(ItemZeile i) {
+    if (i.unitPriceCents != null) return i.unitPriceCents!;
+    final m = i.qty;
+    return m != null && m > 0 ? (i.amountCents / m).round() : i.amountCents;
+  }
+
+  static Map<String, List<PreisPunkt>> _verlaeufe(List<(ItemZeile, ReceiptZeile)> zeilen) {
+    final sortiert = [...zeilen]
+      ..sort((a, b) {
+        final d = _datum(a.$2).compareTo(_datum(b.$2));
+        return d != 0 ? d : a.$1.id.compareTo(b.$1.id);
+      });
+    final verlaeufe = <String, List<PreisPunkt>>{};
+    for (final (i, r) in sortiert) {
+      final norm = normiereArtikel(i.name);
+      (verlaeufe[norm] ??= []).add(
+        PreisPunkt(
+          belegId: r.id,
+          datum: _datum(r),
+          preisCents: _preisJeEinheit(i),
+          betragCents: i.amountCents,
+          markt: r.storeRaw,
+          menge: i.qty,
+          einheit: i.unit,
+        ),
+      );
+    }
+    return verlaeufe;
+  }
+
+  static ArtikelUebersicht _artikel(String norm, List<PreisPunkt> punkte, ItemZeile juengste) {
+    final n = punkte.length;
+    return ArtikelUebersicht(
+      schluessel: norm,
+      name: juengste.name,
+      kategorieId: juengste.categoryId,
+      anzahl: n,
+      summeCents: punkte.fold(0, (s, p) => s + p.betragCents),
+      letzterPreisCents: punkte.last.preisCents,
+      vorherigerPreisCents: n > 1 ? punkte[n - 2].preisCents : null,
+      letztesDatum: punkte.last.datum,
+      einheit: punkte.last.einheit,
+    );
+  }
+
+  /// Ausgaben je Artikel, größte Summe zuerst.
+  Stream<List<ArtikelUebersicht>> beobachteArtikel() => _beobachtePositionen(nurArtikel: true).map((zeilen) {
+    final juengste = _juengste(zeilen);
+    final liste = [
+      for (final MapEntry(key: norm, value: punkte) in _verlaeufe(zeilen).entries)
+        _artikel(norm, punkte, juengste[norm]!),
+    ]..sort((a, b) => b.summeCents != a.summeCents ? b.summeCents.compareTo(a.summeCents) : a.name.compareTo(b.name));
+    return liste;
+  });
+
+  /// Preisverlauf eines Artikels (normierter Name).
+  Stream<ArtikelVerlauf?> beobachteVerlauf(String schluessel) => _beobachtePositionen(nurArtikel: true).map((zeilen) {
+    final eigene = [
+      for (final z in zeilen)
+        if (normiereArtikel(z.$1.name) == schluessel) z,
+    ];
+    if (eigene.isEmpty) return null;
+    final punkte = _verlaeufe(eigene)[schluessel]!;
+    return ArtikelVerlauf(artikel: _artikel(schluessel, punkte, _juengste(eigene)[schluessel]!), punkte: punkte);
+  });
+
+  /// Jüngste Position je Artikel (nach Kaufdatum, dann id).
+  static Map<String, ItemZeile> _juengste(List<(ItemZeile, ReceiptZeile)> zeilen) {
+    final ergebnis = <String, (ItemZeile, ReceiptZeile)>{};
+    for (final z in zeilen) {
+      final norm = normiereArtikel(z.$1.name);
+      final bisher = ergebnis[norm];
+      if (bisher == null) {
+        ergebnis[norm] = z;
+        continue;
+      }
+      final d = _datum(z.$2).compareTo(_datum(bisher.$2));
+      if (d > 0 || (d == 0 && z.$1.id > bisher.$1.id)) ergebnis[norm] = z;
+    }
+    return {for (final e in ergebnis.entries) e.key: e.value.$1};
+  }
+
+  /// Ausgaben je Kategorie in einem Monat (nach Kaufdatum). Rabatte und
+  /// Storno zählen bei der Kategorie ihres Artikels, Pfand bei „Pfand“.
+  Stream<MonatsAusgaben> beobachteAusgaben(int jahr, int monat) => _beobachtePositionen().asyncMap((zeilen) async {
+    final alle = await kategorien();
+    final nachId = {for (final k in alle) k.id: k};
+    final jeKategorie = <int?, int>{};
+    for (final (i, r) in zeilen) {
+      final d = _datum(r);
+      if (d.year != jahr || d.month != monat) continue;
+      jeKategorie[i.categoryId] = (jeKategorie[i.categoryId] ?? 0) + i.amountCents;
+    }
+    Kategorie? oberste(int? id) {
+      var k = id == null ? null : nachId[id];
+      while (k != null && k.elternId != null && nachId[k.elternId] != null) {
+        k = nachId[k.elternId];
+      }
+      return k;
+    }
+
+    final oben = <int?, int>{};
+    final kinder = <int, Map<int, int>>{};
+    for (final MapEntry(key: id, value: cents) in jeKategorie.entries) {
+      final o = oberste(id);
+      oben[o?.id] = (oben[o?.id] ?? 0) + cents;
+      if (o != null && id != null && id != o.id) {
+        final m = kinder[o.id] ??= {};
+        m[id] = (m[id] ?? 0) + cents;
+      }
+    }
+    int absteigend(KategorieSumme a, KategorieSumme b) => b.summeCents.compareTo(a.summeCents);
+    final summen = [
+      for (final MapEntry(key: id, value: cents) in oben.entries)
+        if (cents != 0)
+          KategorieSumme(
+            kategorie: id == null ? null : nachId[id],
+            summeCents: cents,
+            kinder: [
+              for (final MapEntry(key: k, value: c) in (kinder[id] ?? const <int, int>{}).entries)
+                if (c != 0) KategorieSumme(kategorie: nachId[k], summeCents: c),
+            ]..sort(absteigend),
+          ),
+    ]..sort(absteigend);
+    return MonatsAusgaben(jahr: jahr, monat: monat, summen: summen);
+  });
 }

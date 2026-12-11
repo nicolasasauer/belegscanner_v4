@@ -334,4 +334,169 @@ class TexteEn extends Texte {
 
   @override
   String get katalogEditor => 'Edit row';
+
+  @override
+  String get navBelege => 'Receipts';
+
+  @override
+  String get navArtikel => 'Items';
+
+  @override
+  String get navAusgaben => 'Spending';
+
+  @override
+  String get aktionSuchen => 'Search';
+
+  @override
+  String get sucheHinweis => 'Store, item, comment';
+
+  @override
+  String get sucheLeeren => 'Clear search';
+
+  @override
+  String get leerSucheTitel => 'Nothing found';
+
+  @override
+  String get leerSucheText => 'Try other or fewer words.';
+
+  @override
+  String get artikelTitel => 'Items';
+
+  @override
+  String artikelKaeufe(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(anzahl, locale: localeName, other: '$anzahl purchases', one: '1 purchase');
+    return '$_temp0';
+  }
+
+  @override
+  String preisJeKg(String preis) {
+    return '$preis/kg';
+  }
+
+  @override
+  String preisJeL(String preis) {
+    return '$preis/l';
+  }
+
+  @override
+  String preisTeurer(String betrag) {
+    return '+$betrag since last purchase';
+  }
+
+  @override
+  String preisGuenstiger(String betrag) {
+    return '−$betrag since last purchase';
+  }
+
+  @override
+  String get preisGleich => 'Price unchanged';
+
+  @override
+  String get leerArtikelTitel => 'No items yet';
+
+  @override
+  String get leerArtikelText => 'Items appear here once receipts are recognized.';
+
+  @override
+  String artikelSemantik(String name, String kategorie, String kaeufe, String preis) {
+    return '$name, $kategorie, $kaeufe, last $preis';
+  }
+
+  @override
+  String get verlaufKaeufe => 'Purchases';
+
+  @override
+  String get verlaufSumme => 'Total';
+
+  @override
+  String get verlaufGuenstigster => 'Lowest';
+
+  @override
+  String get verlaufTeuerster => 'Highest';
+
+  @override
+  String get verlaufListe => 'All purchases';
+
+  @override
+  String verlaufDiagramm(int anzahl, String min, String max) {
+    String _temp0 = intl.Intl.pluralLogic(anzahl, locale: localeName, other: '$anzahl purchases', one: '1 purchase');
+    return 'Price history, $_temp0, from $min to $max';
+  }
+
+  @override
+  String get kategorieLabel => 'Category';
+
+  @override
+  String get kategorieOhne => 'Uncategorized';
+
+  @override
+  String get kategorieWaehlen => 'Choose category';
+
+  @override
+  String kategorieGemerkt(String name) {
+    return 'Saved: applies to all “$name”.';
+  }
+
+  @override
+  String get katLebensmittel => 'Groceries';
+
+  @override
+  String get katObstGemuese => 'Fruit and vegetables';
+
+  @override
+  String get katMilchEier => 'Dairy and eggs';
+
+  @override
+  String get katFleischFisch => 'Meat and fish';
+
+  @override
+  String get katBrotBackwaren => 'Bread and bakery';
+
+  @override
+  String get katVorrat => 'Pantry';
+
+  @override
+  String get katTiefkuehl => 'Frozen';
+
+  @override
+  String get katSuessesSnacks => 'Sweets and snacks';
+
+  @override
+  String get katGetraenke => 'Drinks';
+
+  @override
+  String get katDrogerie => 'Personal care';
+
+  @override
+  String get katHaushalt => 'Household';
+
+  @override
+  String get katPfand => 'Deposit';
+
+  @override
+  String get katSonstiges => 'Other';
+
+  @override
+  String get ausgabenTitel => 'Spending';
+
+  @override
+  String get ausgabenGesamt => 'Total';
+
+  @override
+  String get monatVorher => 'Previous month';
+
+  @override
+  String get monatNaechster => 'Next month';
+
+  @override
+  String get leerAusgabenTitel => 'No spending this month';
+
+  @override
+  String get leerAusgabenText => 'Receipts with a purchase date in this month appear here.';
+
+  @override
+  String get katalogArtikel => 'Item row';
+
+  @override
+  String get katalogDiagramm => 'Price chart';
 }

@@ -1,0 +1,9 @@
+-- Volltextsuche (Konzept 8, FTS5). rowid = receipt.id. Gepflegt von
+-- BelegDatenbank._aktualisiereSuche nach jedem Lauf und jeder Korrektur.
+-- remove_diacritics: „hahnchen“ findet „Hähnchen“.
+CREATE VIRTUAL TABLE receipt_fts USING fts5(
+  markt,
+  positionen,
+  kommentar,
+  tokenize = 'unicode61 remove_diacritics 2'
+);

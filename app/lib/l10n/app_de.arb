@@ -208,5 +208,125 @@
       }
     }
   },
-  "katalogEditor": "Bearbeitungszeile"
+  "katalogEditor": "Bearbeitungszeile",
+  "navBelege": "Belege",
+  "navArtikel": "Artikel",
+  "navAusgaben": "Ausgaben",
+  "aktionSuchen": "Suchen",
+  "sucheHinweis": "Markt, Artikel, Kommentar",
+  "sucheLeeren": "Suche leeren",
+  "leerSucheTitel": "Nichts gefunden",
+  "leerSucheText": "Andere oder weniger Wörter versuchen.",
+  "artikelTitel": "Artikel",
+  "artikelKaeufe": "{anzahl, plural, =1{1 Kauf} other{{anzahl} Käufe}}",
+  "@artikelKaeufe": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "preisJeKg": "{preis}/kg",
+  "@preisJeKg": {
+    "placeholders": {
+      "preis": {
+        "type": "String"
+      }
+    }
+  },
+  "preisJeL": "{preis}/l",
+  "@preisJeL": {
+    "placeholders": {
+      "preis": {
+        "type": "String"
+      }
+    }
+  },
+  "preisTeurer": "+{betrag} seit letztem Kauf",
+  "@preisTeurer": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
+  "preisGuenstiger": "−{betrag} seit letztem Kauf",
+  "@preisGuenstiger": {
+    "placeholders": {
+      "betrag": {
+        "type": "String"
+      }
+    }
+  },
+  "preisGleich": "Preis unverändert",
+  "leerArtikelTitel": "Noch keine Artikel",
+  "leerArtikelText": "Artikel erscheinen hier, sobald Belege erkannt sind.",
+  "artikelSemantik": "{name}, {kategorie}, {kaeufe}, zuletzt {preis}",
+  "@artikelSemantik": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kategorie": {
+        "type": "String"
+      },
+      "kaeufe": {
+        "type": "String"
+      },
+      "preis": {
+        "type": "String"
+      }
+    }
+  },
+  "verlaufKaeufe": "Käufe",
+  "verlaufSumme": "Summe",
+  "verlaufGuenstigster": "Günstigster",
+  "verlaufTeuerster": "Teuerster",
+  "verlaufListe": "Alle Käufe",
+  "verlaufDiagramm": "Preisverlauf, {anzahl, plural, =1{1 Kauf} other{{anzahl} Käufe}}, von {min} bis {max}",
+  "@verlaufDiagramm": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kategorieLabel": "Kategorie",
+  "kategorieOhne": "Ohne Kategorie",
+  "kategorieWaehlen": "Kategorie wählen",
+  "kategorieGemerkt": "Gemerkt: gilt für alle „{name}“.",
+  "@kategorieGemerkt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "katLebensmittel": "Lebensmittel",
+  "katObstGemuese": "Obst und Gemüse",
+  "katMilchEier": "Milchprodukte und Eier",
+  "katFleischFisch": "Fleisch und Fisch",
+  "katBrotBackwaren": "Brot und Backwaren",
+  "katVorrat": "Vorrat",
+  "katTiefkuehl": "Tiefkühl",
+  "katSuessesSnacks": "Süßes und Snacks",
+  "katGetraenke": "Getränke",
+  "katDrogerie": "Drogerie",
+  "katHaushalt": "Haushalt",
+  "katPfand": "Pfand",
+  "katSonstiges": "Sonstiges",
+  "ausgabenTitel": "Ausgaben",
+  "ausgabenGesamt": "Gesamt",
+  "monatVorher": "Vorheriger Monat",
+  "monatNaechster": "Nächster Monat",
+  "leerAusgabenTitel": "Keine Ausgaben in diesem Monat",
+  "leerAusgabenText": "Belege mit Kaufdatum in diesem Monat erscheinen hier.",
+  "katalogArtikel": "Artikelzeile",
+  "katalogDiagramm": "Preisdiagramm"
 }

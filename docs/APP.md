@@ -11,7 +11,8 @@ die Korrektur-UI in M3.
 |---|---|
 | `lib/design/` | Tokens (Abstände im 4/8-dp-Raster, Radien, Höhen, Dauern), Farbschema hell/dunkel mit Statusfarben, Theme mit gleich breiten Ziffern |
 | `lib/komponenten/` | Komponentenkatalog: Betrag, Statuschip, Abgleich-Leiste, Positionszeile, Bildbetrachter, Belegkarte, Leer- und Fehlerzustand |
-| `lib/screens/` | Liste (Filter „Braucht Blick“), Belegansicht (Bild mit Zoom, Abgleich-Leiste, Positionen), Komponentenkatalog; erfundene Beispieldaten |
+| `lib/screens/` | Liste (Filter „Braucht Blick“, Suche), Belegansicht (Bild mit Zoom, Abgleich-Leiste, Positionen), Korrektur, Artikel, Preisverlauf, Ausgaben, Komponentenkatalog; erfundene Beispieldaten |
+| `lib/kategorien/` | Kategorien: mitgelieferte Hierarchie, Stichworte, Einordnung nach Regeln plus Lernen |
 | `lib/daten/` | Drift-Datenbank nach Konzept 9 (`tabellen.dart`, Schutzregeln in `schutz.drift`) |
 | `lib/erfassung/` | Document Scanner (Serie, mehrseitig), Galerie (Mehrfachauswahl), Teilen-Ziel, Ablage im offenen Ordner, SHA-256-Duplikatprüfung |
 | `lib/queue/` | Warteschlange über WorkManager, Verarbeitung Beleg für Beleg |
@@ -39,7 +40,8 @@ die Korrektur-UI in M3.
 
 Tabellen nach Konzept 9: `receipt`, `receipt_file`, `extraction`, `item`,
 `tax_line`, `store`, `store_profile`, `item_dictionary`, `correction`,
-`category`. Später per Migration: `rule`, `history`, `receipt_fts` (M4).
+`category`; per Migration `history` (v2, M3) sowie `rule`, `receipt_fts` und
+`category.standard_key` (v3, M4).
 
 - Geld in Cent (`INTEGER`), Steuersätze in Promille.
 - `extraction` wird **nie überschrieben**: ein Trigger bricht jedes `UPDATE`
@@ -123,6 +125,47 @@ migriert jede ältere Version und prüft, dass das Schema dem Abzug entspricht.
   Antippen öffnet die Einzelansicht mit allen Stellen; ein Knopf schaltet
   zwischen beiden Ansichten um.
 
+## Suche, Kategorien, Artikel und Preisverlauf (M4)
+
+Unten wechselt eine Navigationsleiste zwischen **Belege**, **Artikel** und
+**Ausgaben**. Jeder Bereich behält seinen Stand (Suche, Scrollposition).
+
+- **Suche (FTS5):** Die Lupe in der Liste öffnet ein Suchfeld. Gesucht wird in
+  Markt, Positionen des aktuellen Stands und Kommentar, jedes Wort als
+  Präfix, alle Wörter müssen vorkommen. Umlaute sind egal: „hahnchen“ findet
+  „Hähnchen“. Den Index `receipt_fts` (in `lib/daten/suche.drift`, rowid =
+  Beleg) schreibt die App nach jedem Erkennungslauf und jeder Korrektur neu.
+- **Kategorien, hierarchisch:** Mitgeliefert sind Lebensmittel (mit Obst und
+  Gemüse, Milchprodukte und Eier, Fleisch und Fisch, Brot und Backwaren,
+  Vorrat, Tiefkühl, Süßes und Snacks), Getränke, Drogerie, Haushalt, Pfand
+  und Sonstiges. Ihre Namen kommen aus den ARB-Dateien (`standard_key`).
+- **Regeln plus Lernen** (`lib/kategorien/kategorien.dart`): Für jeden Artikel
+  gilt zuerst eine gelernte Zuordnung für denselben normierten Namen, dann
+  eine eigene Regel „Name enthält …“ (das längste Muster gewinnt), dann die
+  mitgelieferten Stichworte (das längste Stichwort gewinnt; kurze nur am
+  Wortanfang, damit „eis“ nicht „Reis“ trifft). Rabatt, Coupon und Storno
+  erben die Kategorie des Artikels davor, Pfand hat eine eigene. Gelernt
+  wird im Preisverlauf: Ändert man dort die Kategorie, gilt sie für alle
+  Positionen mit diesem Namen (Tabelle `rule`). Die Kategorie wird bei jedem
+  Schreiben der Positionen aus den Regeln bestimmt, daher übersteht sie
+  Korrekturen.
+- **Artikel:** Ausgaben je Artikel, größte Summe zuerst, mit Kategorie,
+  Anzahl der Käufe, letztem Preis je Einheit (Stück, kg, l) und Änderung zum
+  Kauf davor. „Artikel“ heißt hier: gleicher normierter Name (klein, Umlaute
+  ausgeschrieben, Ziffern bleiben, also „Milch 1,5 %“ ≠ „Milch 3,5 %“). Die
+  Zusammenfassung gibt es nur in der Anzeige; in der Datenbank bleibt jede
+  Position ein eigener Eintrag mit ihren Quellzeilen.
+- **Preisverlauf:** Letzter Preis, Diagramm über alle Käufe (nach Kaufdatum),
+  Käufe, Summe, günstigster und teuerster Preis, Kategorie (änderbar) und die
+  Liste der Käufe; ein Kauf öffnet seinen Beleg.
+- **Ausgaben:** Monatsübersicht je Hauptkategorie mit Anteil und den
+  Unterkategorien, Rabatte abgezogen; Wechsel mit „vorheriger/nächster
+  Monat“. Es zählen nur der aktuelle Stand jedes Belegs und nicht gelöschte
+  Belege, Monat nach Kaufdatum (sonst Erfassungsdatum).
+- Schema **v3** mit Migration und Abzug in `drift_schemas/`; beim Umstieg
+  werden die Kategorien angelegt, vorhandene Positionen eingeordnet und der
+  Suchindex aufgebaut (`migration_test.dart` prüft das mit Daten aus v2).
+
 ## Befehle
 
 ```sh
@@ -180,4 +223,7 @@ erwartet die Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 | Liste | ![](bilder/ui/liste_hell.png) | ![](bilder/ui/liste_dunkel.png) |
 | Korrektur | ![](bilder/ui/korrektur_hell.png) | ![](bilder/ui/korrektur_dunkel.png) |
 | Beleg | ![](bilder/ui/detail_hell.png) | ![](bilder/ui/detail_dunkel.png) |
+| Artikel | ![](bilder/ui/artikel_hell.png) | ![](bilder/ui/artikel_dunkel.png) |
+| Preisverlauf | ![](bilder/ui/verlauf_hell.png) | ![](bilder/ui/verlauf_dunkel.png) |
+| Ausgaben | ![](bilder/ui/ausgaben_hell.png) | ![](bilder/ui/ausgaben_dunkel.png) |
 | Katalog | ![](bilder/ui/katalog_hell.png) | ![](bilder/ui/katalog_dunkel.png) |

@@ -45,6 +45,12 @@ abstract final class Hoehen {
   /// Sichtbare Höhe eines Statuschips (Tippfläche bleibt 48).
   static const double chip = 32;
 
+  /// Zeichenfläche des Preisdiagramms (ohne Beschriftung).
+  static const double diagramm = 160;
+
+  /// Punkte im Preisdiagramm und Balken der Ausgaben.
+  static const double punkt = 4;
+
   /// Icons.
   static const double iconKlein = 16;
   static const double icon = 24;
